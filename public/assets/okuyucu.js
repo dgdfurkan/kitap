@@ -1,8 +1,10 @@
+import { atolyeBaglantisi, atolyeCiz, dersleriKur, esc, panoyaYaz, geminiAdresi, istekHazirla, kayitliProje, kopyalaVeAc } from './atolye.js';
+import { profiliKur } from './instagram.js';
+
 // Okuyucu: sayfaları çizer ve rehberin etkileşimlerini yönetir.
 
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const azHareket = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const yol = (d, w = 2.2) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -188,6 +190,14 @@ function yonlendir() {
   document.body.dataset.gorunum = bolum ? 'bolum' : 'ana';
 
   if (bolum) bolumCiz(bolum, eslesme[2]);
+  else if (location.hash === '#/videolar' || location.hash.startsWith('#/video/')) {
+    document.title = `Video şablonları · ${kitap.baslik}`;
+    ustBaslik.textContent = 'Video şablonları';
+    durumKutusu.innerHTML = '';
+    okumaCubugu.style.width = '0';
+    atolyeCiz(sahne, location.hash.split('/')[2], bildir, temizlikler);
+    window.scrollTo(0, 0);
+  }
   else if (location.hash === '#/yazilar') yazilarCiz();
   else if (location.hash === '#/sozluk') sozlukCiz();
   else anaSayfaCiz();
@@ -273,9 +283,15 @@ ${yeniSurum}
 </div>
 ${ozet}
 </section>
+<div class="hizli-yol">
+<a href="#/bolum/yapay-zeka">Dükkan bilgilerim <span>→</span></a>
+<a href="#/bolum/instagram">Instagram hesabımı düzenle <span>→</span></a>
+<a href="#/bolum/instagram/b-4-profilini-doldur">Biyografimi hazırla <span>→</span></a>
+</div>
 <h2 class="ana__alt-baslik">Yol haritası</h2>
 <ol class="yol">${yolHaritasi}</ol>
 <h2 class="ana__alt-baslik">Araçlar</h2>
+${atolyeBaglantisi()}
 <div class="araclar">
 <a class="arac" href="#/yazilar"><span class="arac__ikon">${IKON.kopya}</span><span><b>Hazır yazılar</b><small>${yaziSayisi} yazı, tek dokunuşla kopyala</small></span>${IKON.ok}</a>
 <a class="arac" href="#/sozluk"><span class="arac__ikon">${IKON.kitap}</span><span><b>Sözlük</b><small>${kitap.sozluk.length} kelimenin sade anlamı</small></span>${IKON.ok}</a>
@@ -292,6 +308,27 @@ ${siradaki}
 
 // ---------------------------------------------------------------- bölüm
 
+function basliklariKatla(secici, sinir, tur) {
+  for (const baslik of $$(secici, sahne)) {
+    const detay = document.createElement('details');
+    detay.className = tur;
+    const ozet = document.createElement('summary');
+    detay.append(ozet);
+    while (baslik.nextElementSibling && !baslik.nextElementSibling.matches(sinir)) {
+      detay.append(baslik.nextElementSibling);
+    }
+    baslik.replaceWith(detay);
+    ozet.append(baslik);
+  }
+}
+
+function basligaGit(hedef, behavior = 'auto') {
+  if (!hedef) return;
+  const detay = hedef.closest('details');
+  if (detay) detay.open = true;
+  (detay || hedef).scrollIntoView({ block: 'start', behavior });
+}
+
 function bolumCiz(b, hedefBaslik) {
   const i = kitap.bolumler.indexOf(b);
   const onceki = kitap.bolumler[i - 1];
@@ -301,9 +338,10 @@ function bolumCiz(b, hedefBaslik) {
 
   const son = sonraki
     ? `<a class="sonraki" href="#/bolum/${sonraki.slug}"><span class="sonraki__etiket">Sıradaki · ${esc(sonraki.etiket)}</span><span class="sonraki__baslik">${esc(sonraki.baslik)}</span><span class="sonraki__ok">${IKON.ok}</span></a>`
-    : `<div class="bitis"><h2>Rehberin sonuna geldin.</h2><p>${onizleme ? 'Şimdi iş başına.' : 'Şimdi iş başına. Her ay yeni bölümler eklenecek; aynı link, aynı şifre.'}</p><a class="dugme" href="#/">Yol haritasına dön</a></div>`;
+    : `<div class="bitis"><h2>Rehberin sonuna geldin.</h2><p>${onizleme ? 'Şimdi iş başına.' : 'Şimdi iş başına. Yeni bölümleri aynı bağlantı ve şifreyle açabilirsin.'}</p><a class="dugme" href="#/">Yol haritasına dön</a></div>`;
 
-  const icindekiler = b.basliklar.length > 2
+  const adimAdim = b.basliklar.length >= 6;
+  const icindekiler = !adimAdim && b.basliklar.length > 2
     ? `<details class="bolum__harita"><summary><span>${IKON.liste}Bu bölümde ${b.basliklar.length} başlık var</span><span class="bolum__harita-ac" aria-hidden="true"></span></summary><ol>${b.basliklar
         .map((x) => `<li><a href="#/bolum/${b.slug}/${x.id}" data-baslik="${x.id}">${esc(x.baslik)}</a></li>`)
         .join('')}</ol></details>`
@@ -323,6 +361,11 @@ ${son}
 </footer>
 </article>`;
 
+  if (b.slug === 'sorular') basliklariKatla('.icerik > h3', 'h2, h3, .anket', 'soru-detay');
+  if (adimAdim) basliklariKatla('.icerik > h2', 'h2, .anket, .gorevler', 'ders-detay');
+  dersleriKur(sahne, bildir, temizlikler);
+  profiliKur(sahne, bildir, temizlikler);
+  bosluklariHazirla();
   for (const kutu of $$('input[data-gorev]', sahne)) kutu.checked = Boolean(ilerleme.gorevler[kutu.dataset.gorev]);
   for (const grup of $$('.gorevler', sahne)) muhuruGuncelle(grup, false);
   for (const anket of $$('.anket', sahne)) {
@@ -351,7 +394,7 @@ ${son}
   durumuCiz();
   const hedef = hedefBaslik && document.getElementById(hedefBaslik);
   if (hedef) {
-    hedef.scrollIntoView({ block: 'start' });
+    basligaGit(hedef);
   } else {
     window.scrollTo(0, 0);
     kaldigiYeriTeklifEt(b);
@@ -370,7 +413,7 @@ function durumuCiz() {
     })
     .join('');
   durumKutusu.innerHTML = `<div class="durum__ic">
-<div class="durum__satir"><span class="durum__yer"><b>${esc(aktifBolum.etiket)}</b><span id="durum-baslik"></span></span><span class="durum__genel">Rehberin %${genelYuzde()}'i</span></div>
+<div class="durum__satir"><span class="durum__yer"><b>${esc(aktifBolum.etiket)}</b><span id="durum-baslik"></span></span><span class="durum__genel">İlerleme %${genelYuzde()}</span></div>
 <div class="durum__parcalar">${parcalar}</div>
 ${d.toplam ? `<div class="durum__satir durum__satir--alt"><span>Bu bölümde ${d.yapilan}/${d.toplam} iş yapıldı</span><a href="#isler" data-isler>İşlere git ${IKON.asagi}</a></div>` : ''}
 </div>`;
@@ -395,9 +438,10 @@ function yazilarCiz() {
   sahne.innerHTML = `<section class="arac-sayfa">
 <a class="geri" href="#/">← Yol haritası</a>
 <h1>Hazır yazılar</h1>
-<p class="arac-sayfa__giris">Rehberdeki bütün hazır yazılar burada. <b>Kopyala</b>'ya bas, Claude'u aç, mesaj kutusuna basılı tut ve <b>Yapıştır</b>'ı seç. Köşeli parantezli yerleri kendine göre değiştirmeyi unutma.</p>
+<p class="arac-sayfa__giris">Sarı alanları doldur. <b>Kopyala ve Gemini’yi aç</b> düğmesine dokun. Mesaj kutusuna basılı tut, yapıştır ve gönder.</p>
 ${gruplar}
 </section>`;
+  bosluklariHazirla();
   window.scrollTo(0, 0);
 }
 
@@ -413,7 +457,7 @@ function sozlukCiz() {
 <p class="arac-sayfa__giris">Rehberde altı noktalı çizili kelimelere dokununca anlamı açılır. Hepsi burada da var.</p>
 <label class="ara"><span class="ara__ikon">${IKON.ara}</span><input type="search" id="sozluk-ara" placeholder="Kelime ara" autocomplete="off" aria-label="Sözlükte ara"></label>
 <dl class="sozluk">${liste.map((s) => `<div class="sozluk__satir" data-ara="${esc(s.terim.toLocaleLowerCase('tr'))} ${esc(s.anlam.toLocaleLowerCase('tr'))}"><dt>${esc(s.terim)}</dt><dd>${esc(s.anlam)}</dd></div>`).join('')}</dl>
-<p class="sozluk__bos" hidden>Bu kelime sözlükte yok. Claude'a sorabilirsin: “[kelime] ne demek, sade anlat.”</p>
+<p class="sozluk__bos" hidden>Bu kelime sözlükte yok. Gemini’ye sorabilirsin: “[kelime] ne demek, sade anlat.”</p>
 </section>`;
   const ara = $('#sozluk-ara');
   ara.addEventListener('input', () => {
@@ -444,6 +488,7 @@ function icindekileriCiz() {
     })
     .join('');
   $('#icindekiler').innerHTML = `<a class="cek-ana" href="#/">${IKON.ev}Yol haritası</a>
+<a class="cek-ana" href="#/videolar">${IKON.medya}Video şablonları</a>
 <ol class="cek-liste">${satirlar}</ol>
 <p class="cekmece__ara-baslik">Araçlar</p>
 <a class="cek-ana" href="#/yazilar">${IKON.kopya}Hazır yazılar</a>
@@ -522,7 +567,7 @@ function kaldigiYeriTeklifEt(b) {
   void devamCipi.offsetWidth;
   devamCipi.classList.add('gorunur');
   devamCipi.onclick = () => {
-    document.getElementById(yer.baslik)?.scrollIntoView({ block: 'start', behavior: azHareket ? 'auto' : 'smooth' });
+    basligaGit(document.getElementById(yer.baslik), azHareket ? 'auto' : 'smooth');
     devamCipi.hidden = true;
   };
   const zaman = setTimeout(() => {
@@ -570,6 +615,15 @@ function etkilesimleriBagla() {
   });
 
   sahne.addEventListener('click', (e) => {
+    const baglanti = e.target.closest('a[href^="#/bolum/"]');
+    if (baglanti && baglanti.hash === location.hash && !baglanti.hasAttribute('data-baslik')) {
+      const hedef = document.getElementById(location.hash.split('/')[3]);
+      if (hedef) {
+        e.preventDefault();
+        basligaGit(hedef);
+        return;
+      }
+    }
     const terim = e.target.closest('.terim');
     if (terim) {
       terimiGoster(terim.dataset.terim);
@@ -597,7 +651,7 @@ function etkilesimleriBagla() {
     if (baslikLinki) {
       e.preventDefault();
       baslikLinki.closest('details')?.removeAttribute('open');
-      document.getElementById(baslikLinki.dataset.baslik)?.scrollIntoView({ block: 'start', behavior: azHareket ? 'auto' : 'smooth' });
+      basligaGit(document.getElementById(baslikLinki.dataset.baslik), azHareket ? 'auto' : 'smooth');
     }
   });
 
@@ -660,27 +714,78 @@ function anketiGoster(anket, secim, animasyon) {
   }
 }
 
-async function komutuKopyala(dugme) {
-  const pre = dugme.closest('.komut').querySelector('.komut__metin');
-  const metin = pre.textContent;
-  try {
-    await navigator.clipboard.writeText(metin);
-  } catch {
-    const aralik = document.createRange();
-    aralik.selectNodeContents(pre);
-    const secim = getSelection();
-    secim.removeAllRanges();
-    secim.addRange(aralik);
-    document.execCommand('copy');
-    secim.removeAllRanges();
+function bosluklariHazirla() {
+  for (const not of $$('.komut__not', sahne)) {
+    not.textContent = 'Sarı alanları doldur. Yazın kendiliğinden güncellenir.';
+    for (const bosluk of $$('mark', not.closest('.komut'))) {
+      const etiket = document.createElement('label');
+      const ipucu = bosluk.textContent.slice(1, -1);
+      etiket.textContent = ipucu;
+      const girdi = document.createElement('input');
+      girdi.type = 'text';
+      girdi.autocomplete = 'off';
+      girdi.placeholder = 'Buraya yaz';
+      girdi.oninput = () => { bosluk.textContent = girdi.value.trim() || `[${ipucu}]`; };
+      etiket.append(girdi);
+      not.append(etiket);
+    }
   }
+  for (const komut of $$('.komut', sahne)) {
+    const proje = kayitliProje();
+    komut.insertAdjacentHTML('beforeend', `<div class="gemini-islem">
+      <button type="button" class="islem" data-aktar>Kopyala ve Gemini’yi aç ↗</button>
+      <p>${proje.ad ? esc(proje.ad) + ' için hazırlanan' : 'Kopyalanan'} metni mesaj kutusuna yapıştır ve gönder.</p>
+      <details><summary>Göndereceğim metni gör</summary><div class="duz-metin"></div>
+        ${navigator.share ? '<button type="button" class="islem" data-paylas>Uygulamayla paylaş</button><p>Listede Gemini görünüyorsa onu seç. Göndermeden önce metni kontrol et.</p>' : ''}
+      </details>
+    </div>`);
+    const guncelle = () => {
+      $('.duz-metin', komut).textContent = istekHazirla($('.komut__metin', komut).textContent);
+    };
+    komut.addEventListener('input', guncelle);
+    $('[data-aktar]', komut).onclick = (e) => komutuKopyala(e.currentTarget, true);
+    const paylas = $('[data-paylas]', komut);
+    if (paylas) paylas.onclick = () => komutuKopyala(paylas, false, true);
+    guncelle();
+  }
+}
+
+async function komutuKopyala(dugme, ac = false, paylas = false) {
+  const komut = dugme.closest('.komut');
+  const bos = $$('.komut__not input', komut).find((girdi) => !girdi.value.trim());
+  if (bos) {
+    bos.focus();
+    return bildir('Önce sarı alana kendi bilgini yaz.');
+  }
+  const pre = komut.querySelector('.duz-metin');
+  pre.textContent = istekHazirla(komut.querySelector('.komut__metin').textContent);
+  const detay = pre.parentElement;
+  if (paylas) {
+    try {
+      await navigator.share({ text: pre.textContent });
+    } catch (hata) {
+      if (hata.name !== 'AbortError') bildir('Paylaşım açılamadı. Kopyala düğmesini kullanabilirsin.');
+    }
+    return;
+  }
+  detay.open = true;
+  if (ac) {
+    await kopyalaVeAc(pre.textContent, pre, geminiAdresi(), bildir);
+    if (!getSelection()?.toString()) detay.open = false;
+    return;
+  }
+  if (!await panoyaYaz(pre.textContent, pre)) {
+    bildir('Seçili metne basılı tutup Kopyala’ya dokun.');
+    return;
+  }
+  detay.open = false;
   dugme.classList.add('kopyalandi');
   dugme.lastChild.textContent = 'Kopyalandı';
   setTimeout(() => {
     dugme.classList.remove('kopyalandi');
     dugme.lastChild.textContent = 'Kopyala';
   }, 2200);
-  bildir("Kopyalandı. Claude'u aç, mesaj kutusuna basılı tut ve Yapıştır'a bas.");
+  bildir('Kopyalandı. Mesaj alanına basılı tut ve Yapıştır’a dokun.');
 }
 
 let bildirimZamani;
@@ -772,7 +877,11 @@ function ekranTuruKur(fig) {
   let aktif = -1;
   let kutu = null;
   let animasyon = 0;
-  let oynuyor = !azHareket;
+  let oynuyor = false;
+  const adimAnahtari = `adim:${kitapId}:${document.body.dataset.hesap || 'demo'}:${fig.dataset.tur}`;
+  const sonraki = $('[data-yon="1"]', fig);
+  const onceki = $('[data-yon="-1"]', fig);
+  sonraki.classList.add('ekran-ileri');
   let gorunur = false;
   let zamanlayici = null;
 
@@ -825,6 +934,10 @@ function ekranTuruKur(fig) {
       a.setAttribute('aria-current', i === aktif ? 'step' : 'false');
     });
     sayac.textContent = `${aktif + 1} / ${toplam}`;
+    onceki.disabled = aktif === 0;
+    sonraki.textContent = aktif === toplam - 1 ? 'Başa dön' : 'İleri →';
+    sonraki.setAttribute('aria-label', aktif === toplam - 1 ? 'Başa dön' : 'Sonraki adım');
+    if (kullanici) yerel(adimAnahtari, aktif);
     if (kullanici) durdur();
     else planla();
   };
@@ -860,7 +973,14 @@ function ekranTuruKur(fig) {
   });
 
   oynatmaDugmesi();
-  git(0, false);
+  const kayit = yerel(adimAnahtari);
+  git(Number.isInteger(kayit) && kayit >= 0 && kayit < toplam ? kayit : 0, false);
+  // Kapalı bir ayrıntının içindeki SVG ancak bölüm açılınca ölçülebilir.
+  const detay = fig.closest('details');
+  if (detay) detay.addEventListener('toggle', () => {
+    if (detay.open) git(aktif, false);
+    else clearTimeout(zamanlayici);
+  });
 
   let gozlemci = null;
   if ('IntersectionObserver' in window) {

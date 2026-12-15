@@ -1,124 +1,108 @@
 ---
-baslik: Takıldığın yerler
+baslik: Nerede takıldın?
 etiket: Ek
-kisa: Takıldığın yerler
+kisa: Sorular ve cevaplar
 simge: soru
 surum: "1.1"
-ozet: Şifre, kod, video yükleme, hesap güvenliği ve yapay zeka: en sık takılınan yerler ve çözümleri.
+ozet: Hesabına giremiyorsan, bir düğmeyi bulamadıysan veya videon yüklenmiyorsa buraya bak.
 ---
 
-Okurlarımızın en çok takıldığı yerleri burada topladık. Bir sorun yaşarsan önce buraya bak. Burada yoksa ekran görüntüsü al ve Claude'a sor; nasıl yapılacağını 1. bölümde anlattık.
+Soruna dokun. Cevap hemen altında açılır.
 
-Bu sayfayı baştan sona okumana gerek yok. Yukarıdaki **Bu bölümde neler var?** listesine dokun, sorununa en yakın başlığa git.
+## Instagram hesabım
 
-## Instagram'a giriş
+### Şifremi unuttum
 
-### Instagram şifremi unuttum
+Giriş ekranında [[Şifreni mi unuttun?]] seçeneğine dokun. Kullanıcı adını, telefon numaranı veya e-posta adresini gir. Instagram’ın gösterdiği adımları izleyerek yeni bir şifre belirle.
 
-1. Instagram'ı aç. Giriş ekranında [[Şifreni mi unuttun?]]'a bas.
-2. Kullanıcı adını, e-postanı ya da telefon numaranı yaz.
-3. Telefonuna ya da e-postana bir kod veya link gelir. Kodu yaz ya da linke bas.
-4. Yeni bir şifre belirle. Bir kağıda yaz, evde sakla.
+### Telefonuma kod gelmedi
 
-E-posta gelmediyse Gereksiz ya da Spam klasörüne bak. Hesabı açarken hangi e-postayı ya da telefonu kullandığını hatırlamıyorsan ikisini de dene.
+Numaranı ve ülke kodunu kontrol et. Telefonun çektiğinden emin ol. Biraz bekle, ardından [[Kodu tekrar gönder]] seçeneğini kullan. E-postayla kayıt olduysan gereksiz posta klasörüne de bak.
 
-### Telefonuma kod gelmiyor
+### Kişisel hesabımla dükkan hesabım karıştı
 
-- Bir dakika bekle. Kodlar bazen geç gelir.
-- Telefonun çekiyor mu, kontrol et. Uçak modu açıksa kapat.
-- [[Kodu tekrar gönder]]'e bas. Birkaç kez denedikten sonra Instagram bir süre beklemeni isteyebilir; yarım saat sonra tekrar dene.
-- İki adımlı doğrulamayı açarken yedek kodları kaydettiysen onlardan birini kullan.
+Profilindeki kullanıcı adına dokun. Listeden dükkan hesabını seç. Yeni bir paylaşım yapmadan önce üstteki adı tekrar kontrol et. [İkinci hesap eklemeyi göster](#/bolum/instagram/b-kisisel-hesabim-var).
 
-### Hesabım çalındı ya da şifrem kendiliğinden değişti
+### Kullanıcı adım kabul edilmiyor
 
-Hemen harekete geç:
+Boşlukları kaldır. Türkçe harfleri değiştir. Örneğin **Güneş Fırını** için **gunesfirini** yaz. Başkası kullanıyorsa sonuna semtini ekle. [Kendi dükkanıma uygun adlar bul](#/bolum/instagram/b-2-kullanici-adini-sec).
 
-1. Instagram'dan gelen e-postalara bak. "Şifren değiştirildi" ya da "e-posta adresin değiştirildi" diye bir e-posta geldiyse içinde **"Bunu ben yapmadım"** ya da **"Hesabını güvenceye al"** linki vardır. Ona bas.
-2. Giriş ekranında [[Şifreni mi unuttun?]]'dan yeni şifre almayı dene.
-3. Giremiyorsan giriş ekranında [[Yardım al]] ya da [[Hesabım ele geçirildi]] seçeneğini kullan. Instagram kimliğini doğrulamak için senden yüzünü gösteren kısa bir video isteyebilir.
-4. Takipçilerine başka bir yoldan, mesela WhatsApp'tan, haber ver: "Hesabımız çalındı, o hesaptan gelen mesajlara itibar etmeyin."
+### Biyografim sığmıyor
 
-Bir daha olmaması için hesabını geri alınca ilk iş iki adımlı doğrulamayı aç. 2. bölümde adım adım gösterdik.
+Dükkanının adı zaten profilinde yazıyor. Biyografide tekrar etme. Ürününü, semtini ve saatlerini yaz. [Metnin uzunluğunu kontrol et](#/bolum/instagram/b-4-profilini-doldur).
 
-:::kutu tur="dikkat" baslik="Hesabını geri getiririz diyenlere para verme"
-Hesabın çalınınca "biz geri getiririz" diye yazan kişiler çıkar. Bunların neredeyse hepsi ikinci bir dolandırıcılık. Hesabını sadece Instagram'ın kendi uygulaması ve e-postaları üzerinden geri alabilirsin.
-:::
+### Hesabıma başkası girmiş olabilir
+
+Instagram’ı kendin aç. Hesabına girebiliyorsan şifreni değiştir. Hesaplar Merkezi’nde giriş yapılan cihazları kontrol et. Tanımadığın cihazlardan çıkış yap ve iki adımlı doğrulamayı aç.
+
+Giremiyorsan [Instagram’ın hesap kurtarma sayfasını aç](https://www.instagram.com/hacked/). Hesabını geri alma karşılığında para isteyenlere güvenme. Yakınlarına ve müşterilerine başka bir kanaldan haber ver.
 
 ## Video ve paylaşım
 
-### Video yüklenmiyor, yarıda kalıyor
+### Videom yüklenmiyor
 
-- **İnternete bak.** Mobil internetin zayıfsa dükkanın Wi-Fi'ına bağlan. Video yüklemek çok veri harcar.
-- **Instagram'ı kapatma.** Yükleme sürerken uygulamadan çıkarsan yükleme durabilir. Ekranın üstünde yükleme çubuğu bitene kadar bekle.
-- **Videoyu kısalt.** 1 dakikayı geçen videolar daha geç yüklenir. 30 saniye yeter.
-- **Instagram'ı güncelle.** App Store ya da Play Store'da Instagram'ı ara; [[Güncelle]] yazıyorsa bas.
-- **Telefonu kapatıp aç.** Çoğu tuhaf sorunu çözer.
+İnternet bağlantını kontrol et. Telefonunda boş yer olup olmadığına bak. Instagram’ı güncelledikten sonra tekrar dene. Aynı videoyu yeniden göndermeden önce profilinde paylaşılıp paylaşılmadığını kontrol et.
 
-### Telefonumun hafızası doldu
+### Telefonumda yer kalmadı
 
-Video çekmek telefonda çok yer kaplar. Yer açmak için:
+Önemli çekimlerini yedekle. Yedeği açıp videoların oynadığından emin ol. Sonra yalnızca gereksiz kopyaları sil. Telefonunun depolama ayarlarından hangi uygulamaların fazla yer kapladığına bakabilirsin.
 
-1. **Paylaştığın videoların kopyalarını sil.** Instagram'da paylaştığın video Instagram'da durur; telefondaki kopyası gerekmez. Ama hiç kaybetmek istemiyorsan önce bir bilgisayara ya da buluta yedekle.
-2. **"Son silinenler" klasörünü boşalt.** Fotoğraflar uygulamasında sildiğin şeyler 30 gün orada bekler ve yer kaplamaya devam eder.
-3. **WhatsApp'ı temizle.** WhatsApp ayarlarında [[Depolama ve veriler]] kısmına gir; büyük dosyaları ve videoları sil.
-4. **Kullanmadığın uygulamaları sil.**
+### Müziğin sesi kesildi
 
-### Videomun sesi gitti ya da müzik kaldırıldı
+İşletme hesaplarında bazı parçalar kullanılamayabilir. Instagram’ın hesabına sunduğu ve kullanma iznin olan bir parçayı seç. İstersen videoyu kendi sesinle paylaş.
 
-Instagram, izni olmayan müzik duyarsa videonun sesini kapatabilir. Arkada radyo, televizyon ya da telefonundan çalan bir şarkı olabilir. Çözüm: Çekerken arkadaki müziği kapat. Müzik istiyorsan paylaşırken Instagram'ın kendi müzik listesinden ekle.
+### Yanlış bir şey paylaştım
 
-### Yanlış videoyu paylaştım ya da açıklamada hata var
+Yazıda hata varsa gönderinin yanındaki üç noktaya dokun. [[Düzenle]] seçeneğiyle metni değiştir. Görüntüde özel bilgi varsa paylaşımı hemen kaldır. Düzelttiğin videoyu baştan sona izledikten sonra yeniden yükle.
 
-- **Açıklamayı düzeltmek için:** Videona git, sağ üstteki üç noktaya bas, [[Düzenle]]'yi seç. Açıklamayı ve konumu değiştirebilirsin. Videonun kendisini değiştiremezsin.
-- **Videoyu kaldırmak için:** Üç noktaya bas, [[Sil]]'i seç. Silinen video 30 gün boyunca [[Son silinenler]]'de bekler; fikrini değiştirirsen geri alabilirsin.
+### Videom az izlendi
 
-### Videom hiç izlenmiyor
+Videoyu sesi kapalıyken izle. İlk iki saniyede ne yaptığın belli mi? Başta uzun bir bekleme varsa o kısmı kes. Sonraki paylaşımda ürünü daha yakından göster.
 
-İlk haftalarda 50-200 izlenme normaldir. Şunları kontrol et:
+## Gemini ve hazır yazılar
 
-- Video dik mi, 30 saniyeden kısa mı?
-- İlk 2 saniyede bir hareket ya da merak var mı?
-- Konum ekledin mi?
-- Hesabın gizli mi? Profilinde üç çizgi, [[Hesap gizliliği]]: **Gizli hesap** kapalı olmalı. Gizli hesabın videolarını sadece takipçiler görür.
+### Gemini başka bir sohbet açtı
 
-## Claude
+Önce doğru Google hesabını kullandığından emin ol. [Dükkan bilgilerini aç](#/bolum/yapay-zeka). **Gemini sohbetimi bağla** alanındaki adresi kontrol et. Gerekirse adresi silip kaydet. Sonra Gemini menüsünden kendi sohbetini seç.
 
-### "Mesaj sınırına ulaştın" diyor
+### Gemini açıldı ama yazı gelmedi
 
-Ücretsiz kullanımda belli bir süre içinde gönderebileceğin mesaj sayısı sınırlıdır. Uyarıda ne zaman tekrar yazabileceğin yazar; genelde birkaç saat. Beklerken işine devam et. Uzun sohbetler sınırı daha hızlı doldurur; her yeni iş için yeni bir sohbet açıp dükkan kartını yapıştırmak daha verimlidir.
+Mesaj alanına basılı tutup [[Yapıştır]] seçeneğine dokun. Yazı görünmüyorsa rehbere dön. **Kopyala** düğmesine dokun ve yeniden dene. Son olarak gönder okuna dokun.
 
-### Cevap çok uzun ya da anlamıyorum
+### Gemini cevaba fazladan cümle ekledi
 
-Aynı sohbette altına yaz: "Bunu daha kısa ve sade anlat, zor kelime kullanma." Ya da "Bunu 3 madde halinde anlat." Anlamadığın bir kelime varsa "Biyografi ne demek?" diye sor. Utanılacak bir şey yok; o bunun için var.
+Aynı sohbete “Sadece paylaşacağım metni ver. Başına veya sonuna başka bir şey yazma.” yaz. Biyografi hazırlıyorsan [doğrudan kopyalayabileceğin taslağı aç](#/bolum/instagram/b-4-profilini-doldur).
 
-### Yanlış bilgi verdi
+### Videolar menüsü yok
 
-Yapay zeka bazen emin bir dille yanlış şey söyler. Özellikle Instagram'ın menü adlarında yanılabilir, çünkü Instagram menülerini sık değiştiriyor. Söylediği menüyü bulamazsan ekran görüntüsü gönder: "Söylediğin menü bende yok, ekranım bu." Görüntüye bakıp düzeltir.
+Video oluşturma seçeneği kullandığın hesaba, plana ve kullanım sınırlarına bağlı. [Bir şablon seç](#/videolar). **Telefonla çek** bölümündeki adımları izleyerek videoyu kendin de çekebilirsin.
 
-Fiyat, vergi, kanun ve sağlıkla ilgili söylediklerini mutlaka bilen birine sor.
+### Fotoğrafım Gemini’de görünmüyor
 
-## Bu rehber
+Rehberde seçtiğin fotoğraf cihazında kalır. Gemini’de [[Resim ekle]] düğmesine dokun. Aynı fotoğrafı seçip metni yapıştır.
 
-### Rehbere giriş şifremi kaybettim
+### Konuşma anlaşılmıyor
 
-Satın aldığında gelen e-postada şifren yazıyor. E-postanda "Rehberin hazır" diye arat. Bulamazsan o e-postaya cevap yaz; sana yeni bir şifre gönderelim.
+Cümleni kısalt. Arka plan müziğini kaldır. Yine istediğin gibi olmadıysa görüntünün üzerine kendi sesini kaydet.
 
-### Başka bir telefondan nasıl açarım?
+## Rehberi kullanırken
 
-E-postadaki linke yeni telefondan bas ve aynı şifreyi gir. İşaretlediğin işler ve cevapların bizim tarafta saklanıyor; yeni telefonda da kaldığın yerden devam edersin.
+### Telefonumu değiştirdim
 
-### Yazılar çok küçük ya da çok büyük
+Demoda işaretlediğin adımlar ve dükkan bilgilerin kullandığın tarayıcıda saklanır. Şifreli sürümde görevler ve anketler hesabına bağlıdır. Dükkan bilgilerini yeni cihazda tekrar girmen gerekir.
 
-Rehberin üst köşesindeki **Aa** düğmesine bas. Dört yazı boyutu arasından seç. Aynı yerden **Gece** görünümüne de geçebilirsin; karanlıkta okurken gözünü yormaz.
+### Rehberin şifresini unuttum
 
-### Yeni bölüm geldi mi, nasıl anlarım?
+Demo şifresiz açılır. Şifreli sürümü kullanıyorsan e-postanda “Rehberin hazır” diye ara. Bulamazsan satın alma e-postasını yanıtlayarak yardım iste.
 
-Rehberi açtığında ana sayfanın üstünde sarı bir **Rehberin güncellendi** kutusu çıkar. Yeni eklenen bölümlerin yanında **Yeni** yazar. Ayrıca bir şey yapman gerekmez; aynı link, aynı şifre.
+### Yazılar çok küçük
+
+Sağ üstteki [[Aa]] düğmesine dokun. Sana uygun yazı boyutunu seç. Aynı menüden gece görünümünü de açabilirsin.
 
 :::anket id="takilma-yeri"
-Bu rehberi okurken en çok nerede takıldın?
-- Instagram'ın menülerinde => En sık takılınan yer burası; Instagram menülerini sık değiştiriyor. Ekran ekran gösterimleri bu yüzden ekledik. Bulamadığın menüyü ekran görüntüsüyle Claude'a sor; bir sonraki güncellemede o ekranı da ekleyelim.
-- Video çekmekte => 3. bölümdeki çekim günü kontrol listesine bir göz at. İlk 5 video en zorudur, sonra el alışır.
-- Yapay zekayla konuşmakta => Her mesajın başına dükkan kartını yapıştırdığından emin ol. Cevabı beğenmezsen "daha kısa", "daha sade" diye düzelttir.
-- Hiçbir yerde takılmadım => Eline sağlık. Bir arkadaşın da işine yarar mı, düşün.
+En çok nerede zorlandın?
+- Instagram menülerinde => İkinci bölümden yapmak istediğin işlemi seç. Sarı işareti takip edip her adımda İleri’ye dokun.
+- Video çekerken => Tek fotoğrafla başla. Ürünü pencerenin yanına koy ve telefonu dik tut.
+- Gemini’ye ne yazacağımı bulurken => Menüden Hazır yazılar’ı aç. Bir örnek seç ve sarı alanları doldur.
+- Bir sorun yaşamadım => İlk ayın planına dön. Bugün yapacağın tek bir iş seç.
 :::

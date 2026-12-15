@@ -155,18 +155,6 @@ def avatar(cx, cy, rr):
     return c(cx, cy, rr, RED) + kase(cx, cy + rr * 0.12, rr * 1.0)
 
 
-def yildiz(cx, cy, rr, renk=BG):
-    """Yapay zeka uygulamasının simgesi yerine sade bir yıldız."""
-    out = []
-    for i in range(6):
-        import math
-        a = math.pi * i / 6
-        dx, dy = math.cos(a) * rr, math.sin(a) * rr
-        out.append('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%.1f" stroke-linecap="round"/>' % (
-            cx - dx, cy - dy, cx + dx, cy + dy, renk, rr * 0.32))
-    return ''.join(out)
-
-
 def ig_alt(arti=None, profil=None, koyu=False):
     zem, renk = ('#000000', BG) if koyu else (BG, INK)
     out = [r(0, 548, W, 52, zem), r(0, 548, W, 0.6, '#262626' if koyu else LINE)]
@@ -259,7 +247,7 @@ def kazan(cx, cy, boy, buhar=True):
     return ''.join(out)
 
 
-def tabela_dukkan(cx, cy, rr):
+def tabela_dukkan(cx, cy, rr, ad='KADİR USTA'):
     """Profil fotoğrafı: tentesi ve tabelasıyla küçük bir dükkan."""
     out = [c(cx, cy, rr, CREAM)]
     bx, by, bw, bh = cx - rr * 0.62, cy - rr * 0.05, rr * 1.24, rr * 0.7
@@ -271,7 +259,7 @@ def tabela_dukkan(cx, cy, rr):
     for i in range(6):
         out.append(r(cx - rr * 0.68 + i * serit, by - rr * 0.22, serit, rr * 0.22, RED if i % 2 == 0 else BG))
     out.append(r(cx - rr * 0.55, by - rr * 0.5, rr * 1.1, rr * 0.26, BROWN, 2))
-    out.append(t(cx, by - rr * 0.31, 'KADİR USTA', rr * 0.17, BG, 800, 'middle'))
+    out.append(t(cx, by - rr * 0.31, ad, rr * 0.17, BG, 800, 'middle'))
     return ''.join(out)
 
 
@@ -361,44 +349,50 @@ def ana_ekran():
     yaz('ana-ekran.svg', svg([a, b, c_, d]))
 
 
-# ---------------------------------------------------------------- 2. Claude'u kur
+# ---------------------------------------------------------------- Gemini
 
-def claude_kur():
-    sonuclar = ''.join(r(18 + i * 90, 236, 84, 170, '#f6ece4', 12)
-                       + r(28 + i * 90, 256, 50, 14, BG, 7) + r(44 + i * 90, 280, 50, 22, ORANGE, 8)
-                       + r(28 + i * 90, 312, 58, 14, BG, 7) + r(28 + i * 90, 334, 40, 14, BG, 7)
-                       + r(28 + i * 90, 380, 64, 16, BG, 8) for i in range(3))
-    alt = r(0, 548, W, 52, '#f7f7f7') + r(0, 548, W, 0.6, LINE) + ''.join(
-        ikon(ad, 18 + i * 60, 560, 24, IOS if ad == 'ara' else INK3, 2) for i, ad in enumerate(['ev', 'kitap', 'grafik', 'kisi', 'ara']))
-    a = sahne('a', zemin(), durum(), t(18, 80, 'Ara', 28, INK, 800),
-              hedef(1, 14, 92, 272, 40, r(16, 94, 268, 36, '#eeeef0', 10), ikon('ara', 26, 102, 20, INK3, 2.2),
-                    t(54, 117, 'Claude', 15.5, INK), c(266, 112, 8, '#c4c4c6'), ikon('kapat', 261, 107, 10, BG, 3)),
-              r(18, 150, 64, 64, ORANGE, 15), yildiz(50, 182, 16),
-              hedef(2, 88, 156, 116, 44, t(94, 174, 'Claude', 15.5, INK, 700), t(94, 193, 'Anthropic', 12.5, INK3)),
-              hedef(3, 222, 164, 64, 34, r(224, 166, 60, 30, '#eeeef0', 15), t(254, 186, 'Al', 14.5, IOS, 800, 'middle')),
-              sonuclar,
-              r(18, 428, 50, 50, BG3, 12), r(80, 438, 120, 9, BG3, 4.5), r(80, 456, 80, 8, BG3, 4),
-              alt)
+def gemini():
+    """Sadeleştirilmiş ekranlar. Her durakta tek bir işlem vurgulanır."""
+    mavi, soluk = '#174986', '#e6effe'
+    bas = zemin('#f7f9ff') + durum()
+    menu = hedef(1, 12, 42, 40, 40, r(12, 42, 40, 40, BG, 16), ikon('menu', 19, 49, 26))
+    acilis = sahne('basla', bas, menu, t(68, 69, 'Gemini', 21, INK, 750),
+                   t(26, 242, 'Merhaba', 27, mavi, 800), t(26, 275, 'Bugün ne yapalım?', 21, INK, 700),
+                   r(12, 460, 276, 109, BG, 22), t(30, 495, 'Gemini’ye sor', 16, INK2),
+                   ikon('arti', 27, 525), ikon('mikrofon', 242, 525))
+    def satir(y, baslik, simge):
+        return r(14, y, 272, 52, soluk, 14) + ikon(simge, 28, y+14, 24, mavi) + t(66, y+33, baslik, 16, mavi, 700)
+    def yan_menu(hedef_no, secim):
+        return sahne('menu', bas, t(20, 72, 'Menü', 22, INK, 800), satir(104, 'Yeni sohbet', 'kalem'),
+                     hedef(hedef_no, 14, 172, 272, 52, satir(172, 'Videolar', 'reels')) if secim == 'video' else satir(172, 'Videolar', 'reels'),
+                     t(20, 272, 'Not defterleri', 17, INK, 800),
+                     hedef(hedef_no, 14, 293, 272, 52, satir(293, 'Yeni not defteri', 'arti')) if secim == 'defter' else satir(293, 'Yeni not defteri', 'arti'),
+                     t(20, 410, 'Son sohbetler', 16, INK2, 700), r(20, 434, 204, 10, BG3, 5), r(20, 468, 158, 10, BG3, 5))
+    ad = sahne('ad', bas, t(18, 84, 'Yeni not defteri', 23, INK, 800), t(20, 164, 'Ad', 15, INK2, 600),
+               hedef(3, 16, 178, 268, 62, cer(16, 178, 268, 62, mavi, 12, 2, BG), t(32, 216, 'Dükkanım', 19, INK, 700)),
+               mavi_dugme(268, 'Oluştur', renk=mavi), klavye())
+    giris = sahne('mesaj', bas, t(18, 76, 'Dükkanım', 22, INK, 800), satir(115, 'Kaynak ekle', 'arti'),
+                  r(18, 328, 116, 44, INK, 12), t(42, 356, 'Yapıştır', 16, BG, 700),
+                  hedef(4, 14, 386, 272, 156, cer(14, 386, 272, 156, mavi, 20, 2, BG),
+                        t(31, 420, 'Mahalle Fırını', 18, INK, 700), t(31, 450, 'Simit ve ekmek yapıyoruz.', 15, INK2),
+                        c(249, 506, 21, mavi), ikon('yukari', 237, 494, 24, BG)))
+    tekrar = sahne('tekrar', bas, t(20, 80, 'Not defterleri', 22, INK, 800), satir(115, 'Yeni not defteri', 'arti'),
+                    hedef(5, 14, 186, 272, 52, satir(186, 'Dükkanım', 'kitap')))
+    yaz('gemini-defter.svg', svg([acilis, yan_menu(2, 'defter'), ad, giris, tekrar]))
 
-    b = sahne('b', zemin(), durum(), r(122, 110, 56, 56, ORANGE, 14), yildiz(150, 138, 14),
-              t(150, 214, 'Giriş yap', 22, INK, 800, 'middle'),
-              t(150, 240, 'Google hesabınla ya da e-postanla', 13, INK3, None, 'middle'),
-              hedef(4, 22, 298, 256, 52, cer(24, 300, 252, 48, LINE, 24, 1.4, BG), c(56, 324, 11, BG2),
-                    t(56, 329, 'G', 13, INK, 800, 'middle'), t(160, 329, 'Google ile devam et', 14, INK, 700, 'middle')),
-              r(24, 358, 252, 48, INK, 24), t(150, 387, 'Apple ile devam et', 14, BG, 700, 'middle'),
-              t(150, 436, 'veya', 12.5, INK3, None, 'middle'),
-              cer(24, 450, 252, 46, LINE, 12, 1.4, BG), t(40, 478, 'E-posta adresin', 13.5, INK3),
-              r(24, 506, 252, 46, '#3d3929', 12), t(150, 534, 'E-posta ile devam et', 14, BG, 700, 'middle'))
-
-    c_ = sahne('c', zemin('#faf9f5'), durum(), ikon('menu', 16, 44, 24, INK, 2), t(150, 62, 'Yeni sohbet', 14.5, INK, 700, 'middle'),
-               ikon('kalem', 260, 44, 22, INK, 2),
-               yildiz(150, 236, 18, ORANGE), t(150, 290, 'Bugün ne yapalım?', 18, INK2, None, 'middle'),
-               cer(12, 448, 276, 116, LINE, 24, 1.4, BG),
-               hedef(5, 14, 452, 270, 58, t(32, 484, 'Mesajını buraya yaz', 14.5, INK3)),
-               ikon('arti', 26, 524, 22, INK2, 2),
-               hedef(6, 204, 516, 40, 40, ikon('mikrofon', 212, 524, 24, INK2, 2)),
-               c(264, 536, 16, ORANGE), ikon('yukari', 255, 527, 18, BG, 2.6))
-    yaz('claude-kur.svg', svg([a, b, c_]))
+    ekle = sahne('ekle', bas, t(20, 80, 'Videolar', 23, INK, 800), r(18, 112, 264, 198, soluk, 20),
+                 ikon('oynat', 120, 176, 60, mavi), hedef(3, 14, 332, 272, 118,
+                 satir(332, 'Resim ekle', 'kamera'), satir(398, 'Video ekle', 'reels')),
+                 r(16, 476, 268, 92, BG, 18), t(32, 516, 'Videonu tarif et', 16, INK2))
+    gonder = sahne('gonder', bas, t(20, 80, 'Videolar', 23, INK, 800), tabela_dukkan(150, 193, 82, 'FIRIN'),
+                   hedef(4, 15, 320, 270, 134, cer(15, 320, 270, 134, mavi, 18, 2, BG),
+                         t(30, 351, '8 saniye, dik video.', 16, INK, 700), t(30, 380, 'Fırının girişini göster.', 16),
+                         t(30, 409, 'Türkçe bir sesle…', 16), t(222, 438, '9:16', 15, mavi, 700)),
+                   hedef(5, 14, 486, 272, 52, satir(486, 'Gönder', 'gonder')))
+    son = sahne('indir', bas, t(20, 80, 'Videon hazır', 23, INK, 800),
+                r(52, 105, 196, 330, DARK, 18), tabela_dukkan(150, 245, 78, 'FIRIN'), ikon('oynat', 128, 358, 44, BG),
+                hedef(6, 14, 464, 272, 52, satir(464, 'Paylaş', 'paylas_ios')))
+    yaz('gemini-video.svg', svg([acilis, yan_menu(2, 'video'), ekle, gonder, son]))
 
 
 # ---------------------------------------------------------------- 3. Profesyonel hesaba geç
@@ -427,6 +421,50 @@ def ayarlar_listesi(hedefler):
         y += 46
     return ''.join(out)
 
+
+
+def instagram_kurulum():
+    bas = zemin() + durum()
+    def alan(n, y, etiket, deger):
+        return hedef(n, 16, y, 268, 68, cer(16, y, 268, 68, INK3, 11),
+                     t(30, y+23, etiket, 13, INK2), t(30, y+49, deger, 16, INK, 700))
+    def kayit(n, baslik, etiket, deger):
+        return sahne('adim%d' % n, bas, ust_cubuk(''), t(16, 113, baslik, 20, INK, 800),
+                      alan(n, 148, etiket, deger), mavi_dugme(240, 'İleri'), klavye())
+    ac = sahne('kayit', bas, t(150, 155, 'Instagram', 28, INK, 800, 'middle'),
+               mavi_dugme(280, 'Giriş yap'), hedef(1, 16, 481, 268, 46,
+               cer(16, 481, 268, 46, BLUE, 23), t(150, 510, 'Yeni hesap oluştur', 16, BLUE, 700, 'middle')))
+    yaz('hesap-ac.svg', svg([ac, kayit(2, 'Nasıl ulaşabiliriz?', 'Telefon veya e-posta', 'ornek@example.com'),
+           kayit(3, 'Kodunu gir', 'Onay kodu', '•  •  •  •  •  •'),
+           kayit(4, 'Şifre oluştur', 'Yeni şifre', '•  •  •  •  •  •  •  •  •  •  •  •'),
+           kayit(5, 'Doğum tarihin ne?', 'Doğum tarihi', 'Gün  /  Ay  /  Yıl'),
+           kayit(6, 'Adını yaz', 'Ad', 'Mahalle Fırını'),
+           kayit(7, 'Kullanıcı adı seç', 'Kullanıcı adı', 'mahallefirini')]))
+    def profil(tur):
+        ad = 'kisiselhesabim' if tur == 'ekle' else 'mahallefirini'
+        return bas + (hedef(1, 12, 42, 180, 36, t(18, 66, ad + '  ⌄', 17, INK, 800)) if tur == 'ekle' else t(18, 66, ad, 17, INK, 800)) + ikon('menu', 258, 45) + tabela_dukkan(57, 149, 39, 'FIRIN') + t(113, 150, 'Gönderi    Takipçi    Takip', 12, INK2) + ig_alt()
+    yaz('ikinci-hesap.svg', svg([sahne('profil', profil('ekle')),
+       sahne('sec', bas, ust_cubuk('Hesaplar'), satir(104, 'kisiselhesabim'), satir(160, 'Hesap ekle', 'arti', 2, BLUE)),
+       sahne('ekle', bas, ust_cubuk('Hesap ekle'), mavi_dugme(174, 'Mevcut hesaba giriş yap'),
+          hedef(3, 16, 240, 268, 48, cer(16, 240, 268, 48, BLUE, 20), t(150, 270, 'Yeni hesap oluştur', 15, BLUE, 700, 'middle')))]))
+    duzenle = sahne('profil', profil('duzenle'), t(18, 221, 'Mahalle Fırını', 16, INK, 800),
+                hedef(1, 14, 246, 134, 40, r(14, 246, 134, 40, BG2, 9), t(81, 271, 'Profili düzenle', 14, INK, 750, 'middle')),
+                r(154, 246, 132, 40, BG2, 9), t(220, 271, 'Profili paylaş', 14, INK, 700, 'middle'))
+    def duzenleme(ad, bolumler):
+        return sahne(ad, bas, ust_cubuk('Profili düzenle'), tabela_dukkan(150, 140, 40, 'FIRIN'), *bolumler)
+    kullanici = duzenleme('kullanici', [satir(252, 'Ad', sag='Mahalle Fırını'), satir(302, 'Kullanıcı adı', no=2, sag='mahallefirini'), satir(352, 'Biyografi')])
+    yeni = sahne('yeni', bas, ust_cubuk('Kullanıcı adı'), alan(3, 122, 'Kullanıcı adı', 'mahallefirini.bostanli'), klavye(),
+                 hedef(4, 226, 37, 60, 38, t(253, 62, 'Bitti', 16, BLUE, 700, 'middle')))
+    yaz('kullanici-adi.svg', svg([duzenle, kullanici, yeni]))
+    gorsel = duzenleme('bilgiler', [
+            hedef(2, 36, 190, 228, 39, t(150, 215, 'Fotoğrafı düzenle', 16, BLUE, 700, 'middle')),
+            satir(252, 'Ad', no=3, sag='Mahalle Fırını'), satir(302, 'Kullanıcı adı', sag='mahallefirini'),
+            satir(352, 'Biyografi', no=4), satir(402, 'Bağlantılar'), satir(452, 'İletişim seçenekleri')])
+    bio = sahne('bio', bas, ust_cubuk('Biyografi'), hedef(5, 16, 110, 268, 110, cer(16, 110, 268, 110, LINE, 12),
+                t(28, 141, 'Her sabah sıcak simit ve ekmek', 15), t(28, 169, 'Bostanlı, iskele karşısı', 15), t(28, 197, 'Pazar hariç 07.00–18.00', 15)),
+                r(28, 238, 104, 40, INK, 13), t(80, 264, 'Yapıştır', 15, BG, 700, 'middle'), klavye(),
+                hedef(6, 226, 37, 60, 38, t(253, 62, 'Bitti', 16, BLUE, 700, 'middle')))
+    yaz('profili-duzenle.svg', svg([duzenle, gorsel, bio]))
 
 def profesyonel():
     a = sahne('a', zemin(), durum(), t(18, 62, 'kadirustaiskembe', 16, INK, 800), ikon('arti_kare', 222, 44, 24),
@@ -763,29 +801,6 @@ def guvenlik():
 
 # ---------------------------------------------------------------- çizimler
 
-def kart_akisi():
-    def telefon(x):
-        return r(x, 14, 96, 172, INK, 16) + r(x + 4, 18, 88, 164, BG, 13)
-
-    def ok(x, metin):
-        return c(x, 100, 11, YELLOW) + ikon('sag', x - 8, 92, 16, INK, 2.6)
-    notlar = (telefon(8) + t(18, 40, 'Notlar', 11, '#c98a00', 800) + t(18, 60, 'Dükkan kartım', 10.5, INK, 800)
-              + ''.join(r(18, 70 + i * 12, w, 6, BG3, 3) for i, w in enumerate([68, 60, 72, 50, 66, 58, 40])))
-    yapistir = ('<g class="i-belir" style="--s:2">' + telefon(132) + t(142, 40, 'Yeni sohbet', 10.5, INK, 800)
-                + yildiz(180, 86, 9, ORANGE)
-                + cer(138, 122, 84, 54, '#c9c2b8', 10, 1, BG) + ''.join(r(144, 130 + i * 9, w, 5, '#e8d9c8', 2.5) for i, w in enumerate([66, 58, 70, 44]))
-                + '</g>')
-    cevap = ('<g class="i-belir" style="--s:4">' + telefon(256) + r(296, 30, 50, 44, '#f1e7dc', 9)
-             + ''.join(r(301, 37 + i * 8, w, 4, '#d9c3ad', 2) for i, w in enumerate([40, 36, 38, 26]))
-             + yildiz(272, 92, 5, ORANGE)
-             + ''.join(r(266, 104 + i * 11, w, 6, BG3, 3) for i, w in enumerate([72, 66, 74, 60, 70, 40]))
-             + '</g>')
-    alt = ''.join(t(x, 206, a1, 11.5, INK, 700, 'middle') + t(x, 222, a2, 11.5, INK2, None, 'middle')
-                  for x, a1, a2 in [(56, 'Kartın', "Notlar'da"), (180, 'Yeni sohbete', 'yapıştır'), (304, 'Seni tanıyarak', 'cevap verir')])
-    yaz('kart-akisi.svg', svg([notlar, '<g class="i-belir" style="--s:1">' + ok(118, 'Kopyala') + '</g>', yapistir,
-                               '<g class="i-belir" style="--s:3">' + ok(242, 'Yapıştır') + '</g>', cevap, alt], 360, 232))
-
-
 def kanca():
     out = [r(0, 0, 360, 190, '#fbf8f3', 14)]
     out.append(t(20, 32, 'Bir videonun 20 saniyesi', 12, INK3, 700))
@@ -909,7 +924,7 @@ def kitle(yakin):
 
 
 def otuz_gun():
-    haftalar = [('1. hafta', 'Kurulum', 'telefon', ('Claude, dükkan kartı,', 'Instagram profili')),
+    haftalar = [('1. hafta', 'Kurulum', 'telefon', ('Gemini, dükkan projesi,', 'Instagram profili')),
                 ('2. hafta', 'Düzen', 'saat', ('Çekim günü,', 'haftada 3 paylaşım')),
                 ('3. hafta', 'Dinle', 'yorum', ('Mesaj saati,', 'video defteri')),
                 ('4. hafta', 'Büyüt', 'grafik', ('Bir seri,', 'ilk küçük reklam'))]
@@ -927,7 +942,8 @@ IKONLAR['gozluk'] = 'M3 13a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0zM14 13a3.5 3.5 0 
 
 if __name__ == '__main__':
     ana_ekran()
-    claude_kur()
+    gemini()
+    instagram_kurulum()
     profesyonel()
     iyi_profil()
     paylas()
@@ -935,7 +951,6 @@ if __name__ == '__main__':
     istatistik()
     one_cikar()
     guvenlik()
-    kart_akisi()
     kanca()
     hafta_plani()
     isik(False)

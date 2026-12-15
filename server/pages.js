@@ -86,22 +86,23 @@ export function landing({ config, book, preview = false }) {
   const actionUrl = preview ? './oku/' : '/satin-al';
   const actionLabel = preview ? 'Rehberi aç' : 'Rehberi al';
   const steps = [
-    ['Yapay zekayı çırağın yap', "Telefonuna Claude'u kur. Dükkanını anlatan kartını bir kere hazırla, her gün kullan."],
-    ['Instagram sayfanı aç', 'Dükkana ayrı hesap, düzgün bir profil, doğru adres ve saat. Müşteri seni 5 saniyede anlasın.'],
-    ['İçeriklerini yükle', 'Telefonla, tek başına, ekipmansız. İlk 2 saniye kuralıyla insanları durduran videolar.'],
-    ['Müşteriyle konuş', 'Hazır cevaplar, kötü yoruma soğukkanlı cevap, kaçan mesaj kalmasın.'],
-    ['Tutanı büyüt', 'Hangi video tuttu, neden tuttu, benzerini nasıl çekersin. Sayılara bakmayı öğren.'],
-    ['Reklamı dene', 'Önce bedava test et. Sonra az parayla, sadece dükkanının çevresindeki insanlara göster.'],
+    ['Dükkanını tanıt', 'Dükkanının adını ve yaptığın işi bir kez yaz. Bu bilgileri Gemini’de de kullan.'],
+    ['Instagram hesabını hazırla', 'Yeni bir hesap aç veya mevcut hesabını düzenle. Fotoğrafını seç, biyografini yaz ve adresini kontrol et.'],
+    ['İlk videonu hazırla', '12 örnekten birini seç. Fotoğrafını çek, ne söyleyeceğini dinle. Gemini ile konuşmalı bir video hazırla.'],
+    ['Müşterilerine cevap ver', 'Mesaj isteklerini bul. Sık sorulan sorulara vereceğin cevapları kaydet.'],
+    ['Sonuçları karşılaştır', 'Hangi videodan sonra daha çok sipariş aldığını gör. Bir sonraki çekimini buna göre planla.'],
+    ['Bütçeni belirle', 'Reklam vermeden önce ücretleri kontrol et. Bir siparişin sana ne kadara mal olduğunu hesapla.'],
   ];
   const features = [
-    [icon.play, 'Anlatmıyoruz, gösteriyoruz', `Instagram'da nereye basacağını okumazsın, görürsün. ${sayac.ekran} ekran gösteriminde basacağın yer telefonun üstünde sırayla yanar. Kısa videolar da sayfanın içinde oynar.`],
+    [icon.play, 'Adım adım takip et', `${sayac.ekran} görsel anlatımda sarı işaret, ekranda nereye dokunacağını gösterir. Hazır olduğunda sonraki adıma geç.`],
     [icon.tap, 'Dokun, cevapla', 'Bölümlerin içindeki sorulara dokun. Cevabına göre sana yol gösterelim.'],
-    [icon.copy, 'Kopyala, yapıştır', `Yapay zekaya ne yazacağın hazır: ${sayac.yazi} hazır yazı. Tek dokunuşla kopyala, Claude’a yapıştır.`],
-    [icon.list, 'İş listesi', `Her bölüm “Bugünün işi” ile biter. ${sayac.is} işi yaptıkça işaretle, ilerlemen kaydedilir.`],
+    [icon.copy, 'Kopyala, yapıştır', `${sayac.yazi} hazır metinden birini seç. Kendi bilgilerini ekle, kopyala ve Gemini’ye yapıştır.`],
+    [icon.list, 'İş listesi', `Rehberde ${sayac.is} küçük görev var. Tamamladıklarını işaretle, kaldığın yerden devam et.`],
   ];
   const faq = [
-    ['Bilgisayardan hiç anlamıyorum. Yapabilir miyim?', 'Evet. Rehber en basitten başlıyor: uygulama nasıl indirilir, nereye basılır. Telefonla WhatsApp kullanabiliyorsan bu rehberi de yaparsın.'],
-    ['Ne kadar zamanımı alır?', `Hepsini okumak ${sayac.okumaDk} dakika kadar sürer, parça parça okursun. Asıl iş yapmak: ilk hafta günde yarım saat, sonra haftada iki üç saat yeter. Rehberin sonunda 30 günlük bir plan var.`],
+    ['Gemini ile video hazırlamak ücretli mi?', 'Kişisel hesapta video üretimi için uygun bir Google AI aboneliği gerekir. Her şablonda kendi telefonunla nasıl çekim yapabileceğini de gösteriyoruz.'],
+    ['Bilgisayar gerekiyor mu?', 'Hayır. Rehberi telefonundan açabilirsin. Instagram’ı indirmekten ilk videonu paylaşmaya kadar her adımı birlikte yapacağız.'],
+    ['Ne kadar zamanımı alır?', `Metinlerin tamamını okumak yaklaşık ${sayac.okumaDk} dakika sürer. Uygulamaları kendi hızında yapabilirsin. Rehberin sonunda 30 günlük bir plan var.`],
     ...(preview ? [
       ['İlerlemem kaydediliyor mu?', 'Evet. İşaretlediğin işler, anket yanıtların ve kaldığın yer bu tarayıcıda saklanır.'],
     ] : [
@@ -109,7 +110,7 @@ export function landing({ config, book, preview = false }) {
       ['PDF mi gönderiyorsunuz?', 'Hayır. Rehber internette, sana özel bir sayfada duruyor. Böylece her güncelleme anında sende olur, videolar da sayfanın içinde oynar.'],
       ['Şifremi kaybedersem ne olur?', 'Bize yaz, yenisini gönderelim. Kaldığın yer ve işaretlediğin işler kaybolmaz.'],
     ]),
-    ['Benim dükkanım işkembeci değil.', 'Örnekler Kadir Usta’nın dükkanından ama adımlar her esnaf için aynı: berber, fırın, nalbur, terzi, kafe. Sektöre özel rehberler de yolda.'],
+    ['Benim işime uygun örnek var mı?', 'Fırın, lokanta, berber, çiçekçi ve terzi örnekleri var. Kendi ürününü veya hizmetini göstermek için sana en yakın örnekle başlayabilirsin.'],
   ];
 
   const body = `${preview ? '' : testStrip(config)}
@@ -119,10 +120,10 @@ ${siteHeader(config, preview ? { loginLink: false, home: './' } : undefined)}
 <div class="hero__metin">
 <p class="ust-yazi">Esnaf için yapay zeka rehberi</p>
 <h1>Dükkanın internette de <span class="vurgu">açık</span> olsun.</h1>
-<p class="hero__giris">Instagram sayfanı açmayı, telefonla video çekmeyi, müşteriye cevap vermeyi ve tutan içeriği büyütmeyi adım adım gösteren rehber. Yapay zeka senin çırağın olacak. Reklam ajansına para vermeyeceksin.</p>
+<p class="hero__giris">Instagram hesabını aç, profilini düzenle ve ilk videonu paylaş. Her adımda telefonunda nereye dokunacağını örnek ekranlarda gör.</p>
 <div class="hero__eylem">
 <a class="dugme dugme--buyuk" href="${actionUrl}">${actionLabel}${preview ? '' : ` · ${h(config.price)}`}</a>
-<a class="metin-baglanti" href="#icinde">İçinde ne var?</a>
+${preview ? '<a class="metin-baglanti" href="./oku/#/bolum/instagram">Instagram dersine geç →</a>' : '<a class="metin-baglanti" href="#icinde">İçinde ne var?</a>'}
 </div>
 <ul class="hero__meta">
 <li>${preview ? 'Şifresiz demo' : 'Tek seferlik ödeme'}</li>
@@ -132,7 +133,7 @@ ${siteHeader(config, preview ? { loginLink: false, home: './' } : undefined)}
 </div>
 <div class="hero__gorsel">
 ${cover(book)}
-<p class="el-not el-not--hero">60 yaşında da olsan<br>adım adım yaparsın</p>
+<p class="el-not el-not--hero">Telefonunu al,<br>birlikte deneyelim.</p>
 </div>
 </section>
 
@@ -141,9 +142,9 @@ ${cover(book)}
 <p class="ust-yazi">Bu rehber kimin için?</p>
 <blockquote class="hikaye__alinti">“Çorbamı bilen bilir. Bilmeyen nereden bilsin?”</blockquote>
 <div class="hikaye__metin">
-<p>Kadir Usta’nın 1994’ten beri bir işkembe dükkanı var. Çorbası meşhur, müdavimi çok. Ama yeni müşteri az geliyor; gençler onu internette bulamıyor.</p>
-<p>Reklamcıya verecek parası yok. Dükkanda bir bilgisayar, cebinde bir telefon var. İşini büyütmek istiyor, nereden başlayacağını bilmiyor.</p>
-<p><b>Bu rehber onun için yazıldı.</b> Berber, fırıncı, nalbur, terzi… Senin için de.</p>
+<p>Kadir Usta yıllardır aynı sokakta çorba satıyor. Mahalleli onu tanıyor. Sokağa ilk kez gelen biri ise dükkanın nerede olduğunu, kaçta açıldığını merak ediyor.</p>
+<p>Kadir Usta önce Instagram profiline adresini ve çalışma saatlerini ekliyor. Sonra sabah kazanın kapağını açarken kısa bir video çekiyor.</p>
+<p><b>Sen de kendi dükkanında aynı adımları izleyebilirsin.</b></p>
 </div>
 </div>
 </section>
@@ -159,9 +160,9 @@ ${steps.map(([t, d], i) => `<li class="adim-kart"><span class="adim-kart__no">${
 <section class="kap bolum-blok">
 <div class="iki-kolon">
 <div>
-<p class="ust-yazi">Kitap değil, rehber</p>
-<h2>Kitap okumayı kimse çok sevmiyor. Biz de.</h2>
-<p class="bolum-blok__giris">O yüzden bu rehber seni okutmak için değil, yaptırmak için yazıldı. Telefondan okunmak için tasarlandı: parça parça okursun, kaldığın yeri hatırlar, her bölümün sonunda yapılacak işler var.</p>
+<p class="ust-yazi">Uygulamalı dersler</p>
+<h2>Gör, dinle, kendi dükkanında dene.</h2>
+<p class="bolum-blok__giris">Bir düğmeyi bulamadığında ekrandaki adımları izle. Ne söyleyeceğine karar veremediğinde hazır cümleyi değiştirip dinle.</p>
 </div>
 <ul class="ozellik-listesi">
 ${features.map(([ic, t, d]) => `<li><span class="ozellik-listesi__ikon">${ic}</span><div><h3>${h(t)}</h3><p>${h(d)}</p></div></li>`).join('\n')}
@@ -200,14 +201,14 @@ ${faq.map(([q, a]) => `<details><summary>${h(q)}</summary><p>${h(a)}</p></detail
 ${cover(book, { size: 'kucuk' })}
 <div>
 <h2>Kepengi internette de aç.</h2>
-<p>${preview ? '' : `Tek seferlik ${h(config.price)}. `}İçinde ${book.chapters.length} bölüm, ${sayac.ekran} adım adım ekran gösterimi, ${sayac.yazi} hazır yazı ve her ay gelen güncellemeler var.</p>
+<p>${preview ? '' : `Tek seferlik ${h(config.price)}. `}Rehberde ${book.chapters.length} bölüm, ${sayac.ekran} görsel anlatım, ${sayac.yazi} hazır yazı ve 12 video şablonu var.</p>
 <a class="dugme dugme--buyuk dugme--acik" href="${actionUrl}">${actionLabel}</a>
 </div>
 </div>
 </section>
 </main>
 <footer class="site-alt kap">
-<p>Bir esnaf, bir tasarımcı ve bir yazılımcı bir araya geldik.</p>
+<p>Esnaf için telefonla uygulanabilen Instagram ve Gemini rehberi.</p>
 <p>© ${new Date().getFullYear()} ${h(config.brand)}</p>
 </footer>`;
 
@@ -397,10 +398,12 @@ ${preview ? '<a class="cizgili-dugme" href="../">Tanıtım sayfasına dön</a>' 
     title: `${book.title} · Rehberim`,
     body,
     bodyClass: 'okuyucu',
-    head: `<script src="${assetBase}assets/tema.js"></script><link rel="stylesheet" href="${assetBase}assets/okuyucu.css">`,
-    scripts: [`${assetBase}assets/okuyucu.js`],
+    head: `<script src="${assetBase}assets/tema.js"></script>
+<link rel="stylesheet" href="${assetBase}assets/okuyucu.css">
+<link rel="stylesheet" href="${assetBase}assets/atolye.css">
+<script type="module" src="${assetBase}assets/okuyucu.js"></script>`,
     assetBase,
-  }).replace('<body class="okuyucu">', `<body class="okuyucu" data-kitap="${h(book.id)}"${preview ? ' data-onizleme' : ` data-okur="${h(firstName(r.name))}"`}>`);
+  }).replace('<body class="okuyucu">', `<body class="okuyucu" data-kitap="${h(book.id)}"${preview ? ' data-onizleme' : ` data-okur="${h(firstName(r.name))}" data-hesap="${h(r.id)}"`}>`);
 }
 
 // ---------------------------------------------------------------- Test posta kutusu

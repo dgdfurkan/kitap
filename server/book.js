@@ -292,6 +292,31 @@ function problem(ctx, message) {
 
 function renderDirective(type, attrs, body, ctx) {
   switch (type) {
+    case 'ders': {
+      const cards = body.filter((line) => line.trim()).map((line) => {
+        const [image, title, text] = line.split('|').map((part) => part.trim());
+        if (!/^(?:[1-9]|1[0-8])$/.test(image) || !title || !text) return problem(ctx, 'Eksik ders kartı.');
+        return `<div data-kare="${image}"><div><b>${esc(title)}</b><p>${esc(text)}</p></div></div>`;
+      });
+      ctx.media += cards.length;
+      return `<section data-ders aria-label="Kısa ders">${cards.join('')}</section>`;
+    }
+    case 'ornek': {
+      const src = mediaUrl(attrs.kaynak, ctx);
+      if (!src) return problem(ctx, 'Örnek video eksik.');
+      ctx.media += 4;
+      return `<section data-ornek="${src}" aria-label="Fırından üç çekim"></section>`;
+    }
+    case 'proje':
+      return '<section data-proje aria-label="Dükkan bilgileri"></section>';
+    case 'instagram':
+      return '<nav class="hizli-yol" data-instagram aria-label="Instagram hesabının durumu"></nav>';
+    case 'kullanici':
+      return '<section class="profil-islem" data-kullanici aria-label="Kullanıcı adı önerileri"></section>';
+    case 'profil':
+      return '<section class="profil-islem" data-profil aria-label="Profilini hazırla"></section>';
+    case 'atolye':
+      return '<div data-atolye></div>';
     case 'video':
     case 'dongu':
     case 'gif':
@@ -468,7 +493,7 @@ function renderScreenTour(attrs, body, ctx) {
     if (!svg.includes(`data-adim="${n + 1}"`)) ctx.problems.push(`${attrs.kaynak} içinde data-adim="${n + 1}" bölgesi yok.`);
   });
   ctx.media += 1;
-  return `<figure class="ekran" data-adim-sayisi="${steps.length}">
+  return `<figure class="ekran" data-tur="${esc(attrs.kaynak)}" data-adim-sayisi="${steps.length}">
 <div class="ekran__telefon"><div class="ekran__cam">${svg}</div></div>
 <div class="ekran__yan">
 <p class="ekran__baslik">${esc(title)}</p>

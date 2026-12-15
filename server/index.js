@@ -28,8 +28,8 @@ const CSP = [
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com",
-  "img-src 'self' data:",
-  "media-src 'self'",
+  "img-src 'self' blob: data:",
+  "media-src 'self' blob:",
   "frame-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",
@@ -474,7 +474,7 @@ async function handle(req, res) {
     const readers = store.data.readers.map((r) => ({
       ...r,
       sessions: Object.values(store.data.sessions).filter((s) => s.readerId === r.id && s.expiresAt > Date.now()).length,
-      done: Object.keys(store.data.progress[r.id]?.[book.id]?.gorevler || {}).length,
+      done: Object.keys(store.data.progress[r.id]?.[book.id]?.gorevler || {}).filter((id) => book.taskIds.has(id)).length,
     }));
     readers.sort((a, b) => b.createdAt - a.createdAt);
     return html(res, 200, pages.admin({ config, readers, book, pollStats: pollStats(book), message: url.searchParams.get('mesaj') || '' }));

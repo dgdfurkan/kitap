@@ -1,200 +1,92 @@
 ---
-baslik: Yapay zekayla tanış
+baslik: Dükkanını bir kez anlat
 etiket: Bölüm 1
-kisa: Yapay zekayla tanış
-ozet: Claude'u telefonuna kur, ilk mesajını gönder ve her gün kullanacağın dükkan kartını hazırla.
+kisa: Dükkan bilgilerim
+ozet: Bilgilerini kaydet. Aynı bilgileri hem Instagram profilinde hem de Gemini’de kullan.
 ---
 
-:::kutu tur="hedef"
-Telefonuna bir yapay zeka uygulaması kuracaksın, ona ilk işini vereceksin ve dükkanını anlatan kısa bir yazı hazırlayacaksın. Bu yazıyı bundan sonra her gün kullanacaksın. Bir de takıldığın bir ekranı fotoğrafla sormayı öğreneceksin.
+**Dükkanının adı ve yaptığın iş yeterli.** Semtini ve çalışma saatlerini de eklersen müşterilerin seni daha kolay bulur. İstersen klavyendeki mikrofona dokunup konuşarak doldur.
+
+:::proje
 :::
 
-## Yapay zeka ne işe yarar?
+Bu bilgiler sadece bu tarayıcıda saklanır. **Bilgilerimi sil** düğmesiyle kaldırabilirsin. Gemini’ye gönderdiğin mesajlar kendi hesabında kalır.
 
-{{Yapay zekayı|Yapay zeka}} yazı yazmayı bilen bir çırak gibi düşün. Ne istediğini söylersin, o yazar. Yorulmaz, alınmaz, gece 2'de de cevap verir.
+## Gemini’de projeni aç
 
-Bir esnaf onu en çok şu işlerde kullanır:
+{{Gemini}}, Google’ın yapay zeka uygulaması. Dükkanına ait yazıları aynı yerde tutmak için bir **not defteri** açabilirsin.
 
-- Instagram'a koyacağın videonun altına açıklama yazmak.
-- Müşteriden gelen mesaja kibar ve kısa bir cevap hazırlamak.
-- "Bu hafta ne çekeyim?" diye video fikri almak.
-- Kötü bir yoruma sinirlenmeden cevap yazmak.
-- Menüdeki yazıları düzeltmek, kampanya duyurusu yazmak.
-- Instagram'da takıldığın bir ekranın fotoğrafına bakıp nereye basacağını söylemek.
+Bilgilerini kaydettikten sonra **Kopyala ve Gemini’yi aç** düğmesine dokun. İlk kez kullanıyorsan Google hesabınla giriş yap.
 
-Ama her çırak gibi ona işi iyi tarif etmen gerekir. "Bir şey yaz" dersen havadan bir şey yazar. "Sabahçı esnafa sıcak çorbayı hatırlatan, iki satırlık, samimi bir yazı yaz" dersen işe yarar bir şey çıkar. Bu bölümün büyük kısmı, ona işi nasıl tarif edeceğin üzerine.
-
-## Ne yapamaz?
-
-Çırağın da bilmediği şeyler var. Baştan bilirsen hayal kırıklığı yaşamazsın.
-
-- **Dükkanını görmez, tanımaz.** Ona anlatmadığın hiçbir şeyi bilmez. Bu yüzden birazdan bir dükkan kartı hazırlayacağız.
-- **Bazen yanlış bilgi verir ve bunu emin bir dille yapar.** Fiyat, vergi, kanun, sağlık gibi konularda söylediğini mutlaka bilen birine sor.
-- **Instagram'a senin yerine girip paylaşmaz.** Yazıyı o hazırlar, paylaşmayı sen yaparsın.
-- **Önceki sohbeti her zaman hatırlamaz.** Yeni bir {{sohbet|Sohbet}} açtığında sıfırdan başlar.
-
-## Hangi uygulamayı kullanacağız?
-
-Bu rehberde {{Claude}} uygulamasını kullanacağız. ChatGPT ya da Gemini kullanıyorsan da olur; vereceğimiz hazır yazılar hepsinde çalışır. Ama ekranları Claude'a göre gösterdik.
-
-Ücretsiz kullanım bu rehber için yeterli. Çok yoğun kullandığın bir günde "mesaj sınırına ulaştın" gibi bir uyarı görebilirsin. Paniğe gerek yok; birkaç saat sonra yeniden yazabilirsin.
-
-## Kurulum
-
-:::ekran kaynak="claude-kur.svg" baslik="Claude'u indir ve aç"
-- iPhone'da **App Store**'u, Android'de **Play Store**'u aç. Arama kutusuna `Claude` yaz.
-- Sonuçlarda yapımcının **Anthropic** olduğunu kontrol et.
-- [[Al]] ya da [[Yükle]]'ye bas. Telefon şifreni ya da parmak izini isteyebilir.
-- Uygulamayı aç. Google hesabınla ya da e-posta adresinle giriş yap.
-- Alttaki kutu mesaj kutusu. Ne yazarsan ona cevap verir.
-- Yazmak zor gelirse mikrofona bas ve konuş. Konuştuğun yazıya dönüşür.
+:::ekran kaynak="gemini-defter.svg" baslik="Dükkanım adında bir not defteri aç"
+- Sol üstteki üç çizgiye dokun.
+- [[Not defterleri]] bölümünde [[Yeni not defteri]] seçeneğine dokun.
+- Defterin adını **Dükkanım** yaz. [[Oluştur]] düğmesine dokun.
+- Mesaj kutusuna basılı tut. [[Yapıştır]] seçeneğine ve ardından gönder okuna dokun.
+- Bir dahaki sefere menüden [[Dükkanım]] defterini aç.
 :::
 
-:::kutu tur="dikkat" baslik="Doğru uygulamayı indir"
-Uygulamanın adı **Claude**, yapımcısı **Anthropic** olmalı. Mağazada benzer isimli, benzer simgeli başka uygulamalar da var. Onları indirme; bazıları para ister, bazıları bilgini toplar.
+Not defterini bulamadıysan aynı yazıyı normal bir sohbete gönder. Ertesi gün menüden o sohbeti açabilirsin.
+
+## Kendi sohbetine tek dokunuşla dön
+
+1. Telefonunun tarayıcısında [Gemini’yi aç](https://gemini.google.com/app). Dükkanın için kullandığın sohbete veya Gem’e gir.
+2. Tarayıcının adres çubuğuna dokun ve adresi kopyala. **Paylaş** düğmesini kullanma. Sohbeti başkalarına açmana gerek yok.
+3. Bu sayfanın başındaki **Gemini sohbetimi bağla** bölümüne adresi yapıştır. [[Bilgilerimi kaydet]] düğmesine dokun.
+
+Artık hazır yazılarda **Kopyala ve Gemini’yi aç** düğmesine dokunduğunda kaydettiğin adres açılır. Mesaj kutusuna basılı tut, yapıştır ve gönder. Telefonun bağlantıyı tarayıcıda açarsa oradan da devam edebilirsin.
+
+## İstersen Gemini’ye yazı tarzını öğret
+
+Hesabında **Beceriler** varsa bir kez ayarlaman yeterli. Bu seçeneği görmüyorsan hazır yazıları doğrudan kullanabilirsin.
+
+1. Gemini’de [[Menü]] → [[Özelleştir]] → [[Beceriler]] yolunu izle. Gerekirse önce [[Diğer]] seçeneğine dokun.
+2. [[Oluştur]] veya [[Ekle]] düğmesinden [[Manuel olarak oluştur]] seçeneğini aç.
+3. Adına **Dükkanım**, açıklamasına **Instagram için kısa yazılar** yaz.
+4. Yukarıdaki formda [[Sadece kopyala]] düğmesine dokun. Metni **Talimatlar** alanına yapıştır ve kaydet.
+
+**Gem’ler** menüsü görünüyorsa web sürümünde [[Ayarlar]] → [[Gem’ler]] → [[Yeni Gem]] yolunu izle. Adını ve aynı talimatları girip kaydet. Oluşturduğun Gem’i telefonunda da açabilirsin.
+
+[Google’ın beceri oluşturma adımları](https://support.google.com/gemini/answer/17094296?hl=tr) · [Gem ayarları](https://support.google.com/gemini/answer/15146780?hl=tr)
+
+## Bilgilerini kontrol et
+
+:::yaz baslik="Dükkanımı doğru anladın mı?"
+Dükkanımın adını, ne sattığımı ve nerede olduğumu üç satırda yaz. Sana vermediğim bilginin yerine “Belirtilmedi” yaz.
 :::
 
-### Giriş yaparken
+“Çarşı girişindeyiz” yazdı ama sen çarşının sonundaysan formdaki adresini düzelt. Bilgilerini kaydedip aynı sohbete tekrar gönder.
 
-E-postayla giriş yaparsan, e-posta adresine bir kod ya da link gönderilir. E-posta uygulamanı aç, gelen mesajdaki kodu Claude'a yaz ya da linke bas. Mesaj gelmediyse **Gereksiz** ya da **Spam** klasörüne bak.
-
-Google hesabınla giriş yaparsan, telefonundaki Google hesabını seçmen yeter. Şifre bile sormayabilir.
-
-Ödeme ekranı çıkarsa kapatıp geçebilirsin. Ücretli sürüme ihtiyacın yok.
-
-## İlk mesajın
-
-Uygulamayı açınca altta bir yazı kutusu göreceksin. Buraya ne yazarsan ona cevap verir. Cevap birkaç saniye içinde, kelime kelime gelir.
-
-Hemen dene. Aşağıdaki yazıyı kopyala, Claude'daki mesaj kutusuna yapıştır, köşeli parantezli yerleri kendine göre değiştir ve sağdaki okla gönder:
-
-:::yaz baslik="İlk mesajın"
-Merhaba. Ben [adın], [semtin]'de [dükkanının türü] işletiyorum. İnternetten pek anlamam ama işimi Instagram'da göstermek istiyorum. Bundan sonra bana yardım edeceksin. Bana kısa ve sade cevap ver, zor kelime kullanma. Anladıysan bana dükkanımla ilgili 3 soru sor.
+:::yaz baslik="Bugünün paylaşımı"
+Bugün müşterilerime gösterebileceğim bir ürün seç. O ürünle ilgili, dükkanda müşteriye söyler gibi tek bir cümle yaz.
 :::
 
-Claude sana dükkanınla ilgili sorular soracak. Cevapla. Doğru ya da yanlış cevap yok; dükkanda müşteriyle sohbet eder gibi yaz. Kısa yazsan da olur, uzun yazsan da.
-
-:::kutu tur="ipucu" baslik="Köşeli parantezi silmeyi unutma"
-[adın] yazan yeri silip kendi adını yaz. Köşeli parantezleri de sil. Unutursan dert değil; Claude genelde anlar ama sana "adını yazmamışsın" diye sorabilir.
+:::karsilastir baslik="Hangisini müşterine söylersin?" yanlisBaslik="Belirsiz" dogruBaslik="Açık ve samimi"
+yanlış: Eşsiz bir lezzet deneyimi için sizleri bekliyoruz!
+doğru: İlk tepsi fırından çıktı. Sıcak simit isteyen var mı?
 :::
 
-### Sesle yazmak
+## Bir düğmeyi bulamadığında
 
-Mesaj kutusunun yanındaki mikrofona bas ve konuş. Konuştukların yazıya dönüşür. Bitince tekrar mikrofona ya da gönder düğmesine bas.
+Özel bilgileri kapattığın ekran görüntüsünü Gemini’de [[+]] düğmesiyle ekle. Aşağıdaki sarı alana yapmak istediğin işi yaz. Örneğin **profil fotoğrafımı değiştirmek**.
 
-Sesle yazarken:
-
-- Telefonu ağzına bir karış yakın tut.
-- Dükkan çok gürültülüyse kapının önüne çık.
-- Noktalama söylemene gerek yok; Claude ne demek istediğini anlar.
-- Yazıya dönüşen metinde hata varsa düzeltmen gerekmez. "Sesle yazdım, hataları görmezden gel" diye ekleyebilirsin.
-
-## İyi istek, kötü istek
-
-Claude'dan iyi bir cevap almanın sırrı, isteği iyi yazmak. Aynı iş için iki istek:
-
-:::karsilastir baslik="Instagram'a bir yazı istiyorsun"
-yanlış: "Bir yazı yaz." Neyle ilgili, kime, ne uzunlukta belli değil. Havadan, reklam kokan bir şey gelir.
-doğru: "Sabahçı esnafa sıcak çorbayı hatırlatan, iki satırlık, samimi bir Instagram yazısı yaz. Emoji kullanma." Ne, kime, ne kadar ve nasıl belli.
+:::yaz baslik="Ekranda yol göster"
+Bu ekranda [yapmak istediğin iş] için önce nereye dokunmalıyım? Tek adım söyle. Düğme görünmüyorsa tahmin etme.
 :::
 
-İyi bir istekte dört şey vardır:
-
-1. **Ne istediğin:** Instagram açıklaması, müşteriye cevap, video fikri.
-2. **Kime yazıldığı:** Sabahçı esnaf, gece çıkışı gençler, mahalle sakinleri.
-3. **Ne uzunlukta olduğu:** İki satır, beş madde, 150 harf.
-4. **Nasıl bir dille yazıldığı:** Samimi, kısa, abartısız, emojisiz.
-
-## Dükkan kartın
-
-Yapay zeka seni tanımaz. Her yeni sohbette dükkanını baştan anlatman gerekir. Bunu her seferinde yazmamak için bir {{dükkan kartı|Dükkan kartı}} hazırlayacağız: dükkanını anlatan 6-7 cümlelik bir yazı. Telefonundaki Notlar uygulamasına kaydedeceksin, her yeni sohbete önce bunu yapıştıracaksın.
-
-:::gorsel kaynak="kart-akisi.svg" alt="Dükkan kartı Notlar uygulamasından kopyalanıyor, yeni bir Claude sohbetine yapıştırılıyor ve Claude dükkanı tanıyarak cevap veriyor"
-Kartı bir kere hazırlarsın, sonra her sohbetin başına yapıştırırsın.
-:::
-
-Kadir Usta'nın kartı şöyle:
-
-> Ben Kadir. 1994'ten beri aynı köşede işkembe dükkanı işletiyorum. Dükkanın adı Kadir Usta İşkembe. Çarşı içinde, Belediye'nin karşısındayız. Sabah 6'da açıyoruz, gece 2'de kapatıyoruz. En çok satan: işkembe çorbası, kelle paça, beyin söğüş. Müşterilerim: sabahçı esnaf, gece çıkışı gençler, taksiciler. Farkımız: tarif babamdan kaldı, sarımsaklı sirkeyi kendimiz yapıyoruz. Bana kısa, samimi ve sade cevap ver.
-
-Dikkat et, kartın içinde şunlar var: kim olduğu, ne zamandır açık olduğu, nerede olduğu, saatleri, en çok satanlar, müşterileri, onu diğerlerinden ayıran şey ve nasıl cevap istediği. Seninkinde de bunlar olsun.
-
-Kartını kendin yazmana gerek yok. Yapay zekaya hazırlatalım:
-
-:::yaz baslik="Dükkan kartını hazırlat"
-Bana dükkanımı anlatan kısa bir "dükkan kartı" hazırlamanı istiyorum. Bunu sonra başka sohbetlere yapıştıracağım. Bana sırayla şunları sor, her seferinde tek soru sor:
-dükkanın adı, ne zamandan beri açık, adresi, çalışma saatleri, en çok satan 3 ürün, müşterilerim kimler, beni diğerlerinden ayıran şey.
-Hepsini cevaplayınca 6-7 cümlelik bir kart yaz. Kartın sonuna "Bana kısa, samimi ve sade cevap ver." cümlesini ekle.
-:::
-
-Claude sana tek tek soracak, sen cevaplayacaksın. Sonunda kartını yazacak. Beğenmediğin bir yer varsa söyle: "Adresi yanlış yazmışsın, Belediye karşısı olacak" gibi.
-
-### Kartı Notlar'a kaydet
-
-1. Claude'un yazdığı kartın üstüne parmağını basılı tut. Açılan menüden [[Kopyala]]'ya bas. Bazı telefonlarda cevabın altındaki iki kare simgesine basmak da kopyalar.
-2. Telefonunun **Notlar** uygulamasını aç, yeni bir not aç.
-3. Not sayfasına basılı tut, [[Yapıştır]]'a bas.
-4. Notun ilk satırına "Dükkan kartım" yaz. Not bu adla kaydedilir.
-
-Bundan sonra Claude'da her yeni sohbete başlarken önce bu notu açacak, kartı kopyalayacak ve mesaj kutusuna yapıştıracaksın. Rehberdeki hazır yazıların çoğu "[Dükkan kartını buraya yapıştır]" satırıyla başlıyor; o satırın yerine kartını koyacaksın.
-
-:::kutu tur="usta"
-İlk kartım çok uzun oldu, dükkanın bütün tarihini anlatmışım. "Bunu yarıya indir" dedim, indirdi. Beğenmediğin her şeyi düzelttirebilirsin, alınmıyor.
-:::
-
-## Yapay zekayla konuşmanın 3 kuralı
-
-1. **Kim olduğunu söyle.** Dükkan kartını yapıştır. Kart olmadan gelen cevap, seni tanımayan birinin cevabıdır.
-2. **Ne istediğini net söyle.** "Yazı yaz" değil, "Instagram için 2 satırlık, samimi bir yazı yaz".
-3. **Beğenmezsen düzelttir.** İlk cevap genelde en iyisi değildir. İkinci, üçüncü denemede istediğin şeye yaklaşır.
-
-## Beğenmediğin cevabı düzelttirmek
-
-Cevabı beğenmediğinde yeni bir sohbet açmana gerek yok. Aynı sohbette altına yazman yeter. İşe yarayan kısa cümleler:
-
-- "Daha kısa yaz."
-- "Daha samimi olsun, bir esnaf ağzından yaz."
-- "Emoji kullanma."
-- "Reklam gibi olmuş, daha sade olsun."
-- "3 farklı seçenek ver, ben seçeyim."
-- "Bunu yarıya indir."
-- "İkinci seçeneği beğendim, ama sonuna adresimi ekle."
-- "Yazım hatalarını düzelt, başka bir şeye dokunma."
-
-Claude her seferinde yazıyı yeniden yazar. Beğendiğin olunca kopyalayıp kullanırsın.
-
-## Fotoğraf göstererek sormak
-
-Claude fotoğrafa bakabilir. Bu, Instagram'da takıldığında en büyük yardımcın olacak. Bir menüyü bulamadığında, bir uyarı çıktığında, ne yapacağını bilmediğinde ekran görüntüsü alıp Claude'a gönder.
-
-1. Takıldığın ekranın ekran görüntüsünü al. Nasıl alınacağını "Başlamadan önce" bölümünde anlattık.
-2. Claude'u aç. Mesaj kutusunun solundaki [[+]] düğmesine bas.
-3. [[Fotoğraflar]]'ı seç, ekran görüntüsünü seç.
-4. Fotoğraf mesaj kutusuna eklenir. Altına sorunu yaz ve gönder.
-
-:::yaz baslik="Ekran görüntüsüyle soru"
-Bu ekran görüntüsü Instagram'dan. [ne yapmak istediğini yaz, mesela: profilime adres eklemek] istiyorum. Bu ekranda nereye basmalıyım? Adım adım ve kısa anlat.
-:::
-
-Aynı yöntemle başka işler de yaptırabilirsin: Elle yazdığın menünün fotoğrafını gönderip "bunu düzgün bir metne çevir" diyebilirsin. Dükkanın önünden çektiğin bir fotoğrafı gönderip "bu profil fotoğrafı olur mu" diye sorabilirsin.
-
-:::kutu tur="dikkat" baslik="Her şeyi ona sorma, her şeyi ona yazma"
-Yapay zeka bazen yanlış bilgi verir ama emin konuşur. Fiyat, vergi, kanun, sağlık gibi konularda söylediğini mutlaka bilen birine sor.
-
-Şifreni, kimlik numaranı, kart bilgini ve müşterilerinin telefon numaralarını yapay zekaya yazma. Bu rehberde onu yazı işlerinde kullanacağız; orada çok iyidir.
-:::
+[Google’ın not defteri kılavuzu](https://support.google.com/gemini/answer/16972047?hl=tr)
 
 :::anket id="yz-deneyim"
-Daha önce bir yapay zeka uygulamasıyla konuştun mu?
-- Hiç konuşmadım => Çok normal. Bu bölümdeki ilk mesajı gönderdiğinde işin yarısını öğrenmiş olacaksın. Yanlış bir şeye basmaktan korkma, hiçbir şey bozulmaz.
-- Birkaç kere denedim => Güzel. Bu sefer farklı olan şey dükkan kartın olacak. Kartla birlikte cevaplar çok daha işe yarar hale gelir.
-- Sık kullanıyorum => O zaman dükkan kartını hazırla, fotoğrafla sormayı bir kere dene ve 2. bölüme geç.
+Gemini’yi daha önce kullandın mı?
+- İlk kez kullanıyorum => Önce dükkan bilgilerini kaydet. İlk kontrol yazısını gönderip cevabı oku.
+- Birkaç kez kullandım => Dükkanın için açtığın sohbetin adresini kaydet. Bir dahaki sefere aynı yerden devam edersin.
+- Sık kullanıyorum => Biyografi bölümüne geç. Hazır metni kendi söyleyişine göre düzenle.
 :::
 
-:::gorevler id="yapay-zeka"
-- Claude uygulamasını indirdim ve giriş yaptım
-- İlk mesajımı gönderdim, soruları cevapladım
-- Dükkan kartımı hazırlattım
-- Dükkan kartımı Notlar'a kaydettim
-- Claude'a bir ekran görüntüsü gönderip soru sordum
+:::gorevler id="gemini"
+- Dükkan bilgilerimi kaydettim
+- Gemini’yi açtım
+- Bir not defteri veya sohbet seçtim
+- Dükkan bilgilerimi gönderip kontrol ettim
+- İlk paylaşım cümlemi hazırladım
 :::

@@ -6,7 +6,9 @@ Esnaf için yapay zeka rehberi ve onu satan, teslim eden, okutan sistem. PDF yer
 
 [Rehberi GitHub Pages’te aç](https://dgdfurkan.github.io/kitap/)
 
-Demo şifresiz açılır. Görevler, anket yanıtları ve okuma ilerlemesi tarayıcıda saklanır. Satın alma, e-posta ve yönetim özellikleri için aşağıdaki Node.js uygulamasını çalıştır.
+Demo şifresiz açılır. [Dükkanını Gemini’ye tanıt](https://dgdfurkan.github.io/kitap/oku/#/bolum/yapay-zeka) veya [12 video şablonunu dene](https://dgdfurkan.github.io/kitap/oku/#/videolar). Görevler, anket yanıtları ve okuma ilerlemesi tarayıcıda saklanır. Satın alma, e-posta ve yönetim özellikleri için aşağıdaki Node.js uygulamasını çalıştır.
+
+Dükkan bilgileri her iki sürümde de yalnızca kullanılan tarayıcıya kaydedilir. Çekimler geçici olarak cihazda önizlenir. Videoyu oluşturmak için hazırlanan metni kopyalayıp aynı dosyaları Gemini’ye ekle. YouTube bağlantısı yalnızca dinlenecek 8 saniyelik aralığı işaretler.
 
 `main` dalındaki her güncelleme demoyu yeniden yayımlar. Yerel olarak statik dosyaları oluşturmak için `npm run build:pages` çalıştır ve `_site/` klasörünü bir HTTP sunucusuyla aç.
 
@@ -109,7 +111,9 @@ doğru: Doğru örneğin açıklaması.
 :::
 ```
 
-**Ekran gösterimi (`:::ekran`):** Telefon ekranının çizimi üstünde adımlar sırayla yanar, kendiliğinden ilerler, okur ileri geri gidebilir. Çizimler `araclar/ekranlar.py` ile üretilir (`python3 araclar/ekranlar.py`). SVG'de her ekran `<g data-sahne="a">` içinde durur; basılacak yer `<g data-adim="1">` ile işaretlenir ve listedeki 1. madde ona karşılık gelir. Yeni bir ekran eklerken betikteki örneklerden birini kopyalamak en kolayı.
+**Ekran gösterimi (`:::ekran`)** Okur adımları kendi hızında ilerletir veya oynat düğmesine dokunur. Elle seçtiği adım tarayıcıya kaydedilir. Çizimler `python3 araclar/ekranlar.py` ile üretilir. SVG içinde her ekran `<g data-sahne="a">` ile, dokunulacak yer `<g data-adim="1">` ile işaretlenir. Numaralar listedeki adımlara karşılık gelir.
+
+**Uygulamalı bölümler** Dükkan formu için `:::proje`, Instagram yolları ve profil araçları için aynı bölümde `:::instagram`, `:::kullanici` ve `:::profil` kullanılır. `:::ders` satırları `fotoğraf numarası | başlık | açıklama` biçimindedir. Video şablonlarının metinleri ve çekim sırası `public/assets/sablonlar.js` dosyasındadır. Düzenlemelerden sonra `node --test` ile bağlantıları, ekranları ve şablonları kontrol edebilirsin.
 
 **Karşılaştırma (`:::karsilastir`):** `yanlis` ve `dogru` görsel olmadan da kullanılır; o zaman sadece iki metin kutusu çıkar.
 
