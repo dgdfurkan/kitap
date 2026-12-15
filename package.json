@@ -1,0 +1,15 @@
+{
+  "name": "esnaf-rehberi",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Esnaf için yapay zeka rehberi: satın alma, e-postayla şifre, şifreli web okuyucu.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch-path=server server/index.js",
+    "build:pages": "node araclar/pages.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

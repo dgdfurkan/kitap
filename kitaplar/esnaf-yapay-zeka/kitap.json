@@ -1,0 +1,92 @@
+{
+  "baslik": "Esnafın Yapay Zeka Rehberi",
+  "altBaslik": "Reklama para vermeden, cebindeki telefonla dükkanını internette büyütmenin adım adım yolu.",
+  "kapakBasligi": [
+    "Esnafın",
+    "Yapay Zeka",
+    "Rehberi"
+  ],
+  "ustaNotuBasligi": "Kadir Usta'nın notu",
+  "surumler": [
+    {
+      "no": "1.0",
+      "ad": "İlk sürüm",
+      "tarih": "2026-12-15",
+      "notlar": [
+        "İlk sürüm: 8 bölüm, 31 iş",
+        "Telefonu dik tutma animasyonu ve ilk 2 saniye videosu",
+        "Yapay zekaya kopyala-yapıştır 9 hazır yazı, 7 kısa soru"
+      ]
+    },
+    {
+      "no": "1.1",
+      "ad": "Aralık 2026",
+      "tarih": "2026-12-15",
+      "notlar": [
+        "Artık 9 bölüm, 35 iş, 11 hazır yazı ve 9 adım adım ekran gösterimi var",
+        "Okuma ekranı telefona göre baştan tasarlandı: daha sade, yazılar daha dengeli",
+        "Bütün bölümler genişledi; Instagram ve Claude ekranları adım adım, hareketli gösteriliyor",
+        "Yeni ek bölüm: Takıldığın yerler",
+        "Sözlük ve bütün hazır yazıların toplandığı sayfa",
+        "Yukarı kaydırınca ilerlemen görünüyor; bölümü tekrar açınca kaldığın yere dönüyorsun"
+      ]
+    }
+  ],
+  "siradaki": {
+    "ad": "Ocak 2027",
+    "basliklar": [
+      "Google Haritalar'da dükkanını göstermek",
+      "WhatsApp Business ile sipariş almak",
+      "Yapay zekayla menü ve kampanya afişi hazırlamak"
+    ]
+  },
+  "sozluk": {
+    "Açıklama": "Videonun altına yazılan metin. İnsanlar videoyu izlerken okur. Yapay zekaya yazdırabilirsin.",
+    "Ana ekran": "Telefonunu açınca uygulama simgelerinin durduğu sayfa.",
+    "Biyografi": "Instagram profilinde adının altındaki kısa tanıtım yazısı. En fazla 150 harf olabilir.",
+    "Bütçe": "Reklama ayırdığın para. Instagram'da günlük olarak belirlenir; toplam para, günlük bütçe çarpı gün sayısıdır.",
+    "Claude": "Anthropic şirketinin yaptığı yapay zeka uygulaması. Telefona indirilir, yazarak ya da konuşarak kullanılır.",
+    "Dik video": "Telefon dik tutularak çekilen video. Telefon ekranının tamamını doldurur. Teknik adı 9:16.",
+    "Dükkan kartı": "Dükkanını anlatan 6-7 cümlelik kısa yazı. Her yeni sohbetin başına yapıştırırsın, yapay zeka seni tanır.",
+    "Ekran görüntüsü": "Telefonda o an ne görünüyorsa onun fotoğrafı. Takıldığın ekranı yapay zekaya göstermek için kullanılır.",
+    "Etiket": "Başında # işareti olan kelime: #işkembe gibi. Hashtag de denir. Videonun konusunu ve yerini anlatır; insanlar bu kelimelerle arama yapar.",
+    "Etkileşim": "Bir videoya gelen beğeni, yorum, kaydetme ve paylaşmanın toplamı.",
+    "Hazır yazı": "Bu rehberde kopyalayıp yapay zekaya yapıştırman için hazırladığımız metinler. Köşeli parantezli yerleri kendine göre doldurursun.",
+    "Hedef kitle": "Reklamının gösterileceği insanlar. Esnaf için en önemlisi konum: dükkanının çevresindeki birkaç kilometre.",
+    "Hikaye": "24 saat sonra kaybolan paylaşım. \"Kazan hazır\" gibi günlük duyurular için kullanılır.",
+    "İki adımlı doğrulama": "Hesabına yeni bir telefondan girilince şifreye ek olarak telefonuna gelen kodu soran güvenlik ayarı. Şifreni bilen biri bile kodu bilmeden giremez.",
+    "İzlenme": "Videonun kaç kere izlendiği. Instagram'da Görüntülenme diye geçer. Aynı kişi üç kere izlerse üç sayılır.",
+    "Kanca": "Videonun ilk 2 saniyesi. İzleyeni durduran, \"bu ne\" dedirten an.",
+    "Karekod": "Telefon kamerasıyla okutulan kare desen. QR kod da denir. Instagram profilinin karekodunu kasaya koyarsan müşteri okutup seni takip eder.",
+    "Kaydetme": "Videonu sonra bakmak için saklayan kişi sayısı. Kaydeden kişi seni unutmak istemiyor demektir.",
+    "Kayıtlı yanıt": "Instagram'a kaydettiğin hazır cevap. Mesaj kutusuna kısa bir kelime yazınca cevabın tamamı gelir.",
+    "Konum": "Videoya eklenen dükkan adresi. Konum ekli videolar yakındaki insanlara daha çok gösterilir.",
+    "Kullanıcı adı": "Instagram'daki adresin. Boşluksuz ve Türkçe harfsiz yazılır: kadirustaiskembe gibi.",
+    "Mesaj isteği": "Seni takip etmeyen ve daha önce yazışmadığın birinin attığı mesaj. Ayrı bir kutuda bekler, bildirimi gelmeyebilir.",
+    "Organik": "Para vermeden, normal paylaşımla gelen izlenme. Reklamın tersi.",
+    "Öne çıkanlar": "Profilinin ortasındaki yuvarlak düğmeler. Hikayelerini burada kalıcı olarak saklarsın: menü, saatler, yol tarifi gibi.",
+    "Öne çıkar": "Paylaştığın bir videoyu parayla daha çok kişiye gösteren düğme. Instagram'da reklam vermenin en kolay yolu.",
+    "Paylaşma": "Videonu birine gönderen kişi sayısı. Yeni müşteri getiren en değerli sayı budur.",
+    "Profesyonel hesap": "Instagram'ın işletmelere verdiği ücretsiz hesap türü. İstatistik, iletişim düğmeleri, adres ve reklam imkanı verir.",
+    "Profesyonel panel": "Profesyonel hesabın profilinde çıkan bölüm. Takipçilerini, videolarının sayılarını ve reklam araçlarını burada görürsün.",
+    "Reels": "Instagram'daki dik, kısa videolar. En çok izlenen içerik türü.",
+    "Seri": "Aynı konunun her hafta tekrarlanan videoları: \"Pazartesi müdavimi\" gibi. İnsanlar bir sonrakini bekler.",
+    "Sohbet": "Yapay zekayla yazıştığın sayfa. Her yeni sohbet sıfırdan başlar; önceki sohbeti hatırlamaz.",
+    "Takipçi": "Seni Instagram'da takip eden kişi. Paylaştığın videolar onun ana sayfasında çıkar.",
+    "Ulaşılan hesap": "Videonu en az bir kere gören farklı kişi sayısı. Bunların takip etmeyenler kısmı yeni insanlardır.",
+    "Uygulama": "Telefona indirilen program. Instagram da Claude da birer uygulamadır; App Store ya da Play Store'dan indirilir.",
+    "Yapay zeka": "Yazı yazan, soru cevaplayan, fotoğrafa bakıp yorum yapan bilgisayar programı. Bu rehberde Claude'u kullanıyoruz.",
+    "Yorum": "Videonun altına herkesin görebileceği şekilde yazılan mesaj."
+  },
+  "bolumler": [
+    "00-baslarken.md",
+    "01-yapay-zeka.md",
+    "02-instagram.md",
+    "03-icerik.md",
+    "04-musteri.md",
+    "05-buyut.md",
+    "06-reklam.md",
+    "07-plan.md",
+    "08-sorular.md"
+  ]
+}

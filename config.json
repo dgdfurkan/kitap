@@ -1,0 +1,15 @@
+{
+  "marka": "Esnaf Rehberi",
+  "siteAdresi": "http://localhost:3000",
+  "port": 3000,
+  "varsayilanKitap": "esnaf-yapay-zeka",
+  "satis": {
+    "fiyat": "299 ₺",
+    "testModu": true
+  },
+  "posta": {
+    "mod": "test",
+    "gonderen": "Esnaf Rehberi <rehber@ornek.com>",
+    "cevapAdresi": "destek@ornek.com"
+  }
+}

@@ -1,0 +1,162 @@
+# Esnaf Rehberi
+
+Esnaf için yapay zeka rehberi ve onu satan, teslim eden, okutan sistem. PDF yerine şifreli bir web rehberi: içinde GIF, video, tıklanan sorular ve işaretlenen iş listeleri var. Her ay güncellenir; okur aynı link ve aynı şifreyle yeni sürümü görür.
+
+## Canlı demo
+
+[Rehberi GitHub Pages’te aç](https://dgdfurkan.github.io/kitap/)
+
+Demo şifresiz açılır. Görevler, anket yanıtları ve okuma ilerlemesi tarayıcıda saklanır. Satın alma, e-posta ve yönetim özellikleri için aşağıdaki Node.js uygulamasını çalıştır.
+
+`main` dalındaki her güncelleme demoyu yeniden yayımlar. Yerel olarak statik dosyaları oluşturmak için `npm run build:pages` çalıştır ve `_site/` klasörünü bir HTTP sunucusuyla aç.
+
+## Çalıştırma
+
+Node.js 20 veya üstü yeterli, kurulacak paket yok.
+
+```bash
+npm start
+```
+
+Sonra tarayıcıda `http://localhost:3000` adresini aç.
+
+## Alıcı gibi deneme
+
+1. Ana sayfada **Rehberi al**'a bas.
+2. Ad ve e-posta yaz, **Deneme satın alımı yap**'a bas. Para çekilmez.
+3. Teşekkür sayfasında **Test posta kutusunu aç**'a bas. Alıcıya giden e-posta, gördüğü haliyle orada.
+4. E-postadaki **Rehberi aç** düğmesine bas, e-postadaki şifreyi yaz.
+5. Rehber açılır. Bölümleri oku, soruları cevapla, işleri işaretle. Sayfayı yenilesen de, başka cihazdan girsen de ilerleme kaybolmaz.
+
+E-postayı gerçek bir mail uygulamasında görmek için test posta kutusundaki **Mail uygulamasında aç (.eml)** bağlantısını kullan. Dosyalar `data/posta/` altında da duruyor.
+
+## Klasörler
+
+| Yer | Ne var |
+|---|---|
+| `kitaplar/esnaf-yapay-zeka/` | Rehberin kendisi: `kitap.json`, `bolumler/*.md`, `medya/` |
+| `server/` | Sunucu: giriş, oturum, e-posta, kitap motoru, sayfalar |
+| `public/assets/` | Tasarım (CSS) ve okuyucunun JavaScript'i |
+| `araclar/` | Ekran gösterimlerini, çizimleri ve örnek GIF/videoyu üreten Python betikleri |
+| `data/` | Okurlar, oturumlar, ilerleme, test e-postaları. Git'e girmez, yedeklenmeli |
+| `config.json` | Marka adı, fiyat, site adresi, e-posta ayarları |
+
+## Rehberi düzenlemek
+
+Her bölüm `kitaplar/esnaf-yapay-zeka/bolumler/` altında bir `.md` dosyası. Dosyayı kaydettiğin an değişiklik siteye yansır; sunucuyu yeniden başlatmak gerekmez.
+
+Normal yazım: `## Başlık`, `**kalın**`, `- madde`, `1. adım`, `> alıntı`, `| tablo |`. Ekrandaki bir düğmeyi göstermek için `[[Paylaş]]`, yazılacak bir şey için `` `kullanici.adi` ``.
+
+Bölüm dosyasının başı:
+
+```text
+---
+baslik: Bölümün başlığı
+etiket: Bölüm 3
+kisa: Yol haritasında görünen kısa ad
+ozet: Yol haritasında başlığın altında çıkan tek cümle.
+---
+```
+
+Sözlük: `kitap.json` içindeki `sozluk` alanına `"Terim": "Anlamı"` ekle. Metinde `{{Reels}}` yazınca kelimenin altı noktalı çizilir, okur dokununca anlamı alttan açılır. Kelime ekli kullanılacaksa `{{hikayeni|Hikaye}}` yaz: soldaki görünür, sağdaki sözlükteki karşılığı. Başlıklarda, anket seçeneklerinde ve ekran adımlarında kullanma. Sözlükte olmayan bir terim yazarsan bölümün üstünde uyarı çıkar.
+
+Özel bloklar `:::` ile açılır ve `:::` ile kapanır:
+
+```text
+:::video kaynak="dosya.mp4" kapak="dosya.jpg" oran="9:16"
+Videonun altındaki açıklama.
+:::
+
+:::dongu kaynak="kisa-dongu.mp4" oran="9:16"
+Sessiz, kendi kendine dönen kısa video (GIF yerine daha hafif).
+:::
+
+:::gif kaynak="dosya.gif" alt="Görme engelli okur için açıklama"
+Açıklama.
+:::
+
+:::gorsel kaynak="resim.png"
+Açıklama.
+:::
+
+:::anket id="benzersiz-kimlik"
+Soru metni?
+- Seçenek 1 => Bu seçeneği seçene gösterilecek öneri.
+- Seçenek 2 => Başka bir öneri.
+:::
+
+:::yaz baslik="Kopyalanacak yazının başlığı"
+Yapay zekaya yapıştırılacak metin. [Köşeli parantezli] yerler okura vurgulu görünür.
+:::
+
+:::kutu tur="hedef|ipucu|dikkat|usta" baslik="İsteğe bağlı başlık"
+Kutunun içi. Liste ve paragraf olabilir.
+:::
+
+:::gorevler id="benzersiz-kimlik" baslik="Bugünün işi"
+- Birinci iş
+- İkinci iş
+:::
+
+:::ekran kaynak="paylas.svg" baslik="Reels paylaş"
+- Birinci adım: telefonda 1 numaralı yer yanar.
+- İkinci adım: 2 numaralı yer yanar.
+:::
+
+:::karsilastir baslik="Işık nereden geliyor?" yanlis="isik-ters.svg" dogru="isik-dogru.svg" yanlisBaslik="Işık arkanda" dogruBaslik="Işık yanında"
+yanlış: Yanlış örneğin açıklaması.
+doğru: Doğru örneğin açıklaması.
+:::
+```
+
+**Ekran gösterimi (`:::ekran`):** Telefon ekranının çizimi üstünde adımlar sırayla yanar, kendiliğinden ilerler, okur ileri geri gidebilir. Çizimler `araclar/ekranlar.py` ile üretilir (`python3 araclar/ekranlar.py`). SVG'de her ekran `<g data-sahne="a">` içinde durur; basılacak yer `<g data-adim="1">` ile işaretlenir ve listedeki 1. madde ona karşılık gelir. Yeni bir ekran eklerken betikteki örneklerden birini kopyalamak en kolayı.
+
+**Karşılaştırma (`:::karsilastir`):** `yanlis` ve `dogru` görsel olmadan da kullanılır; o zaman sadece iki metin kutusu çıkar.
+
+**Görev ve anket kimlikleri:** Okurun işaretledikleri `id` ve sıraya göre saklanır. Var olan bir listeye yeni iş ya da ankete yeni seçenek eklerken **sona** ekle; ortaya eklersen eski işaretler kayar.
+
+Video ve GIF dosyalarını `medya/` klasörüne koy, adında Türkçe harf ve boşluk olmasın (`ilk-video.mp4` gibi). Videolar MP4 (H.264) olmalı; telefonla çekilen dik video doğrudan olur. Büyük GIF yerine `:::dongu` ile kısa MP4 kullanmak sayfayı hızlandırır.
+
+Bir yazım hatası olursa (kapatılmamış blok, olmayan medya dosyası, aynı kimliğin iki kere kullanılması) bölümün en üstünde kırmızı bir uyarı çıkar.
+
+Medyadaki örnek GIF ve video yer tutucudur (`araclar/ornek-medya.py` üretti): gerçek çekimler hazır olunca aynı adla değiştirmek yeterli. Seslendirmeli bir video eklemek için de aynısı geçerli: sesli MP4'ü aynı adla koy; `:::video` telefonun kendi oynatıcısını kullandığı için ses düğmesi zaten var (`:::dongu` ise hep sessizdir). Kadir Usta'nın notları ve sayıları örnek amaçlı; gerçek hikayeyle güncellenmeli.
+
+## Aylık güncelleme
+
+1. Yeni bölüm dosyasını ekle, başına `surum: "1.2"` yaz (tırnakla).
+2. `kitap.json` içindeki `bolumler` listesine dosyayı ekle.
+3. `surumler` listesine yeni sürümü ekle: `{ "no": "1.2", "ad": "Ocak 2027", "tarih": "...", "notlar": ["..."] }`.
+4. `siradaki` alanını bir sonraki ay için güncelle.
+
+Okur bir sonraki girişinde ana sayfada sarı "Yeni sürüm" kartını, yeni bölümün yanında **Yeni** etiketini görür. Okurun işaretlediği işler ve cevapları korunur.
+
+Kitapla ilgili sorulara verilen cevaplar `/yonetim` sayfasında toplu görünür; sonraki sürümü planlarken bakılabilir.
+
+## Yönetim
+
+`http://localhost:3000/yonetim`. Anahtar ilk çalıştırmada `data/yonetim-anahtari.txt` dosyasına yazılır. Buradan:
+
+- Ödemeyi başka yerden alınan (havale, elden) okuru ekleyip giriş e-postasını gönderebilirsin.
+- Şifresini kaybeden okura yeni şifre gönderebilirsin; eski oturumları kapanır.
+- Kimin ne zaman girdiğini, kaç iş yaptığını ve anket sonuçlarını görebilirsin.
+
+## Nasıl çalışıyor
+
+- Satın alınca okur kaydı açılır, `kiraz-4827-defne` gibi okunaklı bir şifre üretilir. Şifre sunucuda saklanmaz, sadece özeti (scrypt) tutulur.
+- E-postadaki link okura özeldir: açınca sadece şifre sorulur. Linki bilmeyen e-posta ve şifreyle girer.
+- Şifrede büyük-küçük harf, İ/ı ve tire farkı önemsenmez; yaşlı okur için yazım hatasını azaltır.
+- Giriş 180 gün hatırlanır. Rehberin metni, videoları ve görselleri sadece giriş yapmış okura gönderilir; linki bilen başkası açamaz.
+- Arka arkaya yanlış şifre denemesi 15 dakikalığına durdurulur.
+- Rehber PDF olarak dağıtılmadığı için güncellenince herkes aynı anda yeni sürümü görür.
+
+## Canlıya çıkmadan önce
+
+- **Gerçek ödeme:** `/satin-al` şu an deneme modunda (`config.json` → `satis.testModu`). iyzico, PayTR ya da Shopier'in ödeme sonrası bildirimi (webhook) `upsertReader` ve `issueAccess` fonksiyonlarına bağlanacak.
+- **Gerçek e-posta:** `config.json` → `posta.mod` değerini `resend` yap, `RESEND_API_KEY` ortam değişkenini ver, gönderen alan adını Resend'de doğrula. Bu yol yazıldı ama gerçek anahtarla denenmedi.
+- **Adres:** `SITE_ADRESI=https://alanadin.com` ver; e-postadaki linkler buna göre oluşur ve çerezler `Secure` olur.
+- **Yedek:** `data/db.json` dosyası okurların tamamı. Günlük yedeklenmeli. Okur sayısı binleri geçince SQLite'a taşınmalı.
+- **Test posta kutusu** sadece deneme modunda ve sunucunun kendi bilgisayarından açılır.
+
+## İkinci aşama (bilerek yapılmadı)
+
+Notlardaki "şifre paylaşılmasın, başkası giremesin" konusu ilk aşamaya alınmadı. Altyapısı hazır: her oturum hangi cihazdan açıldığıyla kaydediliyor ve yönetim sayfasında "açık oturum" sayısı görünüyor. İkinci aşamada cihaz sınırı (örneğin en fazla 2), sayfalara okurun adıyla silik filigran ve aynı anda çok yerden giriş uyarısı eklenebilir.
