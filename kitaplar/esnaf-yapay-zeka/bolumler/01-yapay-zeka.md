@@ -5,18 +5,16 @@ kisa: Dükkan bilgilerim
 ozet: Bilgilerini kaydet. Aynı bilgileri hem Instagram profilinde hem de Gemini’de kullan.
 ---
 
-**Dükkanının adı ve yaptığın iş yeterli.** Semtini ve çalışma saatlerini de eklersen müşterilerin seni daha kolay bulur. İstersen klavyendeki mikrofona dokunup konuşarak doldur.
+İstersen klavyedeki mikrofona dokunup bilgilerini sesli söyle.
 
 :::proje
 :::
 
-Bu bilgiler sadece bu tarayıcıda saklanır. **Bilgilerimi sil** düğmesiyle kaldırabilirsin. Gemini’ye gönderdiğin mesajlar kendi hesabında kalır.
+Bilgilerin bu tarayıcıda saklanır. İstediğin zaman silebilirsin.
 
 ## Gemini’de projeni aç
 
-{{Gemini}}, Google’ın yapay zeka uygulaması. Dükkanına ait yazıları aynı yerde tutmak için bir **not defteri** açabilirsin.
-
-Bilgilerini kaydettikten sonra **Kopyala ve Gemini’yi aç** düğmesine dokun. İlk kez kullanıyorsan Google hesabınla giriş yap.
+[Dükkan bilgilerini](#/bolum/yapay-zeka) kaydet. [[Kopyala ve Gemini’yi aç]] düğmesine dokun. Gerekirse Google hesabınla giriş yap.
 
 :::ekran kaynak="gemini-defter.svg" baslik="Dükkanım adında bir not defteri aç"
 - Sol üstteki üç çizgiye dokun.
@@ -32,9 +30,9 @@ Not defterini bulamadıysan aynı yazıyı normal bir sohbete gönder. Ertesi g�
 
 1. Telefonunun tarayıcısında [Gemini’yi aç](https://gemini.google.com/app). Dükkanın için kullandığın sohbete veya Gem’e gir.
 2. Tarayıcının adres çubuğuna dokun ve adresi kopyala. **Paylaş** düğmesini kullanma. Sohbeti başkalarına açmana gerek yok.
-3. Bu sayfanın başındaki **Gemini sohbetimi bağla** bölümüne adresi yapıştır. [[Bilgilerimi kaydet]] düğmesine dokun.
+3. [Dükkan bilgilerine dön](#/bolum/yapay-zeka). [[Gemini sohbetimi bağla]] alanına adresi yapıştırıp kaydet.
 
-Artık hazır yazılarda **Kopyala ve Gemini’yi aç** düğmesine dokunduğunda kaydettiğin adres açılır. Mesaj kutusuna basılı tut, yapıştır ve gönder. Telefonun bağlantıyı tarayıcıda açarsa oradan da devam edebilirsin.
+Böylece Gemini düğmesi kendi sohbetini açar. Yazıyı sen yapıştırıp gönderirsin.
 
 ## İstersen Gemini’ye yazı tarzını öğret
 
@@ -43,7 +41,7 @@ Hesabında **Beceriler** varsa bir kez ayarlaman yeterli. Bu seçeneği görmüy
 1. Gemini’de [[Menü]] → [[Özelleştir]] → [[Beceriler]] yolunu izle. Gerekirse önce [[Diğer]] seçeneğine dokun.
 2. [[Oluştur]] veya [[Ekle]] düğmesinden [[Manuel olarak oluştur]] seçeneğini aç.
 3. Adına **Dükkanım**, açıklamasına **Instagram için kısa yazılar** yaz.
-4. Yukarıdaki formda [[Sadece kopyala]] düğmesine dokun. Metni **Talimatlar** alanına yapıştır ve kaydet.
+4. [Dükkan bilgilerin](#/bolum/yapay-zeka) sayfasında [[Sadece kopyala]] düğmesine dokun. Metni **Talimatlar** alanına yapıştır ve kaydet.
 
 **Gem’ler** menüsü görünüyorsa web sürümünde [[Ayarlar]] → [[Gem’ler]] → [[Yeni Gem]] yolunu izle. Adını ve aynı talimatları girip kaydet. Oluşturduğun Gem’i telefonunda da açabilirsin.
 
@@ -55,7 +53,7 @@ Hesabında **Beceriler** varsa bir kez ayarlaman yeterli. Bu seçeneği görmüy
 Dükkanımın adını, ne sattığımı ve nerede olduğumu üç satırda yaz. Sana vermediğim bilginin yerine “Belirtilmedi” yaz.
 :::
 
-“Çarşı girişindeyiz” yazdı ama sen çarşının sonundaysan formdaki adresini düzelt. Bilgilerini kaydedip aynı sohbete tekrar gönder.
+Adresin yanlışsa [dükkan bilgilerini düzelt](#/bolum/yapay-zeka). Sonra yazıyı tekrar gönder.
 
 :::yaz baslik="Bugünün paylaşımı"
 Bugün müşterilerime gösterebileceğim bir ürün seç. O ürünle ilgili, dükkanda müşteriye söyler gibi tek bir cümle yaz.
@@ -68,7 +66,7 @@ doğru: İlk tepsi fırından çıktı. Sıcak simit isteyen var mı?
 
 ## Bir düğmeyi bulamadığında
 
-Özel bilgileri kapattığın ekran görüntüsünü Gemini’de [[+]] düğmesiyle ekle. Aşağıdaki sarı alana yapmak istediğin işi yaz. Örneğin **profil fotoğrafımı değiştirmek**.
+Ekran görüntüsündeki kişisel bilgileri kapat. Gemini’de [[+]] ile fotoğrafı ekle.
 
 :::yaz baslik="Ekranda yol göster"
 Bu ekranda [yapmak istediğin iş] için önce nereye dokunmalıyım? Tek adım söyle. Düğme görünmüyorsa tahmin etme.

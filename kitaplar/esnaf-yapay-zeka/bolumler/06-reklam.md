@@ -13,9 +13,11 @@ ozet: Önce ücretsiz paylaş. Reklam vermek istersen bütçeni belirle ve kaç 
 
 ## Para harcamadan önce dene
 
-Instagram’da ücret ödemeden yaptığın paylaşıma {{organik|Organik}} paylaşım denir. İlgi gören bir videonu seç. İzlenme sayısının yanında gelen mesajları ve siparişleri de kontrol et.
+1. Ücretsiz bir {{organik|Organik}} paylaşım yap.
+2. Gelen mesajları ve siparişleri say.
+3. Yeni siparişlere zamanın varsa reklamı değerlendirebilirsin.
 
-Siparişlerin zaten yetişmiyorsa reklama ara verebilirsin. Bu bölümü tamamlamak için ödeme yapman gerekmiyor.
+Bu dersi tamamlamak için ödeme yapman gerekmez.
 
 ## Profilini kontrol et
 
@@ -51,19 +53,25 @@ doğru: Reklamı müşteriye ulaşabildiğin mahallelerle sınırladın.
 
 ## Toplam ücreti hesapla
 
-Günlük tutarı gün sayısıyla çarp. Örneğin günde 100 TL ayırırsan üç gün için 300 TL eder. Bu yalnızca bir hesap örneği. Onay ekranında toplam ücrete, vergiye ve varsa ek masraflara bak.
+Tutarı ve gün sayısını değiştirip sonucu gör.
 
-Kendine bir üst sınır belirle. Ekrandaki tutar bu sınırı aşıyorsa işlemi onaylama. Ödeme bilgilerini mesajla isteyen kişilere gönderme.
+:::hesap tur="butce"
+:::
+
+Onay ekranında vergi ve ek ücretlere bak. **Toplam tutar bütçeni aşıyorsa onaylama.** Ödeme bilgilerini mesajla paylaşma.
 
 ## Siparişleri say
 
-Kasanın yanına bir kağıt koy. “Instagram’da gördüm” diyen her müşteri için bir çizgi çek. Reklamı mı, normal paylaşımı mı gördüğünü biliyorsa onu da not et.
+“Instagram’da gördüm” diyen her müşteri için bir çizgi çek. Reklamdan gelen siparişleri ayrıca say.
 
 :::gorsel kaynak="cizgi-kagidi.svg" alt="Instagram’da gördüm diyen müşteriler için pazartesi 7, salı 5 ve çarşamba 11 çizgi çizilmiş."
 Üç günde 23 müşteri Instagram’dan geldiğini söylemiş. Bunların hepsinin reklam sayesinde geldiğini varsayma.
 :::
 
-Örneğin 300 TL harcadın ve reklamdan geldiğini bildiğin 6 sipariş aldın. Sipariş başına reklam giderin 50 TL. Ürün ve teslimat masrafları çıktıktan sonra sipariş başına elinde ne kaldığına bak.
+:::hesap tur="siparis"
+:::
+
+Ürün, teslimat ve reklam masraflarını çıkarınca bir siparişten elinde ne kalıyor?
 
 ## Bir sonraki paylaşımı hazırla
 

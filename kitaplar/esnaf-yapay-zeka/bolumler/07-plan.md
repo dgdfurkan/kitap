@@ -6,14 +6,7 @@ simge: bayrak
 ozet: İlk hafta profilini hazırla. Sonra her hafta ne çekeceğine ve sonuçları nasıl takip edeceğine karar ver.
 ---
 
-:::ders
-1 | İlk hafta | Profilini hazırla. Bir ürününü ve dükkanının girişini çek.
-6 | İkinci ve üçüncü hafta | Müşterilerine iki seçenek sun. Gelen sorulardan birini videoyla cevapla.
-3 | Son hafta | En çok mesaj getiren videona bak. Aynı ürünün bu kez nasıl hazırlandığını göster.
-:::
-
-:::gorsel kaynak="otuz-gun.svg" alt="İlk hafta kurulum, ikinci hafta düzenli paylaşım, üçüncü hafta müşterileri dinleme, dördüncü hafta sonuçları değerlendirme."
-Bu planın ekran görüntüsünü alıp telefonunda saklayabilirsin.
+:::takvim
 :::
 
 ## 1–7. günler · Profilini hazırla
@@ -37,12 +30,12 @@ Bu günler sana uymuyorsa dükkanın sakin olduğu iki gün seç. Çekimleri ayn
 ## 15–21. günler · Müşterilerini dinle
 
 - Her gün mesaj kutusuna ve [[İstekler]] bölümüne bak.
-- En çok sorulan soru için [bir cevap kaydet](#/bolum/musteri).
+- En çok sorulan soru için [bir cevap kaydet](#/bolum/musteri/b-sik-kullandigin-cevabi-kaydet).
 - Aynı soruyu bir de videoyla cevapla. Müşterinin adını veya mesajını gösterme.
 
 ## 22–28. günler · İki videoyu karşılaştır
 
-[İstatistikleri aç](#/bolum/buyut). Bir videonun paylaşıldığı ilk yedi günü diğerinin ilk yedi günüyle karşılaştır. Hangisinden sonra daha çok kişi yazdı? O konuyu başka bir açıdan çek.
+[İstatistikleri aç](#/bolum/buyut/b-videonun-istatistiklerini-ac). İki videonun da ilk yedi gününe bak. Hangisi daha çok mesaj getirdiyse o konuyu başka bir açıdan çek.
 
 ## 29 ve 30. gün · Gelecek ayı planla
 
@@ -64,6 +57,6 @@ Bundan sonra hangi konuyu öğrenmek istersin?
 :::
 
 :::gorevler id="plan" baslik="Bu ayın son iki işi"
-- Planı kaydettim ve ilk haftanın işlerine başladım
+- İlk haftanın işlerine başladım
 - Gelecek ayın ilk çekimi için bir gün belirledim
 :::

@@ -26,13 +26,13 @@ function layout({ title, body, bodyClass = '', head = '', scripts = [], descript
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${h(title)}</title>
 ${description ? `<meta name="description" content="${h(description)}">` : ''}
-<meta name="theme-color" content="#F4EEE2">
+<meta name="theme-color" content="${bodyClass === 'okuyucu' ? '#ffffff' : '#F4EEE2'}">
 <link rel="icon" href="${assetBase}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${assetBase}apple-touch-icon.png">
 <link rel="manifest" href="${assetBase}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${FONTS_URL}">
+<link rel="stylesheet" href="${bodyClass === 'okuyucu' ? 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap' : FONTS_URL}">
 <link rel="stylesheet" href="${assetBase}assets/site.css">
 ${head}
 </head>
@@ -94,7 +94,7 @@ export function landing({ config, book, preview = false }) {
     ['Bütçeni belirle', 'Reklam vermeden önce ücretleri kontrol et. Bir siparişin sana ne kadara mal olduğunu hesapla.'],
   ];
   const features = [
-    [icon.play, 'Adım adım takip et', `${sayac.ekran} görsel anlatımda sarı işaret, ekranda nereye dokunacağını gösterir. Hazır olduğunda sonraki adıma geç.`],
+    [icon.play, 'Adım adım takip et', `${sayac.ekran} görsel anlatımda mavi işaret, ekranda nereye dokunacağını gösterir. Hazır olduğunda sonraki adıma geç.`],
     [icon.tap, 'Dokun, cevapla', 'Bölümlerin içindeki sorulara dokun. Cevabına göre sana yol gösterelim.'],
     [icon.copy, 'Kopyala, yapıştır', `${sayac.yazi} hazır metinden birini seç. Kendi bilgilerini ekle, kopyala ve Gemini’ye yapıştır.`],
     [icon.list, 'İş listesi', `Rehberde ${sayac.is} küçük görev var. Tamamladıklarını işaretle, kaldığın yerden devam et.`],
@@ -347,6 +347,7 @@ export function tooManyAttempts({ config }) {
 
 export function reader({ reader: r, book, preview = false }) {
   const assetBase = preview ? '../' : '/';
+  const surum = encodeURIComponent(book.current.no);
   const sizes = [
     ['0.92', 'Küçük', '0.85rem'],
     ['1', 'Normal', '1rem'],
@@ -356,12 +357,12 @@ export function reader({ reader: r, book, preview = false }) {
   const body = `<a class="atla" href="#sahne">İçeriğe geç</a>
 <header class="ust" id="ust">
 <div class="ust__satir">
-<a class="ust__ana" href="#/" aria-label="Rehberin ana sayfası">${mark()}<span>Rehberim</span></a>
+<a class="ust__ana" href="#/" aria-label="Rehberin ana sayfası"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#305ce2"/><path fill="#a9caff" d="M6 9q6-1 10.8 2v17Q12 25 6 26z"/><path fill="white" d="M19.2 11Q24 8 30 9v17q-6-1-10.8 2z"/></svg><span>Rehberim</span></a>
 <p class="ust__baslik" id="ust-baslik" aria-hidden="true"></p>
+<button class="ust__dugme" id="tema-dugmesi" type="button" aria-label="Gece görünümüne geç"></button>
 <button class="ust__dugme" id="ayar-dugmesi" type="button" aria-expanded="false" aria-controls="ayar-paneli" aria-label="Yazı boyutu ve görünüm"><span class="ust__aa" aria-hidden="true">Aa</span></button>
 <button class="ust__dugme" id="menu-dugmesi" type="button" aria-expanded="false" aria-controls="cekmece" aria-label="İçindekiler">${icon.menu}</button>
 </div>
-<div class="durum" id="durum" aria-hidden="true"></div>
 <div class="okuma-cizgisi" aria-hidden="true"><span id="okuma-cubugu"></span></div>
 <div class="ayar-paneli" id="ayar-paneli" hidden>
 <p class="ayar-paneli__baslik">Yazı boyutu</p>
@@ -382,7 +383,6 @@ ${preview ? '<a class="cizgili-dugme" href="../">Tanıtım sayfasına dön</a>' 
 <form method="post" action="/cikis"><button class="cizgili-dugme" type="submit">Çıkış yap</button></form>`}
 </div>
 </aside>
-<button class="devam-cipi" id="devam-cipi" type="button" hidden></button>
 <div class="sayfa-alt" id="terim-kutusu" role="dialog" aria-labelledby="terim-baslik" hidden>
 <div class="sayfa-alt__ic">
 <p class="sayfa-alt__etiket">Sözlük</p>
@@ -398,10 +398,10 @@ ${preview ? '<a class="cizgili-dugme" href="../">Tanıtım sayfasına dön</a>' 
     title: `${book.title} · Rehberim`,
     body,
     bodyClass: 'okuyucu',
-    head: `<script src="${assetBase}assets/tema.js"></script>
-<link rel="stylesheet" href="${assetBase}assets/okuyucu.css">
-<link rel="stylesheet" href="${assetBase}assets/atolye.css">
-<script type="module" src="${assetBase}assets/okuyucu.js"></script>`,
+    head: `<script src="${assetBase}assets/tema.js?v=${surum}"></script>
+<link rel="stylesheet" href="${assetBase}assets/okuyucu.css?v=${surum}">
+<link rel="stylesheet" href="${assetBase}assets/atolye.css?v=${surum}">
+<script type="module" src="${assetBase}assets/okuyucu.js?v=${surum}"></script>`,
     assetBase,
   }).replace('<body class="okuyucu">', `<body class="okuyucu" data-kitap="${h(book.id)}"${preview ? ' data-onizleme' : ` data-okur="${h(firstName(r.name))}" data-hesap="${h(r.id)}"`}>`);
 }

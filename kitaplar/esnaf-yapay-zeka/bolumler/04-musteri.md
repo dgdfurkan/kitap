@@ -21,9 +21,9 @@ ozet: Mesaj isteklerini bul, sık kullandığın cevapları kaydet ve siparişi 
 
 ## Bildirimleri aç
 
-Profilindeki üç çizgiye dokun. [[Bildirimler]] bölümünden mesaj ve yorum bildirimlerini aç. Bildirim gelmiyorsa telefonunun ayarlarında Instagram’ı bul. Bildirimlere izin verildiğinden emin ol.
-
-Gün içinde bakamıyorsan kapanıştan önce beş dakika ayır. Müşterinin “Bugün açık mısınız?” sorusuna ertesi gün cevap vermek geç olabilir.
+1. Profilindeki üç çizgiye dokun.
+2. [[Bildirimler]] bölümünden mesaj ve yorum bildirimlerini aç.
+3. Bildirim gelmezse telefonunun ayarlarında Instagram’ı bul. Bildirimlere izin ver.
 
 ## Sık kullandığın cevabı kaydet
 
@@ -47,19 +47,21 @@ Bu seçenek görünmüyorsa cevabı telefonundaki Notlar’a kaydet. Gerektiğin
 
 ## Fiyat soran müşteriye cevap ver
 
-**“Bu buket ne kadar?”** diye soran birine önce fiyatı söyle. Teslimat ücreti varsa ayrıca belirt.
+:::mesaj
+Bu buket ne kadar?
+Fotoğraftaki buket 600 TL. Teslimat ücreti semte göre değişiyor. Hangi mahalleye gönderelim?
+:::
 
-> Fotoğraftaki buket 600 TL. Teslimat ücreti semte göre değişiyor. Hangi mahalleye gönderelim?
-
-Bu örnekteki tutarı kendi fiyatınla değiştir. Ücret sık değişiyorsa her gönderimden önce yeniden kontrol et.
+Önce güncel fiyatı yaz. Teslimat ücretini ayrıca belirt.
 
 ## Siparişi doğrula
 
-Müşterinin ne istediğini, kaç adet alacağını ve siparişi ne zaman teslim edeceğini tek mesajda özetle.
+:::mesaj
+Yarın sabah sekiz buçukta gelip alabilir miyim?
+Tabii. İki simit ve üç açmayı yarın 08.30’da dükkandan alacaksınız. Doğru mu?
+:::
 
-> İki simit, üç açma hazırlıyorum. Yarın sabah 08.30’da dükkandan alacaksınız. Doğru mu?
-
-Onay gelince siparişi defterine yaz. Teslimat için gereken adresi özel mesajla sor. **Müşterinin adını, adresini veya telefonunu Gemini’ye gönderme.**
+Onay gelince siparişi deftere yaz. **Müşterinin adını, adresini veya telefonunu Gemini’ye gönderme.**
 
 ## Şikayete nasıl cevap verilir?
 
@@ -77,7 +79,9 @@ Hakaret veya istenmeyen reklam varsa yorumun seçeneklerini aç. Gerekirse [[Şi
 
 ## Müşterinin paylaşımını kendi hikayene ekle
 
-Bir müşteri seni etiketlediyse önce paylaşmak için izin iste. Mesaj kutundan bildirimi aç. [[Hikayene ekle]] görünüyorsa dokun. İsimleri ve görüntüyü kontrol edip paylaş.
+1. Seni etiketleyen müşterinden paylaşmak için izin iste.
+2. Mesaj kutundaki bildirimi aç. [[Hikayene ekle]] görünüyorsa dokun.
+3. İsimleri ve görüntüyü kontrol edip paylaş.
 
 :::anket id="mesaj-hizi"
 Genelde mesajlarına ne zaman bakıyorsun?

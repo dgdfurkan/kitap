@@ -54,7 +54,7 @@ export const sablonlar = [
       { kare: 13, ad: 'İlk hali', ipucu: 'Onaracağın yeri yakından çek. Telefonun yerini işaretle.' },
       { kare: 14, ad: 'Bitmiş hali', ipucu: 'İş bitince aynı açı ve aynı ışıkta ikinci fotoğrafı çek.' },
     ],
-    akis: 'İlk fotoğrafı üç saniye sabit göster. Aynı açıdan çekilen ikinci fotoğrafa geç. Sonucu yakından göster. İki aşama arasına hayalî onarım ekleme.',
+    akis: 'İlk fotoğrafı üç saniye sabit göster. Aynı açıdan çekilen ikinci fotoğrafa geç. Sonucu yakından göster. İki aşama arasına yapılmamış bir onarım ekleme.',
     soz: 'Önce böyleydi. Şimdi dikişe yakından bakın.',
     telefon: 'Telefonun yerini değiştirmeden önce ve sonra iki kayıt al. Ortada aynı bölge durursa fark hemen görünür.',
   },

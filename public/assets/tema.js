@@ -2,10 +2,10 @@
 (() => {
   const kok = document.documentElement;
   let olcek = '1';
-  let tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'gece' : 'gunduz';
+  let tema = 'gunduz';
   try {
     olcek = localStorage.getItem('rehber-olcek') || olcek;
-    tema = localStorage.getItem('rehber-tema') || tema;
+    if (localStorage.getItem('rehber-tema') === 'gece') tema = 'gece';
   } catch {
     /* localStorage kapalıysa varsayılanlar kalır */
   }

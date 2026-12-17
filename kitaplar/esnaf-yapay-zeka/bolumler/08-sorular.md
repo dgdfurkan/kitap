@@ -101,8 +101,8 @@ Sağ üstteki [[Aa]] düğmesine dokun. Sana uygun yazı boyutunu seç. Aynı me
 
 :::anket id="takilma-yeri"
 En çok nerede zorlandın?
-- Instagram menülerinde => İkinci bölümden yapmak istediğin işlemi seç. Sarı işareti takip edip her adımda İleri’ye dokun.
+- Instagram menülerinde => İkinci bölümden yapmak istediğin işlemi seç. Mavi işareti takip edip her adımda İleri’ye dokun.
 - Video çekerken => Tek fotoğrafla başla. Ürünü pencerenin yanına koy ve telefonu dik tut.
-- Gemini’ye ne yazacağımı bulurken => Menüden Hazır yazılar’ı aç. Bir örnek seç ve sarı alanları doldur.
+- Gemini’ye ne yazacağımı bulurken => Menüden Hazır yazılar’ı aç. Bir örnek seç ve boş alanları doldur.
 - Bir sorun yaşamadım => İlk ayın planına dön. Bugün yapacağın tek bir iş seç.
 :::

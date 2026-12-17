@@ -5,16 +5,12 @@ kisa: Instagram hesabın
 ozet: Hesabın varsa profilinden başla. İlk kez hesap açacaksan her adımı telefonda takip et.
 ---
 
-**Hangisi sana uyuyor?**
-
 :::instagram
 :::
 
-Örnek ekranlarda sarı işareti takip et. Telefonunda aynı işlemi yaptıktan sonra buraya dönüp **İleri**’ye dokun. Bazı düğmelerin yeri ve adı değişebilir.
-
 ## 1. Hesabı aç
 
-iPhone’da **App Store**’u, Android’de **Play Store**’u aç. Arama kutusuna **Instagram** yaz. Uygulamayı indirip [[Aç]] düğmesine dokun.
+Instagram’ı **App Store** veya **Play Store**’dan indirip aç.
 
 :::ekran kaynak="hesap-ac.svg" baslik="İlk Instagram hesabını aç"
 - [[Yeni hesap oluştur]] seçeneğine dokun. Bazı telefonlarda [[Kaydol]] yazar.
@@ -26,15 +22,11 @@ iPhone’da **App Store**’u, Android’de **Play Store**’u aç. Arama kutusu
 - Bir kullanıcı adı yaz. Kabul edilirse ilerle. Koşulları okuyup kabul ediyorsan kaydı tamamla.
 :::
 
-**Kod gelmedi mi?** Numarayı veya e-posta adresini kontrol et. E-postayla kayıt olduysan gereksiz posta klasörüne de bak. Biraz bekledikten sonra yeni kod iste.
-
-Profil fotoğrafını ve kişilerini eklemeyi sonraya bırakabilirsin. Profil simgesine dokununca kendi sayfan açılıyorsa hesabın hazır.
-
-[Kullanıcı adımı kontrol et →](#/bolum/instagram/b-2-kullanici-adini-sec)
+**Kod gelmedi mi?** Numarayı ve gereksiz posta klasörünü kontrol et. Biraz bekleyip tekrar kod iste.
 
 ## Kişisel hesabım var
 
-Kendi fotoğraflarınla dükkanın paylaşımları ayrı dursun istiyorsan ikinci bir hesap aç. Kişisel hesabından çıkış yapmana gerek yok.
+Kişisel hesabından çıkmadan dükkanına ayrı bir hesap açabilirsin.
 
 :::ekran kaynak="ikinci-hesap.svg" baslik="Dükkanın için ikinci bir hesap aç"
 - Sağ alttaki profil fotoğrafına, ardından üstteki kullanıcı adına dokun.
@@ -42,18 +34,14 @@ Kendi fotoğraflarınla dükkanın paylaşımları ayrı dursun istiyorsan ikinc
 - [[Yeni hesap oluştur]] seçeneğine dokun. Dükkan hesabın zaten varsa [[Mevcut hesaba giriş yap]] seçeneğini kullan.
 :::
 
-Yeni hesap açıyorsan [kayıt adımlarını izle](#/bolum/instagram/b-1-hesabi-ac). Hesaplar arasında geçmek için profilindeki kullanıcı adına tekrar dokun. Paylaşmadan önce üstte dükkanının adını gördüğünden emin ol.
-
-Kişisel hesabını işin için kullanacaksan [kullanıcı adını kontrol et](#/bolum/instagram/b-2-kullanici-adini-sec). İşletme hesabına geçtiğinde eski paylaşımların da herkese açık olacağı için önce onları gözden geçir.
+[Kaydı tamamla](#/bolum/instagram/b-1-hesabi-ac). Hesap değiştirmek için profildeki kullanıcı adına dokun.
 
 ## 2. Kullanıcı adını seç
 
-Profilindeki **Ad** alanına “Mahalle Fırını” yazabilirsin. {{Kullanıcı adı}} ise insanların seni ararken yazdığı, başında @ gördüğün addır. Örneğin **@mahallefirini**.
+**Ad** tabelanda yazandır. {{Kullanıcı adı}} ise @ ile başlar. Örneğin **@mahallefirini**.
 
 :::kullanici
 :::
-
-Müşterilerin seni mevcut adınla kolayca buluyorsa değiştirmeden [işletme hesabı adımına geç](#/bolum/instagram/b-3-profesyonel-hesaba-gec).
 
 :::ekran kaynak="kullanici-adi.svg" baslik="Mevcut kullanıcı adını değiştir"
 - Dükkanının profilini aç. [[Profili düzenle]] düğmesine dokun.
@@ -62,13 +50,11 @@ Müşterilerin seni mevcut adınla kolayca buluyorsa değiştirmeden [işletme h
 - [[Bitti]] düğmesine veya sağ üstteki onay işaretine dokun. Profiline dönüp yeni adını kontrol et.
 :::
 
-Türkçe harfleri kullanıcı adında sadeleştir. Örneğin “Çınar Çiçek” için **cinarcicek** yaz. Boşluk bırakma. Adını değiştirdiysen daha önce paylaştığın profil bağlantılarını da güncelle.
-
-[Profil fotoğrafımı ve biyografimi düzenle →](#/bolum/instagram/b-4-profilini-doldur)
+Adın değişirse daha önce paylaştığın profil bağlantılarını da güncelle.
 
 ## 3. Profesyonel hesaba geç
 
-Videolarını kaç kişinin gördüğünü öğrenmek veya profiline iş telefonu eklemek istiyorsan bu adımı uygula. **İşletme profili herkese açıktır.** Profilinde {{Profesyonel panel}} zaten görünüyorsa hesap türünü kontrol edip sonraki adıma geçebilirsin.
+**İşletme profili herkese açıktır.** Geçmeden önce eski paylaşımlarını gözden geçir. {{Profesyonel panel}} görünüyorsa hesap türünü kontrol et.
 
 :::ekran kaynak="profesyonel.svg" baslik="İşletme hesabına geç"
 - Sağ alttaki profil fotoğrafına dokun.
@@ -79,13 +65,9 @@ Videolarını kaç kişinin gördüğünü öğrenmek veya profiline iş telefon
 - [[İşletme]] seçeneğini işaretleyip [[İleri]]’ye dokun.
 :::
 
-Sadece müşterilerin görmesini istediğin iletişim bilgilerini gir. Facebook sayfası sorulursa ve bağlamak istemiyorsan [[Atla]] seçeneğini kullan.
-
-[Profilimi düzenle →](#/bolum/instagram/b-4-profilini-doldur)
+Facebook sayfası bağlamak istemiyorsan [[Atla]] seçeneğine dokun.
 
 ## 4. Profilini doldur
-
-Müşteri ilk bakışta ne sattığını, nerede olduğunu ve sana nasıl ulaşacağını görebilsin. Aşağıdaki örnekte fotoğrafı ve yazıyı değiştirebilirsin.
 
 :::profil
 :::
@@ -99,13 +81,9 @@ Müşteri ilk bakışta ne sattığını, nerede olduğunu ve sana nasıl ulaşa
 - [[Bitti]] düğmesine veya onay işaretine dokun. Profiline dönüp yazıyı oku.
 :::
 
-### Gemini’den tek bir biyografi iste
-
 :::yaz baslik="Instagram biyografim"
 Instagram profilim için tek bir biyografi yaz. Ne sattığımı, semtimi ve çalışma saatlerimi varsa ayrı satırlarda belirt. Boşluklarla birlikte en fazla 150 karakter kullan. Emoji, etiket ve reklam sloganı ekleme.
 :::
-
-[Adres ve telefonumu ekle →](#/bolum/instagram/b-5-adres-ve-iletisim)
 
 ## 5. Adres ve iletişim
 
@@ -128,7 +106,7 @@ Başka bir telefondan profiline bak. [[Ara]] doğru numarayı getiriyor mu? [[Yo
 - Kodu yalnızca Instagram’daki doğrulama ekranına yaz.
 :::
 
-Yedek kodlarını güvenli bir yerde sakla. Mesajla gelen “hesabın kapanacak” uyarılarına karşı dikkatli ol. Bağlantıya dokunmadan Instagram’ı kendin açıp bildirimlerini kontrol et.
+Yedek kodlarını güvenli bir yerde sakla. Şüpheli bir mesaj gelirse bağlantıya dokunma. Instagram’ı kendin aç.
 
 ## 7. Profiline müşterinin gözünden bak
 
@@ -141,9 +119,8 @@ Yedek kodlarını güvenli bir yerde sakla. Mesajla gelen “hesabın kapanacak�
 - İlk paylaşımlarında ne sattığın anlaşılıyor mu?
 :::
 
-İlk hikayeni paylaşınca hikayeyi aç. [[Öne çıkar]] seçeneğiyle **Menü** veya **Saatler** başlığı altında profiline ekle. Böylece müşterin daha sonra da görebilir.
-
-Profilinde [[Profili paylaş]] düğmesine dokun. {{Karekod}} görünüyorsa kaydet. Bastırmadan önce başka bir telefonun kamerasıyla okut ve doğru hesabın açıldığını kontrol et.
+- **Çalışma saatleri** · Hikayeni açıp [[Öne çıkar]] ile profiline ekle.
+- **{{Karekod}}** · [[Profili paylaş]] bölümünden kaydet. Bastırmadan önce başka bir telefonla dene.
 
 :::anket id="instagram-zorluk"
 Hangi adımda yardıma ihtiyacın var?

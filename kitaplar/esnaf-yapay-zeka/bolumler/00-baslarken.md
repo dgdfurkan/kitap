@@ -6,23 +6,16 @@ simge: baslangic
 ozet: Dükkanını tanıt, Instagram profilini hazırla ve ilk paylaşımını yap.
 ---
 
-Telefonun yanındaysa başlayalım. Her şeyi bir günde bitirmen gerekmiyor. **Bugün ne yapmak istiyorsun?**
-
-:::ders
-1 | Dükkanını tanıt | Dükkanının adını ve yaptığın işi yaz. Bu bilgilerle sana uygun bir profil yazısı hazırlayalım.
-12 | Instagram hesabını hazırla | İlk kez hesap açacaksan birlikte ilerleyelim. Hesabın varsa doğrudan profiline geçebilirsin.
-2 | İlk paylaşımını yap | En çok sorulan ürünü pencerenin yanına koy. Telefonu dik tutup yakından çek.
+:::baslangic
 :::
-
-[Dükkan bilgilerimi gireceğim](#/bolum/yapay-zeka)
-
-[Instagram hesabımı açacağım veya düzenleyeceğim](#/bolum/instagram)
 
 ## Rehberi nasıl kullanacaksın?
 
-Örnek telefon ekranlarında **sarı işaret** nereye dokunacağını gösterir. Kendi telefonunda o işlemi yap. Rehbere dönünce [[İleri]]’ye dokun. İstersen oynat düğmesiyle bütün adımları izleyebilirsin.
+1. Örnek telefondaki **mavi işareti** bul.
+2. Kendi telefonunda aynı yere dokun.
+3. Rehbere dönüp [[İleri]] düğmesine bas.
 
-Yazılar küçük gelirse üstteki [[Aa]] düğmesinden büyüt. Altı noktalı bir kelimeye dokununca anlamı açılır. Denemek için {{Reels}} kelimesine dokun.
+Üstteki [[Aa]] yazıyı büyütür. Altı noktalı kelimelere dokununca anlamları açılır. {{Reels}} ile dene.
 
 ## Yazıyı kopyalayıp başka yere yapıştır
 
@@ -33,8 +26,6 @@ Yazılar küçük gelirse üstteki [[Aa]] düğmesinden büyüt. Altı noktalı 
 :::yaz baslik="İlk deneme"
 Dükkanımda bugün neyi çekebilirim? Tek cümleyle bir fikir ver.
 :::
-
-Yazı geldiyse aynı işlemi Gemini’de de yapabilirsin. **Kopyala ve Gemini’yi aç** düğmesi metni kopyalayıp Gemini’yi açar. Mesajı sen yapıştırıp gönderirsin.
 
 ## Rehberi telefonunun ana ekranına ekle
 
@@ -49,13 +40,16 @@ Yazı geldiyse aynı işlemi Gemini’de de yapabilirsin. **Kopyala ve Gemini’
 
 ## Bir yerde takılırsan
 
-Önce {{ekran görüntüsü|Ekran görüntüsü}} al. iPhone’da yan tuşa ve ses açma tuşuna aynı anda basıp bırak. Yuvarlak ana ekran tuşu varsa ses açma tuşu yerine onu kullan. Android’de güç ve ses kısma tuşlarına birlikte bas.
+{{Ekran görüntüsü}} almak için iki tuşa aynı anda basıp bırak.
+
+- **iPhone** · Yan tuş ve ses açma tuşu. Yuvarlak tuş varsa ses açma yerine onu kullan.
+- **Android** · Güç ve ses kısma tuşu.
 
 Fotoğrafı göndermeden önce isimleri, telefon numaralarını ve kodları kapat. [Gemini’den ekrandaki düğmeyi bulmasını iste](#/bolum/yapay-zeka/b-bir-dugmeyi-bulamadiginda).
 
 :::anket id="baslangic-durum"
 Dükkanın için Instagram kullanıyor musun?
-- Henüz bir hesabım yok => Önce dükkan bilgilerini gir. İkinci bölümde “İlk kez hesap açacağım” seçeneğini kullan.
+- Henüz bir hesabım yok => Önce dükkan bilgilerini gir. İkinci bölümde “İlk hesabım” seçeneğini kullan.
 - Hesabım var ama pek kullanmıyorum => İkinci bölümde biyografini ve adresini kontrol et. Müşterin yol tarifi alabiliyor mu?
 - Düzenli paylaşım yapıyorum => Son iki videonu karşılaştır. Hangisinden sonra daha çok müşteri sana yazdı?
 :::

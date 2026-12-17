@@ -8,7 +8,7 @@ function adlariKur(kutu, proje, bildir) {
   kutu.innerHTML = `<label>Dükkanının adı
     <input type="text" maxlength="100" placeholder="Örnek: Mahalle Fırını" value="${esc(proje.ad)}"></label>
     <div class="ad-onerileri" aria-live="polite"></div>
-    <p class="yardim">Beğendiğin ada dokunup kopyala. Kullanıp kullanamayacağını Instagram’da göreceksin.</p>`;
+    <p class="yardim">Bir ada dokunup kopyala. Uygunluğunu Instagram’da kontrol et.</p>`;
   const girdi = kutu.querySelector('input');
   const liste = kutu.querySelector('.ad-onerileri');
   girdi.oninput = () => {
@@ -17,7 +17,7 @@ function adlariKur(kutu, proje, bildir) {
     const nokta = kelimeler.join('.').slice(0, 30).replace(/\.$/, '');
     liste.replaceChildren();
     if (!temel) {
-      liste.textContent = 'Adını yazınca burada birkaç öneri göreceksin.';
+      liste.textContent = 'Öneriler burada görünecek.';
       return;
     }
     for (const ad of new Set([temel, nokta, temel.slice(0, 27) + '.tr'])) {
@@ -44,18 +44,18 @@ function biyografiyiKur(kutu, proje, bildir, temizlikler) {
       <div class="ig-yazi"></div>
     </div>
     <label class="dosya"><span>Fotoğrafımı dene</span><input type="file" accept="image/*" aria-label="Daire içinde bir fotoğraf dene"></label>
-    <p class="yardim">Fotoğrafın yalnızca burada görünür. Instagram’da aynı fotoğrafı tekrar seç.</p>
+    <p class="yardim">Instagram’da da aynı fotoğrafı seç.</p>
     ${ornek ? '<a class="proje-link" href="#/bolum/yapay-zeka">Kendi dükkan bilgilerimi gir →</a>' : ''}
     <label>Profilde görünecek ad<input name="gorunen" maxlength="64" value="${esc(ad)}"></label>
     <label>Biyografin<textarea rows="5" name="biyografi">${esc(taslak)}</textarea></label>
     <p class="yardim" role="status"></p>
     <button class="islem" type="button" data-instagram-ac>Biyografiyi kopyala ve Instagram’ı aç ↗</button>
     <button class="sade" type="button" data-bio-kopyala>Sadece biyografiyi kopyala</button>
-    <p class="yardim">Dükkan hesabında <b>Profili düzenle → Biyografi</b> yolunu izle. Eski yazıyı seçip sil. Yeni yazıyı yapıştır ve kaydet.</p>
+    <p class="yardim"><b>Profili düzenle → Biyografi</b> yolunu izle. Yazıyı yapıştırıp kaydet.</p>
     <details><summary>Gemini’ye yeniden yazdır</summary>
-      <p>Gemini’ye gidecek metin</p><div class="duz-metin"></div>
+      <details><summary>Metni gör</summary><div class="duz-metin"></div></details>
       <button class="islem" type="button" data-bio-gemini>Kopyala ve Gemini’yi aç ↗</button>
-      <p class="yardim">Mesaj kutusuna basılı tut, yapıştır ve gönder. Yanıtı kopyalayıp yukarıdaki biyografi alanına yapıştır. Uzunluğunu birlikte kontrol edelim.</p>
+      <p class="yardim">Yazıyı Gemini’ye yapıştırıp gönder. Yanıtı buradaki biyografi alanına kopyala.</p>
     </details>`;
   const isim = kutu.querySelector('[name=gorunen]');
   const metin = kutu.querySelector('textarea');
@@ -101,17 +101,20 @@ function biyografiyiKur(kutu, proje, bildir, temizlikler) {
   ac.onclick = () => kopyalaVeAc(metin.value.trim(), metin, 'https://www.instagram.com/accounts/edit/', bildir);
   kopyala.onclick = async () => bildir(await panoyaYaz(metin.value.trim(), metin) ?
     'Biyografin kopyalandı. Instagram’da Profili düzenle’ye dokun.' : 'Seçili yazıya basılı tutup kopyala.');
-  kutu.querySelector('[data-bio-gemini]').onclick = () => kopyalaVeAc(talimat.textContent, talimat, geminiAdresi(), bildir);
+  kutu.querySelector('[data-bio-gemini]').onclick = async () => {
+    talimat.parentElement.open = true;
+    await kopyalaVeAc(talimat.textContent, talimat, geminiAdresi(), bildir);
+    if (!getSelection()?.toString()) talimat.parentElement.open = false;
+  };
 }
 
 export function profiliKur(sahne, bildir, temizlikler) {
   const menu = sahne.querySelector('[data-instagram]');
   if (!menu) return;
   const proje = kayitliProje();
-  menu.innerHTML = `<a href="#/bolum/instagram/b-1-hesabi-ac">İlk kez hesap açacağım <span>→</span></a>
-    <a href="#/bolum/instagram/b-kisisel-hesabim-var">Sadece kişisel hesabım var <span>→</span></a>
-    <a href="#/bolum/instagram/b-2-kullanici-adini-sec">Dükkan hesabım var <span>→</span></a>
-    <a href="#/bolum/instagram/b-4-profilini-doldur">Biyografimi düzenleyeceğim <span>→</span></a>`;
+  menu.innerHTML = `<a href="#/bolum/instagram/b-1-hesabi-ac">İlk hesabım</a>
+    <a href="#/bolum/instagram/b-kisisel-hesabim-var">İkinci hesap</a>
+    <a href="#/bolum/instagram/b-2-kullanici-adini-sec">Hesabım var</a>`;
   adlariKur(sahne.querySelector('[data-kullanici]'), proje, bildir);
   biyografiyiKur(sahne.querySelector('[data-profil]'), proje, bildir, temizlikler);
 }

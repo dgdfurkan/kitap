@@ -29,11 +29,9 @@ ozet: İki videoyu karşılaştır. Müşterilerin en çok ilgi gösterdiği kon
 - **Dükkanına müşteri gelsin istiyorsan** yeni gelenlere “Bizi nereden duydunuz?” diye sor.
 - **Daha çok kişiye ulaşmak istiyorsan** ulaşılan hesaplara ve paylaşım sayısına bak.
 
-Bir video çok izlenebilir. Müşteri getirip getirmediğini anlamak için kasadaki sonuçla karşılaştır.
-
 ## Haftalık not tut
 
-Her videoya aynı süreyi tanı. Örneğin her biri için paylaşımın üzerinden yedi gün geçince sayıları yaz.
+Her video için paylaşımın üzerinden yedi gün geçince sonuçları yaz.
 
 :::gorsel kaynak="defter.svg" alt="Örnekte kepenk videosu 340, kazanın kapağı açılırken çekilen video 4.100, müdavim videosu 1.200 kez izlenmiş."
 Bu örnekte en çok kazanın kapağının açıldığı video izlenmiş. Bir sonraki çekimde çorbanın kaseye döküldüğü anı deneyebilirsin.
@@ -54,7 +52,8 @@ Amacım daha fazla sipariş almak. Hangi konuyu yeniden çekeyim? Bir cümlede n
 
 ## Bir sonraki çekimi planla
 
-Müşteriler “İçinde ne var?” diye soruyorsa malzemeleri göster. “Nerede satıyorsunuz?” diye soruyorlarsa sokağın köşesinden dükkanın girişine kadar yolu göster.
+- **“İçinde ne var?”** Malzemeleri göster.
+- **“Neredesiniz?”** Sokağın köşesinden dükkanın girişine kadar yolu çek.
 
 [Yol tarifi için çekim örneğini aç](#/video/tarif)
 
@@ -64,7 +63,7 @@ Müşteriler “İçinde ne var?” diye soruyorsa malzemeleri göster. “Nered
 2. [[Takipçiler]] veya [[Toplam takipçi]] bölümünde en hareketli saatlere bak.
 3. Bu bilgi görünmüyorsa benzer iki videodan birini sabah, diğerini akşam paylaş. Bir hafta sonra karşılaştır.
 
-İlk denemeden kesin sonuç çıkarma. Aynı saatleri birkaç kez dene. Her seferinde yalnızca bir şeyi değiştirirsen farkın nedenini anlaman kolaylaşır.
+Aynı saatleri birkaç kez dene. Her seferinde tek bir şeyi değiştir.
 
 :::gorevler id="buyut"
 - İki videonun istatistiklerine baktım

@@ -7,7 +7,7 @@ surum: "1.2"
 ozet: Bir örnek seç, söyleyeceğin cümleyi prova et ve çekimlerini Gemini’ye ekle.
 ---
 
-**Sekiz saniyede bir fırını nasıl tanıtırsın?** Önce simidi, sonra fırını, en son dükkanın girişini göster. Fotoğraflara sırayla dokun veya örneği oynat.
+Üç kareye sırayla dokun ya da videoyu oynat.
 
 :::ornek kaynak="firin-ornegi.mp4"
 :::
@@ -17,17 +17,11 @@ ozet: Bir örnek seç, söyleyeceğin cümleyi prova et ve çekimlerini Gemini�
 :::atolye
 :::
 
-**Tek fotoğrafla başlamak için** ürünü pencerenin yanına koy. Telefonu dik tut. Ekranda ürüne dokunup fotoğrafı çek. [Ürünü yakından göster](#/video/urun)
-
-**Kameraya konuşmak için** telefonu göz hizana getir. Tek cümle söyle, ardından bir saniye bekle. [Usta konuşuyor örneğini aç](#/video/usta)
-
-Şablondaki çekimleri ekledikten sonra **Çekimlerimle 8 saniye prova yap** düğmesine dokun. Görüntüleri izlerken cümleni sesli söyle. Süre yetmediyse birkaç kelime çıkar.
+Çekimlerini ekle. Provayı başlatıp cümleni sesli söyle. Sekiz saniyeye sığmıyorsa birkaç kelime çıkar.
 
 ## Görüntüyü Gemini’ye ekle
 
-Kişisel hesapta video üretmek için uygun bir **Google AI planı** ve 18 yaşını doldurmuş olmak gerekiyor. [[Videolar]] görünmüyorsa bu bölümün sonundaki adımlarla videoyu kendin çek.
-
-[Gemini’yi aç](https://gemini.google.com/). Videolar bölümünü açarken önceki sohbetin görünmeyebilir. Dükkan bilgilerini kaydettiysen hazırladığın metinde dükkanının adı ve yaptığın iş de yer alır.
+[Gemini’yi aç](https://gemini.google.com/). Kişisel hesapta video için uygun bir Google AI planı gerekir. 18 yaşını doldurmuş olmalısın.
 
 :::ekran kaynak="gemini-video.svg" baslik="Fotoğraftan sesli videoya"
 - Sol üstten [[Menü]]’yü aç.
@@ -38,11 +32,11 @@ Kişisel hesapta video üretmek için uygun bir **Google AI planı** ve 18 yaş�
 - [[Paylaş]] menüsünden cihazına kaydet.
 :::
 
-Rehberde seçtiğin fotoğraf ve videolar cihazında kalır. **Gemini’de aynı dosyaları tekrar seçmen gerekir.** Gerekirse önce tek fotoğrafla dene.
+Çekimlerin cihazında kalır. **Gemini’de dosyaları tekrar seç.**
 
 ## Konuşma net duyuluyor mu?
 
-Sesi aç. Ürünün şekli, tabelanın yazısı ve söylenen cümle doğru mu? Özellikle fiyat veya saat eklenmişse kontrol et.
+Videoyu sesli izle. Neyi düzeltmek istiyorsun?
 
 :::yaz baslik="Konuşma anlaşılmıyorsa"
 Görüntüleri koru. Müziği kaldır. Tek kişi, Türkçe ve sakin bir sesle sadece şu cümleyi söylesin: “[senin kısa cümlen]”. Başka konuşma ekleme.

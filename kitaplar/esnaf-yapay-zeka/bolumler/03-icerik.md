@@ -5,7 +5,7 @@ kisa: Çekim ve paylaşım
 ozet: Işığı ayarla, işinden kısa bir anı kaydet ve Instagram’da paylaş.
 ---
 
-Bugün bir kase çorbanın nasıl servis edildiğini çekelim. Çiçekçiysen buketin kurdelesini bağlarken, berbersen tezgahını hazırlarken aynı yöntemi deneyebilirsin.
+İşinden tek bir an seç. Bir çorbanın servis edilişini çekerek deneyelim.
 
 :::ders
 5 | Hazırlan | Telefonun kamerasını sil. Kaseyi pencerenin yanına koy. Telefonu dik tut.
@@ -62,8 +62,6 @@ Dükkanımda telefonla tek başıma çekebileceğim üç kısa video fikri yaz. 
 
 ## İlk videonu paylaş
 
-Önce videonun altına yazacağın metni hazırla. Sarı alana örneğin **çorbayı kaseye dolduruyorum** yaz.
-
 :::yaz baslik="Video açıklaması"
 Videoda [görüntüde ne yaptığını yaz]. Instagram için iki cümlelik bir açıklama yaz. İlk cümlede ne hazırladığımı söyle. İkinci cümlede müşterinin kolayca cevaplayabileceği tek bir soru sor.
 :::
@@ -81,15 +79,16 @@ Gemini’nin verdiği cevabı oku ve kopyala. Instagram’da dükkan hesabının
 - Adresi, saati ve fiyatı kontrol et. Hazırsan [[Paylaş]] düğmesine dokun.
 :::
 
-**Kısaltmak için** düzenleme ekranında videoya dokun. Başındaki tutamacı hareketin başladığı yere kaydır. İlk kelimenin kesilmediğinden emin ol.
-
-**Müzik eklemek için** nota simgesine dokun. İşletmenin kullanma izni olan bir parça seç. Konuşman rahat duyulana kadar müziğin sesini kıs.
+- **Kısaltma** · Videoya dokun. Başlangıcı ilk hareketin olduğu yere kaydır.
+- **Müzik** · Nota simgesinden kullanma iznin olan bir parça seç. Konuşma duyulana kadar sesi kıs.
 
 İzinsiz bir yüz, müşteri fişi veya adres etiketi görünüyorsa o kısmı çıkar.
 
 ## Ertesi gün ne paylaşacaksın?
 
-Bir {{hikaye|Hikaye}} paylaşmayı dene. Instagram’da [[+]] düğmesine dokun. [[Hikaye]] seçeneğini aç. Tezgahı çekip “Bugün hangisini hazırlayalım?” yaz. [[Hikayen]] düğmesiyle paylaş.
+1. Instagram’da [[+]] düğmesine dokun. {{Hikaye}} seçeneğini aç.
+2. Tezgahı çekip “Bugün hangisini hazırlayalım?” yaz.
+3. [[Hikayen]] düğmesiyle paylaş.
 
 :::gorsel kaynak="hafta-plani.svg" alt="Pazar günü üç video çekiliyor. Pazartesi, çarşamba ve cuma birer video paylaşılıyor."
 Üç videoyu aynı gün çekebilirsin. Birinde ürünü, diğerinde nasıl hazırladığını, sonuncusunda dükkanın girişini göster.

@@ -292,6 +292,18 @@ function problem(ctx, message) {
 
 function renderDirective(type, attrs, body, ctx) {
   switch (type) {
+    case 'takvim':
+      return '<nav data-takvim aria-label="30 günlük plan"></nav>';
+    case 'hesap':
+      return `<section data-hesapla="${attrs.tur === 'siparis' ? 'siparis' : 'butce'}" aria-label="Örnek hesap"></section>`;
+    case 'mesaj': {
+      const [soru, cevap] = body.map((satir) => satir.trim()).filter(Boolean);
+      if (!soru || !cevap) return problem(ctx, 'Mesaj örneğinde soru veya cevap eksik.');
+      return `<figure class="mesaj-ornek"><figcaption>Örnek konuşma</figcaption>
+        <p><b>Müşteri</b>${esc(soru)}</p><p><b>Sen</b>${esc(cevap)}</p></figure>`;
+    }
+    case 'baslangic':
+      return '<nav data-baslangic aria-label="İlk adım"></nav>';
     case 'ders': {
       const cards = body.filter((line) => line.trim()).map((line) => {
         const [image, title, text] = line.split('|').map((part) => part.trim());
@@ -497,7 +509,7 @@ function renderScreenTour(attrs, body, ctx) {
 <div class="ekran__telefon"><div class="ekran__cam">${svg}</div></div>
 <div class="ekran__yan">
 <p class="ekran__baslik">${esc(title)}</p>
-<ol class="ekran__adimlar">${steps
+<ol class="ekran__adimlar" aria-live="polite" aria-atomic="true">${steps
     .map(
       (step, n) =>
         `<li><button type="button" class="ekran__adim" data-adim="${n + 1}"><span class="ekran__no">${n + 1}</span><span class="ekran__metin">${inline(step)}</span></button></li>`,

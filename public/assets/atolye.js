@@ -1,10 +1,11 @@
+import { etiket, ikon } from './cizimler.js';
 import { sablonlar } from './sablonlar.js';
 
 export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[c]);
 
-const projeAnahtari = `dukkan:${location.pathname}:${document.body.dataset.hesap || 'demo'}`;
+const projeAnahtari = () => `dukkan:${location.pathname}:${document.body.dataset.hesap || 'demo'}`;
 const alanlar = [
   ['ad', 'Dükkanının adı', 'Mahalle Fırını'],
   ['is', 'Ne satıyorsun, hangi hizmeti veriyorsun?', 'Her sabah sıcak simit, ekmek ve açma'],
@@ -18,7 +19,7 @@ const alanlar = [
 
 export function kayitliProje() {
   try {
-    return JSON.parse(localStorage.getItem(projeAnahtari)) || {};
+    return JSON.parse(localStorage.getItem(projeAnahtari())) || {};
   } catch {
     return {};
   }
@@ -109,11 +110,11 @@ function projeyiKur(kutu, bildir) {
     <details><summary>Semt, çalışma saatleri ve diğer bilgiler</summary>
       ${alanlar.slice(2).map(alan).join('')}</details>
     <details><summary>Gemini sohbetimi bağla${proje.sohbet ? ' ✓' : ''}</summary>
-      <p class="yardim">Tarayıcıda kendi sohbetini veya Gem’ini aç. Adres çubuğundaki bağlantıyı buraya yapıştır. Herkese açık bir paylaşım bağlantısı oluşturma.</p>
+      <p class="yardim">Sohbetinin veya Gem’inin adresini tarayıcıdan kopyala. Paylaşım bağlantısı oluşturma.</p>
       <label>Sohbet adresi (isteğe bağlı)<input name="sohbet" type="text" inputmode="url" autocomplete="off" autocapitalize="none" placeholder="https://gemini.google.com/app/…" value="${esc(proje.sohbet || '')}"></label>
-      <p class="yardim">Adres eklemezsen Gemini’nin ana sayfası açılır. Adres sadece bu tarayıcıda saklanır.</p>
+      <p class="yardim">Boş bırakırsan Gemini’nin ana sayfası açılır.</p>
     </details>
-    <p class="yardim">Sadece herkese açık bilgileri yaz. Şifre ve müşteri bilgisi ekleme.</p>
+    <p class="yardim">Şifre veya müşteri bilgisi yazma.</p>
     <button class="islem" type="submit">Bilgilerimi kaydet</button>
     <button class="sade" type="button" data-sil ${proje.ad ? '' : 'hidden'}>Bilgilerimi sil</button>
     <div class="proje-sonuc" ${proje.ad ? '' : 'hidden'}>
@@ -146,7 +147,7 @@ function projeyiKur(kutu, bildir) {
     sonuc.hidden = false;
     const mesaj = sonuc.querySelector('[role=status]');
     try {
-      localStorage.setItem(projeAnahtari, JSON.stringify(bilgiler));
+      localStorage.setItem(projeAnahtari(), JSON.stringify(bilgiler));
       baglanti.closest('details').querySelector('summary').textContent = 'Gemini sohbetimi bağla' + (bilgiler.sohbet ? ' ✓' : '');
       mesaj.textContent = bilgiler.sohbet ? 'Kaydedildi. Gemini düğmesi artık kendi sohbetini açacak.' : 'Bilgilerin kaydedildi. Dilersen şimdi Gemini’ye aktar.';
       sil.hidden = false;
@@ -170,7 +171,7 @@ function projeyiKur(kutu, bildir) {
   sil.onclick = () => {
     if (!confirm('Bu tarayıcıdaki dükkan bilgilerin silinsin mi?')) return;
     try {
-      localStorage.removeItem(projeAnahtari);
+      localStorage.removeItem(projeAnahtari());
       projeyiKur(kutu, bildir);
       bildir('Dükkan bilgileri bu tarayıcıdan silindi.');
     } catch {
@@ -188,11 +189,12 @@ function kare(no) {
   return `<span class="kare${ek ? ' kare-ek' : ''}" aria-hidden="true" style="background-position:${x}% ${y}%"></span>`;
 }
 
-export function atolyeBaglantisi() {
-  return `<a class="atolye-giris" href="#/videolar">
-    <span class="film-seridi">${[3, 4, 9].map(kare).join('')}</span>
-    <span><b>Video şablonları</b><small>${sablonlar.length} örnekten birini dene</small></span>
-    <span class="ileri-ok" aria-hidden="true">→</span></a>`;
+function atolyeBaglantisi() {
+  return `<div class="ilk-secim">
+    <a class="kisayol" href="#/video/urun">${ikon('kamera')}<span>Ürünü göstereceğim<small>Pencere yanında, yakından bir fotoğraf çek.</small></span>${ikon('sag')}</a>
+    <a class="kisayol" href="#/video/usta">${ikon('kisi')}<span>Kameraya konuşacağım<small>Telefonu göz hizanda tut. Bir cümle söyle.</small></span>${ikon('sag')}</a>
+    <a class="kisayol" href="#/videolar">${ikon('video')}<span>Tüm şablonlar<small>${sablonlar.length} çekim örneği</small></span>${ikon('sag')}</a>
+  </div>`;
 }
 
 function seslendir(dugme, metin, bildir) {
@@ -215,14 +217,19 @@ function seslendir(dugme, metin, bildir) {
   speechSynthesis.speak(ses);
 }
 
-const dinle = '<button type="button" class="ses" aria-pressed="false"><span>▶ Dinle</span><span>■ Durdur</span></button>';
+const dinle = `<button type="button" class="ses" aria-pressed="false"><span>${ikon('dinle')} Dinle</span><span>${ikon('dur')} Durdur</span></button>`;
 
 function dersiKur(kutu, bildir) {
   const adimlar = [...kutu.querySelectorAll('[data-kare]')];
   kutu.classList.add('kisa-ders');
-  adimlar.forEach((adim) => adim.insertAdjacentHTML('afterbegin', kare(Number(adim.dataset.kare))));
+  const simgeler = {
+    icerik: ['icerik', 'video', 'musteri'], musteri: ['plan', 'musteri', 'defter'],
+    buyut: ['video', 'buyut', 'icerik'], reklam: ['reklam', 'baslarken', 'defter'],
+  };
+  const yol = simgeler[kutu.closest('[data-bolum]').dataset.bolum];
+  adimlar.forEach((adim, i) => adim.insertAdjacentHTML('afterbegin', etiket(yol?.[i])));
   kutu.insertAdjacentHTML('beforeend', `<div class="ders-kontrol">
-    ${dinle}<button type="button" class="sade" data-geri aria-label="Önceki kart">←</button>
+    ${dinle}<button type="button" class="sade" data-geri aria-label="Önceki kart">${ikon('geri')}</button>
     <span aria-live="polite"></span><button type="button" class="islem" data-ileri>İleri →</button></div>`);
   const geri = kutu.querySelector('[data-geri]');
   const ileri = kutu.querySelector('[data-ileri]');
@@ -251,7 +258,7 @@ function ornegiKur(kutu, bildir) {
   ];
   kutu.innerHTML = `<div class="ornek-kareler">${plan.map(([sure, ad, , no], i) =>
     `<button type="button" data-no="${i}"><span class="firin firin-${no}"></span><b>${ad}</b><small>${sure}</small></button>`).join('')}</div>
-    <p class="ornek-not" aria-live="polite"></p><button class="islem" type="button">▶ 8 saniyelik örneği oynat</button>`;
+    <p class="ornek-not" aria-live="polite"></p><button class="islem" type="button">${ikon('oynat')} Örneği oynat</button>`;
   const dugmeler = [...kutu.querySelectorAll('[data-no]')];
   const oynat = kutu.querySelector('.islem');
   oynat.insertAdjacentHTML('afterend', `<div class="firin-video" hidden>
@@ -272,7 +279,7 @@ function ornegiKur(kutu, bildir) {
   }
   function dur() {
     video.pause();
-    oynat.textContent = '▶ 8 saniyelik örneği oynat';
+    oynat.innerHTML = ikon('oynat') + ' Örneği oynat';
   }
   dugmeler.forEach((d, i) => {
     d.onclick = () => {
@@ -282,6 +289,7 @@ function ornegiKur(kutu, bildir) {
     };
   });
   video.ontimeupdate = () => sec(video.currentTime < 2 ? 0 : video.currentTime < 5 ? 1 : 2);
+  video.onpause = dur;
   video.onended = dur;
   oynat.onclick = async () => {
     if (!video.paused) return dur();
@@ -289,7 +297,7 @@ function ornegiKur(kutu, bildir) {
     video.currentTime = 0;
     try {
       await video.play();
-      oynat.textContent = '■ Durdur';
+      oynat.innerHTML = ikon('dur') + ' Durdur';
       oynatici.scrollIntoView({ block: 'center' });
     } catch (e) {
       if (e.name !== 'AbortError') bildir('Video açılamadı. Üstteki üç kareye sırayla dokun.');
@@ -319,12 +327,12 @@ function galeriyiKur(sahne) {
   sahne.innerHTML = `<section class="arac-sayfa atolye">
     <a class="geri" href="#/">← Yol haritası</a>
     <h1>Video şablonları</h1>
-    <p class="arac-sayfa__giris">Elinde fotoğraf mı var, video mu? Uygun bir örnek seçip kendi dükkanında dene.</p>
+    <p class="arac-sayfa__giris">Elindeki fotoğrafa veya videoya uygun bir örnek seç.</p>
     <div class="filtreler" role="group" aria-label="Çekim türü">${turler.map((tur, i) =>
       `<button type="button" aria-pressed="${!i}">${tur}</button>`).join('')}</div>
     <div class="galeri">${sablonlar.map((s) => `<a href="#/video/${s.id}" data-tur="${malzeme(s)}">
       ${kare(s.kare)}<span><b>${s.ad}</b><small>${malzeme(s)}</small></span></a>`).join('')}</div>
-    <a class="islem ikincil" href="#/bolum/video">Gemini’de nasıl yapacağım?</a>
+    <a class="islem ikincil" href="#/bolum/video/b-goruntuyu-gemini-ye-ekle">Gemini’de nasıl yapacağım?</a>
     </section>`;
   const dugmeler = sahne.querySelectorAll('.filtreler button');
   for (const dugme of dugmeler) {
@@ -465,7 +473,7 @@ function provaKur(sahne, soz, bildir) {
     ekran.querySelectorAll('video, img').forEach((el) => el.remove());
     ekran.hidden = true;
     sayac.hidden = true;
-    oynat.textContent = '▶ Çekimlerimle 8 saniye prova yap';
+    oynat.innerHTML = ikon('oynat') + ' 8 saniye prova yap';
   }
   function hazirla() {
     dur();
@@ -492,7 +500,7 @@ function provaKur(sahne, soz, bildir) {
       }
     };
     yazi.textContent = soz.value.trim();
-    oynat.textContent = '■ Provayı durdur';
+    oynat.innerHTML = ikon('dur') + ' Provayı durdur';
     ekran.hidden = false;
     sayac.hidden = false;
     sayac.value = 0;
@@ -530,7 +538,7 @@ export function atolyeCiz(sahne, id, bildir, temizlikler) {
       <h2>Ne çekeceksin?</h2>
       ${sablon.cekimler.map(dosyaAlani).join('')}
       ${sablon.konusan ? `<blockquote class="son-soz">“${esc(sablon.soz)}”</blockquote>` : ''}
-      <p class="yardim">Burada görüntünü kontrol edebilirsin. Dosyan cihazında kalır. Sayfadan ayrılınca önizleme kapanır.</p>
+      <p class="yardim">Dosyan cihazında kalır. Sayfadan ayrılınca önizleme kapanır.</p>
       <details><summary>Telefonla çek</summary><p>${sablon.telefon}</p></details>
       <button class="islem" type="button" data-devam>Konuşmayı hazırla →</button>
     </section>
@@ -544,7 +552,7 @@ export function atolyeCiz(sahne, id, bildir, temizlikler) {
         <select>${secimler.map((s) => `<option>${s}</option>`).join('')}</select>
       </label>
       <details class="muzik"><summary>YouTube’dan müzik aralığı seç</summary>
-        <p class="yardim">Bağlantıdaki başlangıçtan itibaren 8 saniyeyi hesaplarız. Bağlantı yalnızca dinlemek içindir. Kullanma iznin varsa müziği videona ayrıca ekleyebilirsin.</p>
+        <p class="yardim">8 saniyelik kısmı dinle. Kullanma iznin varsa müziği videona ayrıca ekleyebilirsin.</p>
         <label>YouTube bağlantısı<input type="url" placeholder="https://youtu.be/…"></label>
         <label>Başlangıç (saniye)<input type="number" min="0" step="1" value="0"></label>
         <output aria-live="polite"></output>
