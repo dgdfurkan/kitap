@@ -1,7 +1,7 @@
 import { etiket, ikon } from './cizimler.js';
 import { derslereAyir, dersMenusu, dersSonu, harita } from './dersler.js';
 import { atolyeCiz, dersleriKur, esc, panoyaYaz, geminiAdresi, istekHazirla, kopyalaVeAc } from './atolye.js';
-import { profiliKur } from './instagram.js';
+import { profiliKur } from './instagram.js?v=1.3.1';
 
 // Okuyucu: sayfaları çizer ve rehberin etkileşimlerini yönetir.
 

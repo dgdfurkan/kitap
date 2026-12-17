@@ -155,7 +155,32 @@ def avatar(cx, cy, rr):
     return c(cx, cy, rr, RED) + kase(cx, cy + rr * 0.12, rr * 1.0)
 
 
-def ig_alt(arti=None, profil=None, koyu=False):
+# Bir hesabın profil resmi her konumda aynı 100 × 100 çizimden ölçeklenir.
+FIRIN_AD = 'Mahalle Fırını'
+ILK_KULLANICI = 'mahallefirini'
+SON_KULLANICI = 'mahallefirini.bostanli'
+
+
+def ig_resim(hesap, yer, cx, cy, yaricap):
+    if hesap == 'firin':
+        resim = tabela_dukkan(50, 50, 50, 'FIRIN')
+    elif hesap == 'kisisel':
+        resim = (c(50, 50, 50, '#c6dbff') + c(50, 37, 23, '#342f46')
+                 + c(50, 43, 19, '#ffcfaa') + yol('M30 40Q25 13 52 14Q72 16 72 38Q58 37 45 27Z', '#342f46', 1, '#342f46')
+                 + yol('M14 84Q19 65 50 65T86 84Q50 115 14 84Z', '#3556ad', 1, '#3556ad'))
+    elif hesap == 'lokanta':
+        resim = avatar(50, 50, 50)
+    else:
+        raise ValueError('Tanımsız Instagram hesabı: ' + hesap)
+    return ('<g data-ig-resim="%s" data-yer="%s" transform="translate(%s %s) scale(%s)">%s</g>'
+            % (hesap, yer, cx - yaricap, cy - yaricap, yaricap / 50, resim))
+
+
+def ig_alan(ad, genislik):
+    return ' data-ig-alan="%s" data-genislik="%s"' % (ad, genislik)
+
+
+def ig_alt(hesap, arti=None, profil=None, koyu=False):
     zem, renk = ('#000000', BG) if koyu else (BG, INK)
     out = [r(0, 548, W, 52, zem), r(0, 548, W, 0.6, '#262626' if koyu else LINE)]
     out.append(ikon('ev', 18, 562, 24, renk))
@@ -163,7 +188,7 @@ def ig_alt(arti=None, profil=None, koyu=False):
     arti_ikon = ikon('arti_kare', 138, 562, 24, renk)
     out.append(hedef(arti, 128, 554, 44, 38, arti_ikon) if arti else arti_ikon)
     out.append(ikon('reels', 198, 562, 24, renk))
-    pr = avatar(270, 574, 12) + '<circle cx="270" cy="574" r="14" fill="none" stroke="%s" stroke-width="1.5"/>' % renk
+    pr = ig_resim(hesap, 'menu', 270, 574, 12) + '<circle cx="270" cy="574" r="14" fill="none" stroke="%s" stroke-width="1.5"/>' % renk
     out.append(hedef(profil, 250, 554, 40, 40, pr) if profil else pr)
     return ''.join(out)
 
@@ -182,7 +207,7 @@ def ust_cubuk(baslik, geri=True, sag='', orta=False, koyu=False):
     return ''.join(out)
 
 
-def satir(y, metin, ikon_ad=None, no=None, renk=INK, sag='', ok=True, kalin=None, yuk=46, cizgi=False):
+def satir(y, metin, ikon_ad=None, no=None, renk=INK, sag='', ok=True, kalin=None, yuk=46, cizgi=False, sag_ek=''):
     parcalar = []
     x = 18
     if ikon_ad:
@@ -190,7 +215,7 @@ def satir(y, metin, ikon_ad=None, no=None, renk=INK, sag='', ok=True, kalin=None
         x = 52
     parcalar.append(t(x, y + yuk / 2 + 5, metin, 14, renk, kalin))
     if sag:
-        parcalar.append(t(268 if ok else 284, y + yuk / 2 + 5, sag, 13, INK3, None, 'end'))
+        parcalar.append(t(268 if ok else 284, y + yuk / 2 + 5, sag, 13, INK2, None, 'end', sag_ek))
     if ok:
         parcalar.append(ikon('sag', 274, y + yuk / 2 - 7, 14, INK3, 2))
     if cizgi:
@@ -423,14 +448,44 @@ def ayarlar_listesi(hedefler):
 
 
 
+def ig_sayfa(kullanici, adim, kisisel=False):
+    """Dükkanın adını, hesabını ve gezinme çubuğunu tek sayfada birleştir."""
+    hesap = 'kisisel' if kisisel else 'firin'
+    ad = 'Deniz Yılmaz' if kisisel else FIRIN_AD
+    ilk = kullanici == ILK_KULLANICI
+    etiket = '' if kisisel else ig_alan('ilk' if ilk else 'kullanici', 192)
+    baslik = t(18, 62, kullanici, 16, INK, 800, ek=etiket)
+    if kisisel:
+        baslik = hedef(1, 12, 38, 172, 36, baslik, yol('M155 54l5 5 5-5', INK, 2))
+    menu = ikon('menu', 260, 44, 24, INK, 2.2)
+    duzenle = r(16, 208, 130, 34, BG2, 8) + t(81, 230, 'Profili düzenle', 13, INK, 700, 'middle')
+    if adim == 'profesyonel':
+        menu = hedef(2, 252, 38, 40, 36, menu)
+    elif adim == 'duzenle':
+        duzenle = hedef(1, 15, 207, 132, 36, duzenle)
+    return ''.join([
+        zemin(), durum(), baslik, ikon('arti_kare', 222, 44, 24), menu,
+        ig_resim(hesap, 'profil', 58, 124, 39),
+        ''.join(t(x, 120, n, 15.5, INK, 800, 'middle') + t(x, 139, l, 12, INK2, None, 'middle')
+                for x, n, l in [(139, '0', 'gönderi'), (201, '12', 'takipçi'), (259, '30', 'takip')]),
+        t(18, 190, ad, 15, INK, 800, ek='' if kisisel else ig_alan('ad', 262)),
+        duzenle, r(152, 208, 132, 34, BG2, 8), t(218, 230, 'Profili paylaş', 13, INK, 700, 'middle'),
+        ikon('izgara', 62, 262, 22, INK, 1.8), ikon('reels', 216, 262, 22, INK3, 1.8), r(0, 292, 150, 1.5, INK),
+        '<circle cx="150" cy="372" r="34" fill="none" stroke="%s" stroke-width="2"/>' % INK,
+        ikon('kamera', 134, 356, 32, INK, 1.6),
+        t(150, 436, 'İlk fotoğrafını paylaş', 16, INK, 800, 'middle'),
+        t(150, 458, 'Paylaştıkların profilinde görünür.', 12.5, INK2, None, 'middle'),
+        ig_alt(hesap, profil=1 if adim == 'profesyonel' else None)])
+
+
 def instagram_kurulum():
     bas = zemin() + durum()
-    def alan(n, y, etiket, deger):
+    def alan(n, y, etiket, deger, ek=''):
         return hedef(n, 16, y, 268, 68, cer(16, y, 268, 68, INK3, 11),
-                     t(30, y+23, etiket, 13, INK2), t(30, y+49, deger, 16, INK, 700))
+                     t(30, y+23, etiket, 13, INK2), t(30, y+49, deger, 16, INK, 700, ek=ek))
     def kayit(n, baslik, etiket, deger):
         return sahne('adim%d' % n, bas, ust_cubuk(''), t(16, 113, baslik, 20, INK, 800),
-                      alan(n, 148, etiket, deger), mavi_dugme(240, 'İleri'), klavye())
+                      alan(n, 148, etiket, deger, ig_alan('ad' if n == 6 else 'ilk', 234) if n in (6, 7) else ''), mavi_dugme(240, 'İleri'), klavye())
     ac = sahne('kayit', bas, t(150, 155, 'Instagram', 28, INK, 800, 'middle'),
                mavi_dugme(280, 'Giriş yap'), hedef(1, 16, 481, 268, 46,
                cer(16, 481, 268, 46, BLUE, 23), t(150, 510, 'Yeni hesap oluştur', 16, BLUE, 700, 'middle')))
@@ -438,48 +493,33 @@ def instagram_kurulum():
            kayit(3, 'Kodunu gir', 'Onay kodu', '•  •  •  •  •  •'),
            kayit(4, 'Şifre oluştur', 'Yeni şifre', '•  •  •  •  •  •  •  •  •  •  •  •'),
            kayit(5, 'Doğum tarihin ne?', 'Doğum tarihi', 'Gün  /  Ay  /  Yıl'),
-           kayit(6, 'Adını yaz', 'Ad', 'Mahalle Fırını'),
-           kayit(7, 'Kullanıcı adı seç', 'Kullanıcı adı', 'mahallefirini')]))
-    def profil(tur):
-        ad = 'kisiselhesabim' if tur == 'ekle' else 'mahallefirini'
-        return bas + (hedef(1, 12, 42, 180, 36, t(18, 66, ad + '  ⌄', 17, INK, 800)) if tur == 'ekle' else t(18, 66, ad, 17, INK, 800)) + ikon('menu', 258, 45) + tabela_dukkan(57, 149, 39, 'FIRIN') + t(113, 150, 'Gönderi    Takipçi    Takip', 12, INK2) + ig_alt()
-    yaz('ikinci-hesap.svg', svg([sahne('profil', profil('ekle')),
+           kayit(6, 'Adını yaz', 'Ad', FIRIN_AD),
+           kayit(7, 'Kullanıcı adı seç', 'Kullanıcı adı', ILK_KULLANICI)]))
+    yaz('ikinci-hesap.svg', svg([sahne('profil', ig_sayfa('kisiselhesabim', 'ekle', kisisel=True)),
        sahne('sec', bas, ust_cubuk('Hesaplar'), satir(104, 'kisiselhesabim'), satir(160, 'Hesap ekle', 'arti', 2, BLUE)),
        sahne('ekle', bas, ust_cubuk('Hesap ekle'), mavi_dugme(174, 'Mevcut hesaba giriş yap'),
           hedef(3, 16, 240, 268, 48, cer(16, 240, 268, 48, BLUE, 20), t(150, 270, 'Yeni hesap oluştur', 15, BLUE, 700, 'middle')))]))
-    duzenle = sahne('profil', profil('duzenle'), t(18, 221, 'Mahalle Fırını', 16, INK, 800),
-                hedef(1, 14, 246, 134, 40, r(14, 246, 134, 40, BG2, 9), t(81, 271, 'Profili düzenle', 14, INK, 750, 'middle')),
-                r(154, 246, 132, 40, BG2, 9), t(220, 271, 'Profili paylaş', 14, INK, 700, 'middle'))
+    duzenle = sahne('profil', ig_sayfa(ILK_KULLANICI, 'duzenle'))
     def duzenleme(ad, bolumler):
-        return sahne(ad, bas, ust_cubuk('Profili düzenle'), tabela_dukkan(150, 140, 40, 'FIRIN'), *bolumler)
-    kullanici = duzenleme('kullanici', [satir(252, 'Ad', sag='Mahalle Fırını'), satir(302, 'Kullanıcı adı', no=2, sag='mahallefirini'), satir(352, 'Biyografi')])
-    yeni = sahne('yeni', bas, ust_cubuk('Kullanıcı adı'), alan(3, 122, 'Kullanıcı adı', 'mahallefirini.bostanli'), klavye(),
+        return sahne(ad, bas, ust_cubuk('Profili düzenle'), ig_resim('firin', 'duzenle', 150, 140, 40), *bolumler)
+    kullanici = duzenleme('kullanici', [satir(252, 'Ad', sag=FIRIN_AD, sag_ek=ig_alan('ad', 205)), satir(302, 'Kullanıcı adı', no=2, sag=ILK_KULLANICI, sag_ek=ig_alan('ilk', 147)), satir(352, 'Biyografi')])
+    yeni = sahne('yeni', bas, ust_cubuk('Kullanıcı adı'), alan(3, 122, 'Kullanıcı adı', SON_KULLANICI, ig_alan('kullanici', 232)), klavye(),
                  hedef(4, 226, 37, 60, 38, t(253, 62, 'Bitti', 16, BLUE, 700, 'middle')))
     yaz('kullanici-adi.svg', svg([duzenle, kullanici, yeni]))
     gorsel = duzenleme('bilgiler', [
             hedef(2, 36, 190, 228, 39, t(150, 215, 'Fotoğrafı düzenle', 16, BLUE, 700, 'middle')),
-            satir(252, 'Ad', no=3, sag='Mahalle Fırını'), satir(302, 'Kullanıcı adı', sag='mahallefirini'),
+            satir(252, 'Ad', no=3, sag=FIRIN_AD, sag_ek=ig_alan('ad', 205)), satir(302, 'Kullanıcı adı', sag=SON_KULLANICI, sag_ek=ig_alan('kullanici', 147)),
             satir(352, 'Biyografi', no=4), satir(402, 'Bağlantılar'), satir(452, 'İletişim seçenekleri')])
     bio = sahne('bio', bas, ust_cubuk('Biyografi'), hedef(5, 16, 110, 268, 110, cer(16, 110, 268, 110, LINE, 12),
-                t(28, 141, 'Her sabah sıcak simit ve ekmek', 15), t(28, 169, 'Bostanlı, iskele karşısı', 15), t(28, 197, 'Pazar hariç 07.00–18.00', 15)),
+                t(28, 141, 'Her sabah sıcak simit ve ekmek', 15, ek=ig_alan('bio1', 240)),
+                t(28, 169, 'Bostanlı, iskele karşısı', 15, ek=ig_alan('bio2', 240)),
+                t(28, 197, 'Pazar hariç 07.00–18.00', 15, ek=ig_alan('bio3', 240))),
                 r(28, 238, 104, 40, INK, 13), t(80, 264, 'Yapıştır', 15, BG, 700, 'middle'), klavye(),
                 hedef(6, 226, 37, 60, 38, t(253, 62, 'Bitti', 16, BLUE, 700, 'middle')))
-    yaz('profili-duzenle.svg', svg([duzenle, gorsel, bio]))
+    yaz('profili-duzenle.svg', svg([sahne('profil', ig_sayfa(SON_KULLANICI, 'duzenle')), gorsel, bio]))
 
 def profesyonel():
-    a = sahne('a', zemin(), durum(), t(18, 62, 'kadirustaiskembe', 16, INK, 800), ikon('arti_kare', 222, 44, 24),
-              hedef(2, 252, 38, 40, 36, ikon('menu', 260, 44, 24, INK, 2.2)),
-              c(60, 124, 36, BG3), ikon('kisi', 40, 104, 40, '#b3b3b3', 2),
-              ''.join(t(x, 120, n, 15.5, INK, 800, 'middle') + t(x, 138, l, 11.5, INK2, None, 'middle')
-                      for x, n, l in [(140, '0', 'gönderi'), (200, '12', 'takipçi'), (258, '30', 'takip')]),
-              t(18, 186, 'Kadir', 13.5, INK, 700),
-              r(16, 202, 130, 32, BG2, 8), t(81, 223, 'Profili düzenle', 12.5, INK, 700, 'middle'),
-              r(152, 202, 132, 32, BG2, 8), t(218, 223, 'Profili paylaş', 12.5, INK, 700, 'middle'),
-              ikon('izgara', 62, 252, 22, INK, 1.8), ikon('reels', 216, 252, 22, INK3, 1.8), r(0, 282, 150, 1.5, INK),
-              '<circle cx="150" cy="372" r="34" fill="none" stroke="%s" stroke-width="2"/>' % INK, ikon('kamera', 134, 356, 32, INK, 1.6),
-              t(150, 436, 'İlk fotoğrafını paylaş', 16, INK, 800, 'middle'),
-              t(150, 458, 'Paylaştıkların profilinde görünür.', 12.5, INK3, None, 'middle'),
-              ig_alt(profil=1))
+    a = sahne('a', ig_sayfa(SON_KULLANICI, 'profesyonel'))
 
     b = sahne('b', zemin(), durum(), ayarlar_listesi({'Hesap türü ve araçlar': 3}))
 
@@ -494,11 +534,11 @@ def profesyonel():
                hedef(4, 8, 366, 284, 46, t(18, 394, 'Profesyonel hesaba geç', 15, BLUE, 700), ikon('sag', 270, 382, 16, BLUE, 2.2)),
                r(18, 416, 266, 0.6, LINE), t(18, 446, 'Yeni profesyonel hesap ekle', 14, INK2))
 
-    kategoriler = ['Restoran', 'Kafe', 'Fırın', 'Berber', 'Market', 'Kasap']
+    kategoriler = ['Fırın', 'Kafe', 'Restoran', 'Berber', 'Market', 'Kasap']
     liste = []
     for i, ad in enumerate(kategoriler):
         y = 206 + i * 46
-        parca = t(18, y + 28, ad, 14.5, INK, 700 if i == 0 else None) + secim(268, y + 23, i == 0)
+        parca = t(18, y + 28, ad, 14.5, INK, 700 if i == 0 else None, ek=ig_alan('kategori', 214) if i == 0 else '') + secim(268, y + 23, i == 0)
         liste.append(hedef(5, 8, y + 2, 284, 42, parca) if i == 0 else parca)
     d = sahne('d', zemin(), durum(), ust_cubuk(''), t(18, 104, 'İşini en iyi anlatan', 19, INK, 800),
               t(18, 128, 'kategori hangisi?', 19, INK, 800), t(18, 152, 'Profilinde görünür. Sonra değiştirebilirsin.', 12, INK3),
@@ -524,31 +564,42 @@ def iyi_profil():
     one_cikanlar = ''.join(
         '<circle cx="%s" cy="364" r="25" fill="none" stroke="%s" stroke-width="1.4"/>' % (x, LINE)
         + c(x, 364, 21, renk) + ikon(ik, x - 10, 354, 20, BG, 2) + t(x, 406, ad, 11, INK, None, 'middle')
-        for x, ad, ik, renk in [(46, 'Menü', 'kitap', RED), (112, 'Kazan', 'saat', BROWN), (178, 'Müdavim', 'kisi', ORANGE),
+        for x, ad, ik, renk in [(46, 'Ürünler', 'kitap', RED), (112, 'Saatler', 'saat', BROWN), (178, 'Dükkan', 'kamera', ORANGE),
                                 (244, 'Yol tarifi', 'konum', GREEN)])
 
     def karo(x, zem, icerik, sayi):
         return (r(x, 442, 99, 106, zem) + icerik + ikon('reels', x + 6, 448, 14, BG, 1.8)
                 + ikon('oynat', x + 6, 528, 12, BG, 1.5, BG) + t(x + 22, 539, sayi, 10.5, BG, 700))
-    izgara = (karo(0, DARK, kazan(49, 500, 54), '4.100')
-              + karo(100.5, '#c96f3e', c(150, 494, 32, CREAM) + c(150, 494, 25, '#e8c89a') + c(142, 488, 4, '#d9a066') + c(157, 499, 3, '#d9a066'), '1.200')
-              + karo(201, '#6d5446', c(250, 482, 15, '#e8b98f') + yol('M226 548c0-16 11-28 24-28s24 12 24 28', '#3b5a7a', 2, '#3b5a7a'), '980'))
-    a = ''.join([zemin(), durum(), t(18, 62, 'kadirustaiskembe', 16, INK, 800), ikon('arti_kare', 222, 44, 24), ikon('menu', 260, 44, 24, INK, 2.2),
+    ekmek = ('<ellipse cx="49" cy="496" rx="41" ry="25" fill="#efaa54"/>'
+             + yol('M28 486l8 16M43 482l10 23M59 482l10 20', '#ffdf9b', 5))
+    simit = c(150, 494, 35, '#9d451b') + c(150, 494, 29, '#cf652c') + c(150, 494, 14, CREAM)
+    # Dükkanını tanıtan okurun örnek sayfasında fırına ait ürünler görünmesin.
+    def vitrin(ornek, yer_tutucu):
+        return ('<g data-ig-vitrin="firin">' + ornek + '</g>'
+                + '<g data-ig-vitrin="dukkan" display="none">' + yer_tutucu + '</g>')
+
+    izgara = (karo(0, '#405787', vitrin(r(0, 442, 99, 106, '#7e452c') + ekmek,
+                                        ikon('kamera', 30, 477, 38, BG, 1.4)), '4.100')
+              + karo(100.5, '#317b77', vitrin(r(100.5, 442, 99, 106, '#ebb773') + simit,
+                                              ikon('reels', 131, 477, 38, BG, 1.4)), '1.200')
+              + karo(201, '#476088', ig_resim('firin', 'gonderi', 250, 495, 35), '980'))
+    a = ''.join([zemin(), durum(), t(18, 62, SON_KULLANICI, 16, INK, 800, ek=ig_alan('kullanici', 192)), ikon('arti_kare', 222, 44, 24), ikon('menu', 260, 44, 24, INK, 2.2),
                  hedef(1, 16, 82, 86, 86, '<circle cx="59" cy="125" r="41" fill="none" stroke="%s" stroke-width="2.5"/>' % RED,
-                       tabela_dukkan(59, 125, 37)),
+                       ig_resim('firin', 'profil', 59, 125, 37)),
                  ''.join(t(x, 121, n, 15.5, INK, 800, 'middle') + t(x, 139, l, 11.5, INK2, None, 'middle')
-                         for x, n, l in [(146, '86', 'gönderi'), (206, '1.240', 'takipçi'), (262, '180', 'takip')]),
-                 hedef(2, 12, 174, 196, 42, t(18, 192, 'Kadir Usta İşkembe', 14, INK, 800), t(18, 210, 'Restoran', 12.5, INK3)),
-                 hedef(3, 12, 216, 264, 58, t(18, 232, "1994'ten beri babadan kalma tarif.", 12.5, INK),
-                       t(18, 250, 'Sabah 6 · Gece 2', 12.5, INK), ikon('konum', 16, 256, 14, INK2, 2),
-                       t(34, 268, 'Çarşı içi, Belediye karşısı', 12.5, INK2)),
-                 hedef(4, 12, 280, 276, 40, r(16, 284, 86, 32, BLUE, 8), t(59, 305, 'Takip et', 12.5, BG, 700, 'middle'),
+                         for x, n, l in [(146, '3', 'gönderi'), (206, '12', 'takipçi'), (262, '30', 'takip')]),
+                 hedef(2, 12, 174, 272, 42, t(18, 192, FIRIN_AD, 15, INK, 800, ek=ig_alan('ad', 255)),
+                       t(18, 210, 'Fırın', 12.5, INK2, ek=ig_alan('kategori', 250))),
+                 hedef(3, 12, 216, 270, 58, t(18, 232, 'Her sabah sıcak simit ve ekmek', 12.5, INK, ek=ig_alan('bio1', 255)),
+                       t(18, 250, 'Bostanlı, iskele karşısı', 12.5, INK, ek=ig_alan('bio2', 255)),
+                       t(18, 268, 'Pazar hariç 07.00–18.00', 12.5, INK, ek=ig_alan('bio3', 255))),
+                 hedef(4, 12, 280, 276, 40, r(16, 284, 86, 32, BLUE, 8), t(59, 305, 'Ara', 12.5, BG, 700, 'middle'),
                        r(106, 284, 86, 32, BG2, 8), t(149, 305, 'Mesaj', 12.5, INK, 700, 'middle'),
                        r(196, 284, 88, 32, BG2, 8), t(240, 305, 'Yol tarifi', 12.5, INK, 700, 'middle')),
                  hedef(5, 12, 332, 276, 82, one_cikanlar),
                  ikon('izgara', 62, 416, 20, INK, 1.8), ikon('reels', 216, 416, 20, INK3, 1.8), r(0, 440, 150, 1.5, INK),
                  hedef(6, 0, 442, 300, 106, izgara),
-                 ig_alt()])
+                 ig_alt('firin')])
     yaz('iyi-profil.svg', svg([a]))
 
 
@@ -581,7 +632,7 @@ def galeri_alt(reels_no=None):
 
 def paylas():
     hikayeler = ''.join('<circle cx="%s" cy="112" r="29" fill="none" stroke="%s" stroke-width="2.2"/>' % (x, renk)
-                        + c(x, 112, 25, zem) + t(x, 158, ad, 10.5, INK, None, 'middle')
+                        + (ig_resim('lokanta', 'hikaye', x, 112, 25) if ad == 'Hikayen' else c(x, 112, 25, zem)) + t(x, 158, ad, 10.5, INK, None, 'middle')
                         for x, ad, renk, zem in [(44, 'Hikayen', LINE, BG3), (112, 'carsi.firini', ORANGE, '#e8c89a'),
                                                  (180, 'nalbur.ali', ORANGE, '#9fb4c7'), (248, 'terzi.nur', ORANGE, '#d9b8c4')])
     a = sahne('a', zemin(), durum(), ikon('kalp', 222, 44, 24), ikon('gonder', 260, 44, 24),
@@ -592,7 +643,7 @@ def paylas():
               yol('M74 336c18-10 52-10 72 0M160 330c16-8 40-8 56 0', '#8a5426', 3),
               ikon('kalp', 14, 474, 24), ikon('yorum', 54, 474, 24), ikon('gonder', 94, 474, 24), ikon('kaydet', 262, 474, 24),
               t(16, 522, '218 beğenme', 12.5, INK, 700),
-              ig_alt(arti=1))
+              ig_alt('lokanta', arti=1))
 
     b = sahne('b', zemin('#000000'), durum(True), ikon('kapat', 14, 42, 24, BG, 2.2), t(150, 62, 'Yeni reels', 15.5, BG, 700, 'middle'),
               t(16, 104, 'Son çekilenler', 14, BG, 700), ikon('sag', 116, 92, 14, BG, 2.4),
@@ -648,7 +699,7 @@ def mesajlar():
               t(80, 54, 'Mehmet Kaya', 14, INK, 700), t(80, 71, 'mehmetk', 11.5, INK3),
               ikon('telefon', 222, 44, 22, INK, 1.8), ikon('kamera', 258, 44, 22, INK, 1.8), r(0, 88, W, 0.6, LINE),
               t(150, 122, 'Bugün 08:12', 11, INK3, None, 'middle'),
-              c(28, 172, 12, '#9fb4c7'), r(46, 140, 196, 52, BG2, 20),
+              c(28, 172, 12, '#9fb4c7'), ikon('kisi', 20, 164, 16, BG, 1.5), r(46, 140, 196, 52, BG2, 20),
               t(62, 162, 'Merhaba, saat kaçta', 13.5, INK), t(62, 181, 'açıksınız? Sabah gelecektim.', 13.5, INK),
               hedef(5, 10, 464, 280, 62, cer(12, 466, 276, 58, LINE, 14, 1.2, BG), t(26, 489, 'saat', 13, INK, 800),
                     t(26, 509, "Her gün sabah 6'dan gece 2'ye kadar…", 12, INK2)),
@@ -672,11 +723,11 @@ def istatistik():
     yan = ''.join(ikon(ad, 256, y, 26, BG, 2) + t(269, y + 44, s, 11.5, BG, 700, 'middle')
                   for ad, y, s in [('kalp', 250, '312'), ('yorum', 312, '24'), ('gonder', 374, '38')])
     a = sahne('a', zemin('#000000'), r(0, 0, W, 500, DARK), durum(True), kazan(140, 300, 190), yan,
-              c(30, 436, 13, RED), kase(30, 438, 13), t(50, 441, 'kadirustaiskembe', 12.5, BG, 700),
+              ig_resim('lokanta', 'gonderi', 30, 436, 13), t(50, 441, 'kadirustaiskembe', 12.5, BG, 700),
               t(18, 466, 'Sabahın ilk kazanı. 1994’ten beri…', 12.5, BG),
               hedef(1, 6, 500, 230, 44, r(0, 500, W, 48, '#1c1c1c'), ikon('grafik', 16, 512, 22, BG, 2.2),
                     t(48, 529, 'İstatistikleri gör', 14, BG, 700)),
-              ig_alt(koyu=True))
+              ig_alt('lokanta', koyu=True))
 
     sayilar = [('kalp', '312', 52), ('yorum', '24', 116), ('gonder', '38', 184), ('kaydet', '51', 248)]
     ust_sayilar = []
@@ -710,13 +761,13 @@ def secenek(y, bas, alt, secili, no=None):
 
 def one_cikar():
     a = sahne('a', zemin(), durum(), ust_cubuk('Gönderiler', orta=True),
-              c(30, 98, 14, RED), kase(30, 100, 14), t(52, 103, 'kadirustaiskembe', 13, INK, 700),
+              ig_resim('lokanta', 'gonderi', 30, 98, 14), t(52, 103, 'kadirustaiskembe', 13, INK, 700),
               r(0, 122, W, 286, DARK), kazan(150, 280, 170),
               r(0, 408, W, 50, '#fafafa'), t(16, 438, 'İstatistikleri gör', 13, BLUE, 700),
               hedef(1, 176, 414, 112, 38, r(178, 416, 108, 34, BLUE, 8), t(232, 438, 'Öne çıkar', 13.5, BG, 700, 'middle')),
               ikon('kalp', 14, 470, 24), ikon('yorum', 54, 470, 24), ikon('gonder', 94, 470, 24), ikon('kaydet', 262, 470, 24),
               t(16, 516, '312 beğenme', 12.5, INK, 700), t(16, 536, 'kadirustaiskembe Sabahın ilk kazanı…', 12.5, INK),
-              ig_alt())
+              ig_alt('lokanta'))
 
     b = sahne('b', zemin(), durum(), ust_cubuk('Hedef', orta=True),
               t(18, 106, 'Bu reklamla ne olsun', 19, INK, 800), t(18, 130, 'istiyorsun?', 19, INK, 800),

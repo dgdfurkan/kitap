@@ -302,6 +302,7 @@ html[data-tema='gece'] { background: #000; color-scheme: dark; }
 .ders-listesi a[aria-current] span, .tum-dersler a[aria-current] span { border-color: transparent; color: white; background: var(--buton); box-shadow: 0 0 0 4px var(--vurgu-zemin); }
 .ders-bas { position: relative; margin: 1rem 0 .75rem; padding-top: .75rem; border-top: 1px solid var(--cizgi); }
 .ders-bas h2 { font-size: 1.28rem; line-height: 1.27; }
+.tum-dersler { flex: none; }
 .tum-dersler summary { display: inline-flex; align-items: center; padding-inline: .65rem; gap: .32rem; height: 44px; font-size: .83rem; color: var(--vurgu); font-weight: 600; border-radius: .7rem; background: var(--yuzey-2); }
 .tum-dersler summary::-webkit-details-marker, .yazi-sec > summary::-webkit-details-marker { display: none; }
 .tum-dersler[open] summary { background: var(--vurgu-zemin); color: var(--vurgu); }

@@ -364,3 +364,14 @@
   .okuyucu .komut { padding-bottom: .8rem; }
   .hizli-yol a, .hizli-yol button { font-size: .98rem; }
 }
+.ig-resim .ig-harf {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: white;
+  background: #284bac;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+.ad-onerileri button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--yesil); }

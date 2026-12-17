@@ -81,3 +81,45 @@ test('Dersler tek tek seçilir, son dersten deftere ve sonraki bölüme geçilir
   assert.ok(son.includes(`href="${yol}/${dersler[3].id}"`));
   assert.ok(son.includes('href="#/bolum/icerik"'));
 });
+
+function ekran(ad) {
+  return readFileSync(new URL('../kitaplar/esnaf-yapay-zeka/medya/' + ad + '.svg', import.meta.url), 'utf8');
+}
+
+test('Instagram profil resmi ve sağ alt simge aynı çizimi kullanır', () => {
+  const resimler = new Map();
+  const dosyalar = {
+    'ikinci-hesap': 'kisisel', 'kullanici-adi': 'firin', profesyonel: 'firin',
+    'profili-duzenle': 'firin', 'iyi-profil': 'firin', paylas: 'lokanta',
+    istatistik: 'lokanta', 'one-cikar': 'lokanta',
+  };
+  for (const [ad, hesap] of Object.entries(dosyalar)) {
+    const svg = ekran(ad);
+    const yerler = [];
+    for (const [, kimlik, yer, icerik] of svg.matchAll(/<g data-ig-resim="([^"]+)" data-yer="([^"]+)" transform="[^"]+">([\s\S]*?)<\/g>/g)) {
+      assert.equal(kimlik, hesap, ad);
+      assert.ok(icerik, ad);
+      if (!resimler.has(hesap)) resimler.set(hesap, icerik);
+      assert.equal(icerik, resimler.get(hesap), ad + ' / ' + yer);
+      yerler.push(yer);
+    }
+    assert.ok(yerler.includes('menu'), ad);
+    assert.ok(yerler.includes(hesap === 'lokanta' ? (ad === 'paylas' ? 'hikaye' : 'gonderi') : 'profil'), ad);
+  }
+  assert.equal(new Set(resimler.values()).size, 3);
+});
+
+test('Hesap kurulumu, ad değişikliği ve işletme profili aynı örneği sürdürür', () => {
+  const icerik = (ad, alan) => Array.from(ekran(ad).matchAll(/data-ig-alan="([^"]+)"[^>]*>([^<]+)<\/text>/g))
+    .filter(([, anahtar]) => anahtar === alan).map(([, , deger]) => deger);
+  for (const ad of ['hesap-ac', 'kullanici-adi', 'profesyonel', 'profili-duzenle', 'iyi-profil']) {
+    assert.deepEqual([...new Set(icerik(ad, 'ad'))], ['Mahalle Fırını'], ad);
+    assert.doesNotMatch(ekran(ad), /kadirusta|işkembe/i, ad);
+    if (ad !== 'hesap-ac') assert.deepEqual([...new Set(icerik(ad, 'kullanici'))], ['mahallefirini.bostanli'], ad);
+  }
+  assert.deepEqual(icerik('profesyonel', 'kategori'), ['Fırın']);
+  assert.deepEqual(icerik('iyi-profil', 'kategori'), ['Fırın']);
+  for (const alan of ['bio1', 'bio2', 'bio3']) {
+    assert.deepEqual(icerik('profili-duzenle', alan), icerik('iyi-profil', alan));
+  }
+});

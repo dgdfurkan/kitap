@@ -73,7 +73,7 @@ Facebook sayfası bağlamak istemiyorsan [[Atla]] seçeneğine dokun.
 :::
 
 :::ekran kaynak="profili-duzenle.svg" baslik="Fotoğrafını, adını ve biyografini değiştir"
-- Sağ alttaki profil fotoğrafına dokun. [[Profili düzenle]] seçeneğini aç.
+- Dükkanının profilinde [[Profili düzenle]] seçeneğine dokun.
 - [[Fotoğrafı düzenle]] seçeneğine dokun. Galerinden net bir fotoğraf seç. Tabelayı dairenin ortasına getirip kaydet.
 - [[Ad]] alanına dükkanının tabeladaki adını yaz. Türkçe harf ve boşluk kullanabilirsin.
 - [[Biyografi]] satırına dokun.
@@ -111,7 +111,7 @@ Yedek kodlarını güvenli bir yerde sakla. Şüpheli bir mesaj gelirse bağlant
 ## 7. Profiline müşterinin gözünden bak
 
 :::ekran kaynak="iyi-profil.svg" baslik="Müşterinin gördüğü sayfa"
-- Fotoğraf küçükken de tabelan okunuyor mu?
+- Küçük profil fotoğrafından dükkanın tanınıyor mu?
 - Dükkanının adı ve yaptığın iş belli mi?
 - Semtin ve çalışma saatlerin güncel mi?
 - Mesaj ve yol tarifi düğmeleri çalışıyor mu?
