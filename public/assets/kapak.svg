@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="Esnafın Yapay Zeka Rehberi">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#fff1cc"/><stop offset=".88" stop-color="#fad49e"/></linearGradient>
+    <pattern id="windows" width="18" height="20" patternUnits="userSpaceOnUse"><path d="M5 4h6v10H5z" fill="#2c5259"/></pattern>
+    <pattern id="tile" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 1h12M6 2v6" stroke="#a13824" stroke-width="1.5" fill="none"/></pattern>
+    <pattern id="rail" width="14" height="40" patternUnits="userSpaceOnUse"><path d="M5 0v40" stroke="#113741" stroke-width="3"/></pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".75" fill="#762c16" opacity=".35"/></pattern>
+    <path id="bird" d="M0 0Q11-3 18 5Q24-6 39-6Q24-2 19 11Q10 1 0 0" fill="#133a44"/>
+    <g id="tree"><path d="M0 2C-28-28-10-102 0-132C14-106 20-23 0 2" fill="#164148"/><path d="M-7-11Q-21-49 0-132Z" fill="#4a7c68"/><path d="M0 14V-54" stroke="#12343b" stroke-width="4"/></g>
+    <g id="leaf"><path d="M0 0Q-18-31-3-51Q13-35 0 0" fill="#38755e"/><path d="M0 0Q-16-29-3-51Z" fill="#8caa6b"/></g>
+    <g id="pot">
+      <use xlink:href="#leaf" transform="rotate(-62)"/><use xlink:href="#leaf" transform="scale(1 1.5) rotate(-22)"/><use xlink:href="#leaf" transform="rotate(18) scale(1 1.65)"/><use xlink:href="#leaf" transform="rotate(51) scale(1 1.2)"/>
+      <path fill="#b94427" d="M-25-5H25L19 36H-19Z"/><path fill="#f48244" d="M-25-5H3L0 36H-19Z"/><path d="M-28-5H28" stroke="#ee5830" stroke-width="12"/>
+    </g>
+    <g id="fruit"><circle r="11" fill="#f9a939"/><circle cx="-3" cy="-4" r="3" fill="#ffdb74"/><path d="M-2-8q1-9 12-8l-2 4z" fill="#668451"/></g>
+    <g id="crate">
+      <path d="M0 0h110v30H0z" fill="#a84022"/>
+      <use xlink:href="#fruit" x="13"/><use xlink:href="#fruit" x="32" y="-4"/><use xlink:href="#fruit" x="54" y="-8"/><use xlink:href="#fruit" x="73" y="-5"/><use xlink:href="#fruit" x="95"/>
+      <path d="M0 9h110M0 23h110" stroke="#e59945" stroke-width="10"/><path d="M15 4v24M95 4v24" stroke="#f9c16d" stroke-width="12"/>
+    </g>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".46" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v900H0z"/>
+  <g text-anchor="middle" fill="#103840">
+    <path d="M59 59H146M468 59H552" stroke="#ac633c" stroke-width="2"/>
+    <text x="308" y="66" font-family="Arial,sans-serif" font-weight="bold" font-size="17" letter-spacing="4.3">ESNAF KİTAPLIĞI · 01</text>
+    <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" letter-spacing="-2.6">
+      <text x="304" y="174" font-size="110">Esnafın</text>
+      <text x="301" y="270" fill="#c44225" font-style="italic" font-size="101" textLength="503" lengthAdjust="spacingAndGlyphs">Yapay Zeka</text>
+      <text x="303" y="384" font-size="110">Rehberi</text>
+    </g>
+    <text x="306" y="434" font-size="24" font-family="Arial,sans-serif" font-weight="bold" letter-spacing=".3">Instagram ve Gemini ile adım adım</text>
+  </g>
+  <!-- Karşı kıyı, vapur ve rıhtım -->
+  <circle cx="151" cy="574" r="93" fill="#f5a232"/>
+  <circle cx="151" cy="574" r="93" fill="url(#dots)"/>
+  <use xlink:href="#bird" transform="translate(52 489) rotate(-14) scale(.79)"/>
+  <use xlink:href="#bird" transform="translate(90 512) rotate(8) scale(.62)"/>
+  <use xlink:href="#bird" transform="translate(232 486) rotate(-3) scale(.96)"/>
+  <use xlink:href="#bird" transform="translate(300 473) rotate(-12) scale(.53)"/>
+  <path d="M0 565L82 621 162 601 213 561 300 610 450 545V701H0" fill="#83a49a"/>
+  <path d="M0 626H23V597H43V609H63V627H77V604H90V619H119V601H141V631H167V608H176V616H211V590H249V578H279V614H334V690H0Z" fill="#447479"/>
+  <g transform="translate(194 534)">
+    <path d="M-16 85v-69h32v69" fill="#e9b372"/><path d="M3 85v-70h13v70" fill="#b05a32"/>
+    <path d="M-21 38h42v9h-42zM-21 14h42v6h-42zM-23 14L0-31 23 14Z" fill="#163b44"/><path d="M-23 14L0-31-5 14" fill="#38666c"/>
+    <path d="M0-25v-14M-21 32h42" stroke="#173945" stroke-width="2.6"/>
+    <path d="M-10 32v-7M-1 32v-7M9 32v-7M-7 57v-6M6 57v-6" stroke="#183b44" stroke-width="5"/>
+  </g>
+  <path d="M0 619H56V634H118V622H144V642H204V616H231V636H266V625H308V671H0Z" fill="#f9de9d"/>
+  <path d="M0 619l26-11 30 11zM57 634l31-13 29 13zM118 622l12-9 14 9zM204 616l14-9 13 9z" fill="#bc4122"/>
+  <path d="M0 619H56V634H118V622H144V642H204V616H231V636H266V625H308V671H0Z" fill="url(#windows)"/>
+  <path d="M0 655H410V809H0Z" fill="#367d86"/>
+  <path d="M0 659H220M0 683H71M85 665H172M80 674H201M108 682H188M197 689H255M40 730H200M0 747H116M86 741H215" stroke="#85b7aa" stroke-width="4"/>
+  <path d="M137 661h31m-53 4h72m-58 7h47m-58 6h65m-51 51h41m-47 9h57" stroke="#f9d075" stroke-width="3"/>
+  <g transform="translate(36 721)">
+    <path d="M11-9v-19h17v-13h77v13h15v19" fill="#ffefca"/>
+    <path d="M-3-13L137-15 119 0H9Z" fill="#113740"/>
+    <path d="M22-21h89M41-34h47" stroke="#153c43" stroke-width="5" stroke-dasharray="6 4"/>
+    <path d="M55-41v-20h18v20" fill="#d24728"/><path d="M54-61h20M15-28h95M39-40v-25M94-40v-16" stroke="#183c44" stroke-width="3"/>
+    <path d="M39-64l17 6-17 6" fill="#c13924"/>
+  </g>
+  <use xlink:href="#tree" transform="translate(240 753) scale(1.25 1.48)"/>
+  <use xlink:href="#tree" x="212" y="769"/>
+  <path d="M0 750H317V792H0Z" fill="url(#rail)"/><path d="M0 750H320" stroke="#113741" stroke-width="6"/>
+  <path d="M0 785L321 766H600V900H0Z" fill="#f2bc77"/>
+  <path d="M0 798L282 776 330 801 0 849ZM0 871L480 787 600 841 0 885Z" fill="#e19759"/>
+  <!-- Esnaf ve önü tenteli dükkan -->
+  <path d="M280 538L600 445V854L280 804Z" fill="#a23b23"/>
+  <path d="M280 538L600 445V854L280 804Z" fill="url(#tile)"/>
+  <path d="M271 527L600 429V457L271 547Z" fill="#163945"/>
+  <path d="M285 551L600 463" stroke="#ec8550" stroke-width="8"/>
+  <path d="M272 620L600 566V869L272 809Z" fill="#174650"/>
+  <path d="M287 656L385 645V816L287 802Z" fill="#0d2e38"/>
+  <path d="M299 666L368 660V793L299 784Z" fill="#43736a"/>
+  <path d="M307 674L356 671V755H307Z" fill="#f6bd64"/>
+  <path d="M310 676h44l-44 48Z" fill="#ffe5a1"/>
+  <path d="M331 671v86m-26-39h53" stroke="#174650" stroke-width="6"/>
+  <circle cx="357" cy="769" r="4" fill="#fdc473"/>
+  <path d="M399 641L600 621V830L399 811Z" fill="#102f37"/>
+  <path d="M411 656L600 637V770H411Z" fill="#a84a27"/>
+  <path d="M434 650v32m99-47v36" stroke="#1d3734" stroke-width="3"/>
+  <path d="M418 688q16-30 32 0ZM511 677q22-36 44 0Z" fill="#153e45"/>
+  <path d="M426 688a8 8 0 0 0 16 0M524 677a9 9 0 0 0 18 0" fill="#ffdd7c"/>
+  <path d="M407 723h200v47H407Z" fill="#e89846"/>
+  <path d="M407 718h201M407 753h201" stroke="#133b41" stroke-width="7"/>
+  <g transform="translate(493 702)">
+    <path d="M-42 62Q-41 13-13 12H11Q48 18 49 65Z" fill="#fff0c8"/>
+    <path d="M-19 14L-12 11-4 32H9L14 11 22 18 22 64H-19Z" fill="#28585a"/>
+    <path d="M-17-13Q-19-35 3-31Q25-28 15 0Q7 16-5 10Q-16 3-17-13" fill="#f4a561"/>
+    <path d="M-17-4Q-33-35-6-33Q19-41 21-21L15-9 11-22Q-6-26-15-18Z" fill="#112f37"/>
+    <path d="M-14 2Q-10-10-4-4Q3-9 9 2Q0 3-4 0Q-7 3-14 2Z" fill="#102f37"/>
+    <path d="M-11-11h2M0-11h2" stroke="#183235" stroke-width="3"/>
+    <path d="M-49 55L-73 13M-74 15l-3-17m3 17-14-12m14 12 7-14m-7 14 14-6" stroke="#f4a561" stroke-width="8" stroke-linecap="round"/>
+    <path d="M-35 38l-12 11h-7" stroke="#fbebbc" stroke-width="18" fill="none"/>
+  </g>
+  <path d="M402 760H600V852L402 821Z" fill="#295f5d"/>
+  <path d="M402 778L600 792M402 788L600 806M402 801L600 823" stroke="#1b4543" stroke-width="4"/>
+  <use xlink:href="#crate" transform="translate(397 754) scale(.94)"/>
+  <use xlink:href="#crate" transform="translate(504 760)"/>
+  <path d="M273 810L600 861" stroke="#0f323b" stroke-width="12"/>
+  <g>
+  <path d="M271 570l33-9L261 624v21q-22 36-39 5v-21Z" fill="#d94428"/>
+  <path d="M303 561.35l33-9L299 619v21q-22 36-39 5v-21Z" fill="#fff0b8"/>
+  <path d="M335 552.7l33-9L337 614v21q-22 36-39 5v-21Z" fill="#d94428"/>
+  <path d="M367 544.05l33-9L375 609v21q-22 36-39 5v-21Z" fill="#fff0b8"/>
+  <path d="M399 535.4l33-9L413 604v21q-22 36-39 5v-21Z" fill="#d94428"/>
+  <path d="M431 526.75l33-9L451 599v21q-22 36-39 5v-21Z" fill="#fff0b8"/>
+  <path d="M463 518.1l33-9L489 594v21q-22 36-39 5v-21Z" fill="#d94428"/>
+  <path d="M495 509.45l33-9L527 589v21q-22 36-39 5v-21Z" fill="#fff0b8"/>
+  <path d="M527 500.8l33-9L565 584v21q-22 36-39 5v-21Z" fill="#d94428"/>
+  <path d="M559 492.15l33-9L603 579v21q-22 36-39 5v-21Z" fill="#fff0b8"/>
+  <path d="M591 483.5l33-9L641 574v21q-22 36-39 5v-21Z" fill="#d94428"/>
+  </g>
+  <path d="M222 628L600 578" stroke="#7a291d" opacity=".45" stroke-width="3"/>
+  <path d="M71 847H273L366 870 470 856 600 870V900H548L122 866 0 875Z" fill="#803b2a" opacity=".45"/>
+  <use xlink:href="#pot" transform="translate(268 789) scale(.97 1.25)"/>
+  <use xlink:href="#pot" transform="translate(567 820) scale(1.3)"/>
+  <use xlink:href="#pot" transform="translate(58 815) scale(1.25 1.43)"/>
+  <path d="M354 854L365 762 427 767 449 855 437 855 421 804 416 863Z" fill="#b55428"/>
+  <path d="M360 847L370 773 420 778 411 855Z" fill="#153d44"/>
+  <path d="M381 795l26 4m-30 6 28 4m-29 6 21 3" stroke="#fff1c8" stroke-width="4"/>
+  <!-- Rıhtımdaki kedi -->
+  <path d="M171 844Q136 841 152 818Q165 804 169 784L165 765 176 773H191L201 762 199 783Q202 794 191 798L197 845Z" fill="#133842"/>
+  <path d="M160 838Q108 853 109 826q1-13 12-6" stroke="#133842" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M173 784h4m10 0h4" stroke="#f9cd63" stroke-width="3"/>
+  <path d="M0 0H600V900H0Z" filter="url(#grain)" opacity=".17" style="mix-blend-mode:multiply"/>
+</svg>

@@ -1,4 +1,4 @@
-import { esc, geminiAdresi, istekHazirla, kayitliProje, kopyalaVeAc, panoyaYaz } from './atolye.js';
+import { esc, geminiAdresi, istekHazirla, kayitliProje, kopyalaVeAc, panoyaYaz } from './atolye.js?v=2';
 
 function kullaniciAdi(ad) {
   return ad.toLocaleLowerCase('tr').replace(/ı/g, 'i').normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 30);
@@ -141,10 +141,10 @@ function biyografiyiKur(sahne, proje, bildir, temizlikler) {
   const ekranaYaz = ekranYazilari(sahne);
   const ornekAd = sahne.querySelector('[data-ig-alan="ad"]')?.textContent || 'Mahalle Fırını';
   const ornekKullanici = sahne.querySelector('[data-ig-alan="kullanici"]')?.textContent || kullaniciAdi(ornekAd);
-  const ornek = !proje.ad;
+  let ornek = !proje.ad;
   const ad = proje.ad || ornekAd;
-  const taslak = ornek ? 'Her sabah sıcak simit ve ekmek\nBostanlı, iskele karşısı\nPazar hariç 07.00–18.00'
-    : [proje.is, proje.adres, proje.saat, proje.iletisim].filter(Boolean).join('\n');
+  const ornekMetin = 'Her sabah sıcak simit ve ekmek\nBostanlı, iskele karşısı\nPazar hariç 07.00–18.00';
+  const taslak = () => ornek ? ornekMetin : [proje.is, proje.adres, proje.saat, proje.iletisim].filter(Boolean).join('\n');
   kutu.innerHTML = `<b class="profil-baslik">${ornek ? 'Örnek profil' : 'Profilin nasıl görünecek?'}</b>
     <div class="ig-ornek">
       <div class="ig-resim"><span class="kare"></span></div>
@@ -155,7 +155,7 @@ function biyografiyiKur(sahne, proje, bildir, temizlikler) {
     <p class="yardim">Fotoğrafı bu bölümde deneyebilirsin. Instagram’da aynı fotoğrafı ayrıca seç.</p>
     ${ornek ? '<a class="proje-link" href="#/bolum/yapay-zeka">Kendi dükkan bilgilerimi gir →</a>' : ''}
     <label>Profilde görünecek ad<input name="gorunen" maxlength="100" value="${esc(ad)}"></label>
-    <label>Biyografin<textarea rows="5" name="biyografi">${esc(taslak)}</textarea></label>
+    <label>Biyografin<textarea rows="5" name="biyografi">${esc(taslak())}</textarea></label>
     <p class="yardim" role="status"></p>
     <button class="islem" type="button" data-instagram-ac>Biyografiyi kopyala ve Instagram’ı aç ↗</button>
     <button class="sade" type="button" data-bio-kopyala>Sadece biyografiyi kopyala</button>
@@ -212,7 +212,7 @@ function biyografiyiKur(sahne, proje, bildir, temizlikler) {
   };
 
   const onerileriGuncelle = adlariKur(sahne.querySelector('[data-kullanici]'), proje, bildir, (deger) => {
-    isim.value = deger.trim() || ad;
+    isim.value = deger.trim() || proje.ad || ornekAd;
     secilen = '';
     guncelle();
   }, (deger) => {
@@ -225,7 +225,7 @@ function biyografiyiKur(sahne, proje, bildir, temizlikler) {
     const ilk = kullaniciAdi(ad);
     const firin = ilk === kullaniciAdi(ornekAd);
     const kullanici = secilen || (firin ? ornekKullanici : ilk);
-    if (ornek && !taslakDegisti) metin.value = firin ? taslak : '';
+    if (ornek && !taslakDegisti) metin.value = firin ? taslak() : '';
     const [bio1, bio2, ...son] = metin.value.split(/\r?\n/);
     ekranaYaz({ ad, ilk, kullanici, kategori: firin ? 'Fırın' : 'Yerel işletme', bio1, bio2, bio3: son.join(' · ') });
     fotograflariGuncelle(url, firin, ad);
@@ -239,6 +239,20 @@ function biyografiyiKur(sahne, proje, bildir, temizlikler) {
     ac.disabled = kopyala.disabled = !sayi || kalan < 0;
     talimat.textContent = istekHazirla('Aşağıdaki taslaktan tek bir Instagram biyografisi yaz. Boşluklar ve satır sonları dahil en fazla 150 karakter kullan. Ne yaptığımı, varsa semti ve çalışma saatlerini üç kısa satırda anlat. Telefon numarası, etiket veya emoji ekleme.\n' + ad + '\n' + metin.value.trim());
   }
+  sahne.addEventListener('proje-kaydi', () => {
+    proje = kayitliProje();
+    ornek = !proje.ad;
+    isim.value = proje.ad || ornekAd;
+    secilen = '';
+    onerileriGuncelle(proje.ad || '');
+    if (!taslakDegisti || ornek) {
+      metin.value = taslak();
+      taslakDegisti = false;
+    }
+    const bag = kutu.querySelector('.proje-link');
+    if (bag) bag.hidden = !ornek;
+    guncelle();
+  });
   metin.oninput = () => {
     taslakDegisti = true;
     guncelle();

@@ -1,14 +1,18 @@
 # Esnaf Rehberi
 
-Esnaf için yapay zeka rehberi ve onu satan, teslim eden, okutan sistem. PDF yerine şifreli bir web rehberi: içinde GIF, video, tıklanan sorular ve işaretlenen iş listeleri var. Her ay güncellenir; okur aynı link ve aynı şifreyle yeni sürümü görür.
+Esnafın Yapay Zeka Rehberi, kapaktan son söze kadar aşağı kaydırarak okunabilen etkileşimli bir e-kitap. İçindekilerden bir bölüme geçebilir, sayfaları yana kaydırabilir veya alttaki sayfa numarasına dokunarak istediğin sayfayı açabilirsin. Kitaplık, kitabın kapağını ve kaldığın yeri gösterir.
 
 ## Canlı demo
 
-[Rehberi GitHub Pages’te aç](https://dgdfurkan.github.io/kitap/)
+[Kapağı aç](https://dgdfurkan.github.io/kitap/oku/#/kapak) · [Kitaplığa git](https://dgdfurkan.github.io/kitap/oku/#/kitaplik) · [Tanıtım sayfası](https://dgdfurkan.github.io/kitap/)
+
+Kapaktan sonra ön söz, içindekiler, 10 bölüm ve son söz gelir. Bir konu kendi sayfasında başlar. Yazıyı büyütünce sayfadaki metin aşağı doğru uzar. 39 işi hem anlatımın hemen altında hem bölüm sonundaki defterde işaretleyebilirsin. Defterdeki sayfa numarası ilgili konuya götürür.
+
+Kitaplıkta **Ana ekrana ekle** düğmesine dokun. Telefonun destekliyorsa kurulum penceresi açılır. Diğer durumlarda cihazına uygun adımları görürsün. Ana ekran simgesi kitaplığı açar. İnternet bağlantısı gerekir.
 
 Demo şifresiz açılır. [Dükkanını Gemini’ye tanıt](https://dgdfurkan.github.io/kitap/oku/#/bolum/yapay-zeka) veya [12 video şablonunu dene](https://dgdfurkan.github.io/kitap/oku/#/videolar). Görevler, anket yanıtları ve okuma ilerlemesi tarayıcıda saklanır. Satın alma, e-posta ve yönetim özellikleri için aşağıdaki Node.js uygulamasını çalıştır.
 
-Dükkan bilgileri her iki sürümde de yalnızca kullanılan tarayıcıya kaydedilir. Çekimler geçici olarak cihazda önizlenir. Videoyu oluşturmak için hazırlanan metni kopyalayıp aynı dosyaları Gemini’ye ekle. YouTube bağlantısı yalnızca dinlenecek 8 saniyelik aralığı işaretler.
+Notlar, vurgular, ayraçlar ve dükkan bilgileri her iki sürümde de yalnızca kullanılan tarayıcıya kaydedilir. Çekimler geçici olarak cihazda önizlenir. Videoyu oluşturmak için hazırlanan metni kopyalayıp aynı dosyaları Gemini’ye ekle. YouTube bağlantısı yalnızca dinlenecek 8 saniyelik aralığı işaretler.
 
 `main` dalındaki her güncelleme demoyu yeniden yayımlar. Yerel olarak statik dosyaları oluşturmak için `npm run build:pages` çalıştır ve `_site/` klasörünü bir HTTP sunucusuyla aç.
 
@@ -24,11 +28,12 @@ Sonra tarayıcıda `http://localhost:3000` adresini aç.
 
 ## Alıcı gibi deneme
 
-1. Ana sayfada **Rehberi al**'a bas.
-2. Ad ve e-posta yaz, **Deneme satın alımı yap**'a bas. Para çekilmez.
-3. Teşekkür sayfasında **Test posta kutusunu aç**'a bas. Alıcıya giden e-posta, gördüğü haliyle orada.
-4. E-postadaki **Rehberi aç** düğmesine bas, e-postadaki şifreyi yaz.
-5. Rehber açılır. Bölümleri oku, soruları cevapla, işleri işaretle. Sayfayı yenilesen de, başka cihazdan girsen de ilerleme kaybolmaz.
+1. Ana sayfada **Kitabı al** düğmesine dokun.
+2. Adını ve e-posta adresini yaz. **Deneme satın alımı yap** düğmesine dokun. Para çekilmez.
+3. Teşekkür sayfasında **Test posta kutusunu aç** düğmesine dokun.
+4. E-postadaki **Kitabımı aç** bağlantısı ilk kullanımda doğrudan kapağa götürür.
+5. Birkaç sayfa oku, bir görevi işaretle. Kitaplığa dön ve kapağa dokun. Kaldığın sayfa açılır.
+6. Çıkış yaptıktan sonra e-posta adresin ve aynı postadaki yedek şifreyle giriş yap. Görevler, anketler ve okuma konumu hesabına kaydedilir.
 
 E-postayı gerçek bir mail uygulamasında görmek için test posta kutusundaki **Mail uygulamasında aç (.eml)** bağlantısını kullan. Dosyalar `data/posta/` altında da duruyor.
 
@@ -132,7 +137,7 @@ Medyadaki örnek GIF ve video yer tutucudur (`araclar/ornek-medya.py` üretti): 
 3. `surumler` listesine yeni sürümü ekle: `{ "no": "1.2", "ad": "Ocak 2027", "tarih": "...", "notlar": ["..."] }`.
 4. `siradaki` alanını bir sonraki ay için güncelle.
 
-Okur bir sonraki girişinde ana sayfada sarı "Yeni sürüm" kartını, yeni bölümün yanında **Yeni** etiketini görür. Okurun işaretlediği işler ve cevapları korunur.
+Yeni bölüm içindekiler menüsünde **Yeni** etiketiyle gösterilir. Okurun işaretlediği işler ve cevapları korunur. Yeni görevleri küçük işaret kutularıyla konuya bağlamak için `public/assets/sayfalar.js` içindeki `gorevYerleri` eşlemesini güncelle.
 
 Kitapla ilgili sorulara verilen cevaplar `/yonetim` sayfasında toplu görünür; sonraki sürümü planlarken bakılabilir.
 
@@ -146,16 +151,16 @@ Kitapla ilgili sorulara verilen cevaplar `/yonetim` sayfasında toplu görünür
 
 ## Nasıl çalışıyor
 
-- Satın alınca okur kaydı açılır, `kiraz-4827-defne` gibi okunaklı bir şifre üretilir. Şifre sunucuda saklanmaz, sadece özeti (scrypt) tutulur.
-- E-postadaki link okura özeldir: açınca sadece şifre sorulur. Linki bilmeyen e-posta ve şifreyle girer.
+- Okura 24 saat geçerli, tek kullanımlık bir bağlantı gönderilir. Anahtar URL’nin `#` işaretinden sonraki kısmında taşınır. `/ac` sayfası anahtarı adres çubuğundan kaldırıp `POST /api/ac` ile kullanır. Başarılı işlemde anahtar silinir ve oturum açılır.
+- Başka bir cihazdan veya süre dolduktan sonra giriş için aynı postadaki şifre kullanılabilir. Veritabanında bağlantı anahtarının ve şifrenin yalnızca özetleri tutulur. Test posta kutusundaki e-postalar gerçek bağlantı ve şifre içerir. `data/` klasörünü paylaşma.
 - Şifrede büyük-küçük harf, İ/ı ve tire farkı önemsenmez; yaşlı okur için yazım hatasını azaltır.
-- Giriş 180 gün hatırlanır. Rehberin metni, videoları ve görselleri sadece giriş yapmış okura gönderilir; linki bilen başkası açamaz.
+- Oturum 180 gün geçerlidir. Node.js sürümünde sunucu okurun kitap listesini denetler. İlk giriş bağlantısına sahip kişi oturum açabileceği için bu bağlantıyı başkalarıyla paylaşma. GitHub Pages demosu herkese açıktır.
 - Arka arkaya yanlış şifre denemesi 15 dakikalığına durdurulur.
 - Rehber PDF olarak dağıtılmadığı için güncellenince herkes aynı anda yeni sürümü görür.
 
 ## Canlıya çıkmadan önce
 
-- **Gerçek ödeme:** `/satin-al` şu an deneme modunda (`config.json` → `satis.testModu`). iyzico, PayTR ya da Shopier'in ödeme sonrası bildirimi (webhook) `upsertReader` ve `issueAccess` fonksiyonlarına bağlanacak.
+- **Gerçek ödeme için** deneme satışını kapat (`satis.testModu: false`). Ödeme sağlayıcısı henüz bağlı değil. Ödeme başka bir yerde alındıysa yönetim ekranından okur eklenebilir. Otomatik teslimat için doğrulanmış sipariş bildiriminin `upsertReader` ve `issueAccess` işlevlerine bağlanması gerekir.
 - **Gerçek e-posta:** `config.json` → `posta.mod` değerini `resend` yap, `RESEND_API_KEY` ortam değişkenini ver, gönderen alan adını Resend'de doğrula. Bu yol yazıldı ama gerçek anahtarla denenmedi.
 - **Adres:** `SITE_ADRESI=https://alanadin.com` ver; e-postadaki linkler buna göre oluşur ve çerezler `Secure` olur.
 - **Yedek:** `data/db.json` dosyası okurların tamamı. Günlük yedeklenmeli. Okur sayısı binleri geçince SQLite'a taşınmalı.

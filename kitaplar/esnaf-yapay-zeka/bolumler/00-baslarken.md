@@ -11,11 +11,15 @@ ozet: Dükkanını tanıt, Instagram profilini hazırla ve ilk paylaşımını y
 
 ## Rehberi nasıl kullanacaksın?
 
+Sayfaları aşağı kaydırarak oku. Tek tek çevirmek istersen parmağını sola veya sağa sürükle.
+
 1. Örnek telefondaki **mavi işareti** bul.
 2. Kendi telefonunda aynı yere dokun.
-3. Rehbere dönüp [[İleri]] düğmesine bas.
+3. Kitaba dön. Sıradaki satıra kaydır veya [[İleri]] düğmesine dokun.
 
 Üstteki [[Aa]] yazıyı büyütür. Altı noktalı kelimelere dokununca anlamları açılır. {{Reels}} ile dene.
+
+Bir cümleyi seçip [[Vurgula]] ya da [[Not ekle]] düğmesine dokun. Notlarını ve ayraçlarını sağ üstteki menüde bulabilirsin.
 
 ## Yazıyı kopyalayıp başka yere yapıştır
 
@@ -30,10 +34,10 @@ Dükkanımda bugün neyi çekebilirim? Tek cümleyle bir fikir ver.
 ## Rehberi telefonunun ana ekranına ekle
 
 :::ekran kaynak="ana-ekran.svg" baslik="iPhone’da ana ekrana ekle"
-- Rehberi Safari’de aç. Yukarı ok bulunan kareye, yani paylaş düğmesine dokun.
+- Kitabı Safari’de aç. [[Paylaş]] düğmesine dokun. Göremiyorsan önce üç noktaya dokun.
 - Listede [[Ana Ekrana Ekle]] seçeneğine dokun.
-- Sağ üstteki [[Ekle]] düğmesine dokun.
-- Ana ekrana dön. Rehberin simgesine dokununca bu sayfa açılır.
+- Varsa [[Web Uygulaması Olarak Aç]] seçeneğini aç. [[Ekle]] düğmesine dokun.
+- Ana ekrana dön. [[Kitaplık]] simgesine, ardından kitabının kapağına dokun.
 :::
 
 **Android’de** rehberi Chrome’da aç. Sağ üstteki üç noktaya dokun. [[Ana ekrana ekle]] veya [[Uygulamayı yükle]] seçeneğini kullan.
@@ -55,7 +59,7 @@ Dükkanın için Instagram kullanıyor musun?
 :::
 
 :::gorevler id="baslarken"
-- Rehberi telefonumun ana ekranına ekledim
+- Kitaplığı ana ekranıma ekledim
 - Bana uygun yazı boyutunu seçtim
 - Bir yazıyı kopyalayıp yapıştırdım
 :::

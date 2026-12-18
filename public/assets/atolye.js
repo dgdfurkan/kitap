@@ -1,5 +1,5 @@
-import { etiket, ikon } from './cizimler.js';
-import { sablonlar } from './sablonlar.js';
+import { etiket, ikon } from './cizimler.js?v=2';
+import { sablonlar } from './sablonlar.js?v=2';
 
 export const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -151,6 +151,7 @@ function projeyiKur(kutu, bildir) {
       baglanti.closest('details').querySelector('summary').textContent = 'Gemini sohbetimi bağla' + (bilgiler.sohbet ? ' ✓' : '');
       mesaj.textContent = bilgiler.sohbet ? 'Kaydedildi. Gemini düğmesi artık kendi sohbetini açacak.' : 'Bilgilerin kaydedildi. Dilersen şimdi Gemini’ye aktar.';
       sil.hidden = false;
+      kutu.dispatchEvent(new Event('proje-kaydi', { bubbles: true }));
     } catch {
       mesaj.textContent = 'Bu tarayıcı kayda izin vermedi. Yazın hazır, şimdi kopyalayabilirsin.';
     }
@@ -173,6 +174,7 @@ function projeyiKur(kutu, bildir) {
     try {
       localStorage.removeItem(projeAnahtari());
       projeyiKur(kutu, bildir);
+      kutu.dispatchEvent(new Event('proje-kaydi', { bubbles: true }));
       bildir('Dükkan bilgileri bu tarayıcıdan silindi.');
     } catch {
       bildir('Tarayıcının kayıtlarına erişilemedi.');
@@ -228,26 +230,9 @@ function dersiKur(kutu, bildir) {
   };
   const yol = simgeler[kutu.closest('[data-bolum]').dataset.bolum];
   adimlar.forEach((adim, i) => adim.insertAdjacentHTML('afterbegin', etiket(yol?.[i])));
-  kutu.insertAdjacentHTML('beforeend', `<div class="ders-kontrol">
-    ${dinle}<button type="button" class="sade" data-geri aria-label="Önceki kart">${ikon('geri')}</button>
-    <span aria-live="polite"></span><button type="button" class="islem" data-ileri>İleri →</button></div>`);
-  const geri = kutu.querySelector('[data-geri]');
-  const ileri = kutu.querySelector('[data-ileri]');
+  kutu.insertAdjacentHTML('beforeend', `<div class="ders-kontrol">${dinle}</div>`);
   const ses = kutu.querySelector('.ses');
-  let sira = 0;
-  function goster(index) {
-    sira = index;
-    window.speechSynthesis?.cancel();
-    ses.setAttribute('aria-pressed', 'false');
-    adimlar.forEach((el, i) => { el.hidden = i !== index; });
-    geri.disabled = index === 0;
-    ileri.textContent = index === adimlar.length - 1 ? 'Başa dön' : 'İleri →';
-    kutu.querySelector('[aria-live]').textContent = `${index + 1} / ${adimlar.length}`;
-  }
-  geri.onclick = () => goster(sira - 1);
-  ileri.onclick = () => goster((sira + 1) % adimlar.length);
-  ses.onclick = () => seslendir(ses, adimlar[sira].innerText, bildir);
-  goster(0);
+  ses.onclick = () => seslendir(ses, adimlar.map((a) => a.innerText).join('. '), bildir);
 }
 
 function ornegiKur(kutu, bildir) {
@@ -258,13 +243,11 @@ function ornegiKur(kutu, bildir) {
   ];
   kutu.innerHTML = `<div class="ornek-kareler">${plan.map(([sure, ad, , no], i) =>
     `<button type="button" data-no="${i}"><span class="firin firin-${no}"></span><b>${ad}</b><small>${sure}</small></button>`).join('')}</div>
-    <p class="ornek-not" aria-live="polite"></p><button class="islem" type="button">${ikon('oynat')} Örneği oynat</button>`;
+    <p class="ornek-not"></p>
+    <div class="firin-video"><video controls playsinline muted preload="metadata" aria-label="Simit, tepsi ve fırının girişinden oluşan örnek" src="${kutu.dataset.ornek}"></video>
+      <span></span>
+    </div>`;
   const dugmeler = [...kutu.querySelectorAll('[data-no]')];
-  const oynat = kutu.querySelector('.islem');
-  oynat.insertAdjacentHTML('afterend', `<div class="firin-video" hidden>
-    <video playsinline muted preload="none" aria-label="Simit, tepsi ve fırının girişinden oluşan örnek" src="${kutu.dataset.ornek}"></video>
-    <span></span>
-  </div>`);
   const oynatici = kutu.querySelector('.firin-video');
   const video = oynatici.querySelector('video');
   const altyazi = oynatici.querySelector('span');
@@ -277,34 +260,17 @@ function ornegiKur(kutu, bildir) {
     kutu.querySelector('.ornek-not').textContent = plan[i][2];
     altyazi.textContent = sozler[i];
   }
-  function dur() {
-    video.pause();
-    oynat.innerHTML = ikon('oynat') + ' Örneği oynat';
-  }
   dugmeler.forEach((d, i) => {
     d.onclick = () => {
-      dur();
+      video.pause();
+      video.currentTime = [0, 2, 5][i];
       sec(i);
-      if (!oynatici.hidden) video.currentTime = [0, 2, 5][i];
     };
   });
   video.ontimeupdate = () => sec(video.currentTime < 2 ? 0 : video.currentTime < 5 ? 1 : 2);
-  video.onpause = dur;
-  video.onended = dur;
-  oynat.onclick = async () => {
-    if (!video.paused) return dur();
-    oynatici.hidden = false;
-    video.currentTime = 0;
-    try {
-      await video.play();
-      oynat.innerHTML = ikon('dur') + ' Durdur';
-      oynatici.scrollIntoView({ block: 'center' });
-    } catch (e) {
-      if (e.name !== 'AbortError') bildir('Video açılamadı. Üstteki üç kareye sırayla dokun.');
-    }
-  };
+  video.onerror = () => bildir('Video açılamadı. Üstteki üç kareye sırayla dokun.');
   sec(0);
-  return dur;
+  return () => video.pause();
 }
 
 export function dersleriKur(sahne, bildir, temizlikler) {
@@ -325,7 +291,7 @@ function malzeme(sablon) {
 function galeriyiKur(sahne) {
   const turler = ['Hepsi', 'Tek fotoğraf', 'İki fotoğraf', 'Kısa video', 'Video + fotoğraf'];
   sahne.innerHTML = `<section class="arac-sayfa atolye">
-    <a class="geri" href="#/">← Yol haritası</a>
+    <a class="geri" href="#/devam">← Kitaba dön</a>
     <h1>Video şablonları</h1>
     <p class="arac-sayfa__giris">Elindeki fotoğrafa veya videoya uygun bir örnek seç.</p>
     <div class="filtreler" role="group" aria-label="Çekim türü">${turler.map((tur, i) =>

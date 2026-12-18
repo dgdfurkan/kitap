@@ -231,20 +231,22 @@ function upsertReader({ name, email, source }) {
   return reader;
 }
 
-// Yeni şifre üretir, eski oturumları kapatır ve giriş e-postasını gönderir.
+// Tek kullanımlık bağlantının kendisi yalnız alıcıya giden e-postada yer alır.
 async function issueAccess(reader) {
   const password = auth.generatePassword();
   reader.passwordHash = await auth.hashPassword(password);
-  reader.loginKey = auth.newToken(18);
+  delete reader.loginKey;
+  const access = auth.newToken();
+  const book = library.load(config.defaultBook);
+  reader.access = { digest: auth.hashToken(access), until: Date.now() + 864e5, bookId: book.id };
   for (const [key, s] of Object.entries(store.data.sessions)) if (s.readerId === reader.id) delete store.data.sessions[key];
   store.save();
 
-  const book = library.load(reader.books[0]);
   const mail = composeAccessMail({
     config,
     reader,
     password,
-    loginUrl: `${config.siteUrl}/giris?k=${reader.loginKey}`,
+    loginUrl: `${config.siteUrl}/ac#${access}`,
     bookTitle: book?.title || config.brand,
   });
   return mailer.send(mail);
@@ -345,6 +347,25 @@ async function handle(req, res) {
     return html(res, 200, pages.thanks({ config, order: recentOrders.get(url.searchParams.get('s')) }));
   }
 
+  // GET yalnızca kabuğu verir. Posta önizlemesi bağlantıyı tüketmez.
+  if (method === 'GET' && pathname === '/ac') return html(res, 200, pages.openBook());
+  if (method === 'POST' && pathname === '/api/ac') {
+    const ip = clientIp(req);
+    if (ipLimiter.blocked(ip)) return json(res, 429, { hata: 'Biraz bekleyip tekrar dene.' });
+    if (!req.headers['content-type']?.startsWith('application/json')) throw new HttpError(400);
+    const body = await readBody(req, 512);
+    const digest = auth.hashToken(body?.anahtar);
+    const reader = store.data.readers.find((r) => r.access?.digest === digest);
+    if (!reader || reader.access.until <= Date.now()) {
+      ipLimiter.fail(ip);
+      return json(res, 401, { hata: 'Bu bağlantı kullanılmış veya süresi dolmuş.' });
+    }
+    const book = bookForRequest(reader, reader.access.bookId);
+    delete reader.access;
+    res.setHeader('Set-Cookie', startSession(req, reader));
+    return json(res, 200, { adres: `/oku/${book.id}#/kapak` });
+  }
+
   // Giriş / çıkış
   if (pathname === '/giris') {
     if (method === 'GET') {
@@ -355,7 +376,9 @@ async function handle(req, res) {
         ? 'Çıkış yaptın. Tekrar görüşmek üzere.'
         : k && !reader
           ? 'Bu giriş linki artık geçerli değil. E-posta adresin ve en son gelen şifrenle giriş yap.'
-          : '';
+          : url.searchParams.has('baglanti')
+            ? 'Bu bağlantı daha önce kullanılmış veya süresi dolmuş. E-postandaki şifreyle kitabını açabilirsin.'
+            : '';
       return html(res, 200, pages.login({ config, reader, k: reader ? k : '', notice }));
     }
     if (method === 'POST') {
@@ -395,7 +418,9 @@ async function handle(req, res) {
     const id = pathname.split('/')[2];
     if (!id) return redirect(res, `/oku/${current.reader.books[0]}`);
     const book = bookForRequest(current.reader, id);
-    return html(res, 200, pages.reader({ config, reader: current.reader, book }));
+    const shelf = current.reader.books.map((id) => library.load(id)).filter(Boolean)
+      .map(({ id, title }) => ({ id, baslik: title, yer: store.data.progress[current.reader.id]?.[id]?.yer }));
+    return html(res, 200, pages.reader({ reader: current.reader, book, shelf }));
   }
 
   // API
@@ -425,6 +450,14 @@ async function handle(req, res) {
           progress.son = patch.acildi;
         }
         if (book.chapterSlugs.has(patch.okundu)) progress.okunan[patch.okundu] ??= Date.now();
+        if (patch.yer) {
+          const { adres, sayfa, toplam, oran } = patch.yer;
+          if (typeof adres === 'string' && /^#\/(?:kapak|on-soz|icindekiler|son|bolum\/[\w-]+\/[\w-]+)$/.test(adres)
+            && Number.isInteger(sayfa) && Number.isInteger(toplam) && sayfa >= 0 && sayfa <= toplam && toplam <= 10000
+            && Number.isFinite(oran) && oran >= 0 && oran <= 1) {
+            progress.yer = { adres, sayfa, toplam, oran, zaman: Date.now() };
+          }
+        }
         if (patch.surumGoruldu === book.current.no) progress.surumGoruldu = book.current.no;
         store.save();
         return json(res, 200, progress);

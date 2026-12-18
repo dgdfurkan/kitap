@@ -7,8 +7,6 @@ surum: "1.1"
 ozet: Hesabına giremiyorsan, bir düğmeyi bulamadıysan veya videon yüklenmiyorsa buraya bak.
 ---
 
-Soruna dokun. Cevap hemen altında açılır.
-
 ## Instagram hesabım
 
 ### Şifremi unuttum
@@ -93,7 +91,7 @@ Demoda işaretlediğin adımlar ve dükkan bilgilerin kullandığın tarayıcıd
 
 ### Rehberin şifresini unuttum
 
-Demo şifresiz açılır. Şifreli sürümü kullanıyorsan e-postanda “Rehberin hazır” diye ara. Bulamazsan satın alma e-postasını yanıtlayarak yardım iste.
+Demo şifresiz açılır. Şifreli sürümü kullanıyorsan e-postanda “Kitabın hazır” diye ara. Bulamazsan satın alma e-postasını yanıtlayarak yardım iste.
 
 ### Yazılar çok küçük
 

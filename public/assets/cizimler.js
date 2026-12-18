@@ -1,5 +1,8 @@
 // Okuyucunun simgeleri ve konuya özel, ölçeklenebilir çizimleri.
 const yollar = {
+  kitaplik: 'M3 3h4v18H3zM10 3h3v18h-3zM15 5l3-1 4 16-3 1z',
+  ayrac: 'M5 3h14v18l-7-4-7 4z',
+  paylas: 'M5 10H3v11h18V10h-2M12 15V2m-4 4 4-4 4 4',
   ara: 'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5',
   yol: 'M5 6h.01M19 18h.01M8 6h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8 M8 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM22 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
   sag: 'm9 5 7 7-7 7',

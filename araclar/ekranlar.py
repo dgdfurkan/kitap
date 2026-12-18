@@ -296,19 +296,28 @@ def sohbet_satiri(y, ad, onizleme, zaman, renk):
 
 # ---------------------------------------------------------------- 1. Ana ekrana ekle (Safari)
 
+def kitaplik_simgesi(x, y, boy):
+    with open(os.path.join(KOK, 'public', 'favicon.svg'), encoding='utf-8') as dosya:
+        cizim = dosya.read().split('>', 1)[1].split('</svg>')[0]
+    return f'<g transform="translate({x} {y}) scale({boy / 100})">{cizim}</g>'
+
+
 def rehber_sayfasi():
     return ''.join([
-        avatar(36, 60, 11), t(54, 65, 'Rehberim', 14, INK, 800),
-        t(24, 104, 'İyi günler, Kadir', 12.5, RED, 700),
-        t(24, 132, 'Esnafın Yapay Zeka', 20, INK, 800), t(24, 157, 'Rehberi', 20, INK, 800),
-        r(18, 176, 264, 152, '#f6f3ee', 16),
-        '<circle cx="58" cy="216" r="20" fill="none" stroke="#e3dccf" stroke-width="6"/>',
-        t(92, 212, 'Henüz başlamadın', 13, INK, 800), r(92, 222, 150, 7, BG3, 3.5), r(92, 235, 110, 7, BG3, 3.5),
-        r(32, 258, 236, 54, RED, 12), t(48, 280, 'Buradan başla', 11, '#f8d9d2', 700), t(48, 298, 'Bu bir kitap değil...', 13.5, BG, 800),
-        t(24, 362, 'Yol haritası', 15, INK, 800),
-        c(36, 394, 12, RED), r(58, 386, 150, 8, BG3, 4), r(58, 400, 90, 7, BG3, 3.5),
-        '<circle cx="36" cy="440" r="11" fill="none" stroke="#d2c7b7" stroke-width="2"/>', r(58, 432, 170, 8, BG3, 4), r(58, 446, 110, 7, BG3, 3.5),
-        '<circle cx="36" cy="484" r="11" fill="none" stroke="#d2c7b7" stroke-width="2"/>', r(58, 476, 140, 8, BG3, 4),
+        r(0, 36, W, 462, '#f8f1df'),
+        t(15, 66, '‹  Kitaplık', 13, INK, 700), t(223, 66, 'Aa', 16, INK, 600), ikon('menu', 258, 50, 22, INK),
+        r(0, 80, W, 1, '#dacfb9'), r(0, 80, 24, 1, '#a83e21'),
+        t(150, 114, 'Esnafın Yapay Zeka Rehberi', 11.5, '#6a6254', 500, 'middle'),
+        t(22, 178, 'Ön söz', 26, INK, 800),
+        t(22, 220, 'Sabah kepengi kaldırdın. Daha', 16, INK),
+        t(22, 246, 'çayın soğumadan ilk müşteri', 16, INK),
+        t(22, 272, 'kapıdan başını uzattı.', 16, INK),
+        t(22, 298, '“Usta, bugün ne var?”', 16, INK),
+        t(22, 344, 'Dükkanda bu soruyu cevaplamak', 15, INK),
+        t(22, 370, 'kolay. Tepsiyi gösterirsin, kumaşı', 15, INK),
+        t(22, 396, 'eline alırsın ya da az önce', 15, INK),
+        t(22, 422, 'bitirdiğin işi anlatırsın.', 15, INK),
+        t(150, 475, '1', 14, INK2, 500, 'middle'),
     ])
 
 
@@ -341,8 +350,8 @@ def ana_ekran():
     uygulamalar = [('Mesajlar', GREEN), ('Mail', IOS), ('Notlar', YELLOW), ('Diğer', BG3)]
     b = sahne('b', zemin(), durum(), rehber_sayfasi(), safari_alt(), r(0, 0, W, H, 'rgba(0,0,0,.35)'),
               r(0, 150, W, 460, '#f2f2f7', 16), r(135, 158, 30, 5, '#c7c7cc', 2.5),
-              r(20, 176, 40, 40, RED, 9), kase(40, 199, 22),
-              t(72, 192, 'Rehberim', 14, INK, 700), t(72, 210, 'ornek.com', 12, INK3),
+              kitaplik_simgesi(20, 176, 40),
+              t(72, 192, 'Kitaplık', 14, INK, 700), t(72, 210, 'ornek.com', 12, INK3),
               c(266, 190, 13, '#e3e3e8'), ikon('kapat', 259, 183, 14, INK3, 2.4),
               ''.join(c(50 + i * 66, 256, 24, renk) + t(50 + i * 66, 298, ad, 10.5, INK2, None, 'middle')
                       for i, (ad, renk) in enumerate(uygulamalar)),
@@ -351,8 +360,8 @@ def ana_ekran():
     c_ = sahne('c', zemin('#f2f2f7'), durum(),
                t(18, 66, 'Vazgeç', 14.5, IOS), t(150, 66, 'Ana Ekrana Ekle', 14.5, INK, 700, 'middle'),
                hedef(3, 236, 44, 56, 32, t(282, 66, 'Ekle', 14.5, IOS, 700, 'end')),
-               r(16, 92, 268, 100, BG, 12), r(30, 110, 64, 64, RED, 14), kase(62, 146, 34),
-               t(110, 132, 'Rehberim', 15.5, INK), r(110, 142, 160, 0.8, LINE), t(110, 166, 'ornek.com', 12, INK3),
+               r(16, 92, 268, 100, BG, 12), kitaplik_simgesi(30, 110, 64),
+               t(110, 132, 'Kitaplık', 15.5, INK), r(110, 142, 160, 0.8, LINE), t(110, 166, 'ornek.com', 12, INK3),
                t(24, 216, 'Bu web sitesine hızlıca erişmek için ana', 11.5, INK3),
                t(24, 232, 'ekranınıza bir simge eklenecek.', 11.5, INK3),
                klavye(372))
@@ -363,7 +372,7 @@ def ana_ekran():
     for i, ad in enumerate(simgeler):
         x, y = 22 + (i % 4) * 68, 54 + (i // 4) * 84
         izgara.append(r(x, y, 52, 52, 'rgba(255,255,255,.32)', 13) + t(x + 26, y + 68, ad, 10.5, BG, None, 'middle'))
-    rehber = (r(22, 306, 52, 52, RED, 13) + kase(48, 335, 28) + t(48, 374, 'Rehberim', 10.5, BG, 700, 'middle'))
+    rehber = (kitaplik_simgesi(22, 306, 52) + t(48, 374, 'Kitaplık', 10.5, BG, 700, 'middle'))
     d = sahne('d', '<defs><linearGradient id="ae-duvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a75"/>'
                    '<stop offset="1" stop-color="#d98c6a"/></linearGradient></defs>',
               r(0, 0, W, H, 'url(#ae-duvar)'), durum(True), ''.join(izgara),

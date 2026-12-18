@@ -95,7 +95,7 @@ export const sablonlar = [
       { kare: 12, ad: 'Sokak köşesi', ipucu: 'Güvenli bir noktadan belirgin bir köşeyi çek. Plakaları dışarıda bırak.' },
       { kare: 18, ad: 'Kapının önü', ipucu: 'Müşterinin yaklaşacağı yönden kapıyı ve tabelayı dik çek.' },
     ],
-    akis: 'Önce sokağın köşesini üç saniye göster. Ardından dükkanın girişini göster. Tabelayı bozmadan kapının önünde dur. Hayalî yol veya yön oku ekleme.',
+    akis: 'Önce sokağın köşesini üç saniye göster. Ardından dükkanın girişini göster. Tabelayı bozmadan kapının önünde dur. Görüntüye yol veya yön oku ekleme.',
     soz: 'Köşeyi tanıdınız mı? İşte dükkanımızın girişi.',
     telefon: 'Durduğun yerden köşeyi çek. Sonra kapının önüne geçip ikinci kaydı al. İki çekimi sırayla ekle.',
   },

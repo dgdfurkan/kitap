@@ -509,107 +509,19 @@ code {
 .kapak {
   position: relative;
   width: min(330px, 78vw);
-  aspect-ratio: 3 / 4.15;
+  aspect-ratio: 2 / 3;
   margin-inline: auto;
   transform: rotate(2.5deg);
   filter: drop-shadow(0 34px 34px rgba(31, 27, 22, 0.28));
 }
 
-.kapak__yuz {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 1.7rem 1.5rem 1.4rem 1.9rem;
-  border-radius: 5px 16px 16px 5px;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.22) 0 10px, rgba(255, 255, 255, 0.1) 10px 12px, transparent 12px),
-    var(--doku),
-    linear-gradient(160deg, #c2442b, #a32e19 65%, #8e2614);
-  color: #fff4e6;
-  overflow: hidden;
-}
-
-.kapak__ust {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  opacity: 0.85;
-}
-
-.kapak__baslik {
-  margin-top: 1.1rem;
-  font-family: var(--font-baslik);
-  font-weight: 800;
-  font-size: 2.55rem;
-  line-height: 0.98;
-  letter-spacing: -0.025em;
-}
-
-.kapak__isaret {
-  width: 44%;
-  height: auto;
-  margin: auto 0 1.1rem;
-  color: #fff4e6;
-}
-
-.kapak__isaret .isaret__kase {
-  fill: #fff4e6;
-}
-
-.kapak__alt {
-  padding-top: 0.75rem;
-  border-top: 1px solid rgba(255, 244, 230, 0.35);
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.kapak__etiket {
-  position: absolute;
-  right: -1.1rem;
-  top: 38%;
-  display: grid;
-  place-items: center;
-  width: 5.6rem;
-  height: 5.6rem;
-  border-radius: 50%;
-  background: var(--sari);
-  color: var(--murekkep);
-  font-family: var(--font-el);
-  font-size: 1.45rem;
-  font-weight: 700;
-  line-height: 0.95;
-  text-align: center;
-  transform: rotate(12deg);
-  box-shadow: 0 6px 14px -6px rgba(31, 27, 22, 0.5);
-}
-
-.kapak--kucuk {
-  width: 170px;
-  transform: rotate(-3deg);
-}
-
-.kapak--kucuk .kapak__yuz {
-  padding: 1rem 0.9rem 0.9rem 1.2rem;
-}
-
-.kapak--kucuk .kapak__baslik {
-  font-size: 1.35rem;
-  margin-top: 0.6rem;
-}
-
-.kapak--kucuk .kapak__ust,
-.kapak--kucuk .kapak__alt {
-  font-size: 0.55rem;
-}
-
-.kapak--kucuk .kapak__etiket {
-  width: 3.4rem;
-  height: 3.4rem;
-  font-size: 0.95rem;
-  right: -0.9rem;
-}
+.kapak--kucuk { width: 170px; transform: rotate(-3deg); }
+.kapak img, .cilt img { width: 100%; height: auto; border-radius: 1% 3% 3% 1%; }
+.cilt { display: block; position: relative; aspect-ratio: 2/3; border-radius: 1% 3% 3% 1%;
+  box-shadow: 1px 2px #fae9bf, 1px 3px #af9772, 2px 4px #f4e3bb, 2px 5px #83684c, 0 20px 35px -9px #48220550, 1px 3px 10px #31271b26; }
+.kapak::after,.cilt::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 1% 3% 3% 1%;
+  background: linear-gradient(90deg,#53341754, #fffbeb4d 1.7%,#67431f22 3%,#583b202a 3.6%,#fff9e12b 4.3%,transparent 6%,transparent 97%,#ffffff20 99%,#64380d21);
+  box-shadow: inset 0 0 0 1px #552c181c; }
 
 /* Hikaye */
 

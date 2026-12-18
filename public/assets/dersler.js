@@ -1,5 +1,5 @@
-import { esc } from './atolye.js';
-import { etiket, ikon } from './cizimler.js';
+import { esc } from './atolye.js?v=2';
+import { etiket, ikon } from './cizimler.js?v=2';
 
 const girisler = {
   baslarken: 'Bugün ne yapmak istiyorsun?',
@@ -12,66 +12,12 @@ const girisler = {
   plan: 'Bu ay neler yapacaksın?',
 };
 
-const adlar = {
-  baslarken: 'Rehberi tanı',
-  'yapay-zeka': 'Dükkanını tanıt',
-  instagram: 'Instagram hesabını aç veya düzenle',
-  icerik: 'İlk videonu çek ve paylaş',
-  video: 'Gemini ile konuşmalı video hazırla',
-  musteri: 'Müşterilere cevap ver',
-  buyut: 'İki paylaşımı karşılaştır',
-  reklam: 'Reklam bütçeni belirle',
-  plan: 'İlk 30 günü planla',
-  sorular: 'Sorular ve cevaplar',
-};
-
 export function kisayol(simge, baslik, adres, ipucu = '') {
   return `<a class="kisayol" href="${adres}">${ikon(simge)}
     <span>${esc(baslik)}${ipucu ? `<small>${esc(ipucu)}</small>` : ''}</span>${ikon('sag')}</a>`;
 }
 
-export function harita(kitap, durum, devam, adres, sayi, yuzde) {
-  const araclar = [
-    ['dukkan', 'Dükkan bilgilerim', '#/bolum/yapay-zeka'],
-    ['profil', 'Biyografim', '#/bolum/instagram/b-4-profilini-doldur'],
-    ['video', 'Video şablonları', '#/videolar'],
-    ['yazilar', 'Hazır yazılar', '#/yazilar'],
-    ['kitap', 'Sözlük', '#/sozluk'],
-  ];
-  const liste = kitap.bolumler.map((b) => {
-    const d = durum(b);
-    const metin = d.bitti ? 'Tamamlandı' : d.toplam ? `${d.yapilan ? d.yapilan + ' / ' : ''}${d.toplam} iş` : 'Yardım';
-    return `<li><a class="yol__adim" href="#/bolum/${b.slug}" ${devam === b ? 'aria-current="step"' : ''}>
-      ${etiket(b.slug)}
-      <span><small>${esc(b.etiket)}<i></i>${metin}</small><strong>${esc(adlar[b.slug] || b.baslik)}</strong></span>
-      ${d.bitti ? `<span class="bitti">${ikon('tik')}</span>` : ikon('sag')}
-    </a></li>`;
-  }).join('');
-  const basla = devam && !kitap.bolumler.some((b) => durum(b).acildi);
-  return `<div class="ana">
-    <header class="yol-kapak">
-      <div class="yol-kapak__cizim">${etiket(devam ? 'harita' : 'bitti')}</div>
-      <p>${esc(kitap.baslik)}</p>
-      <h1>Yol haritam</h1>
-      <div class="ilerleme"><span style="width:${yuzde}%"></span></div>
-      <div class="ilerleme-bilgi"><span>${sayi ? `${sayi} / ${kitap.toplamGorev} iş tamamlandı` : `${kitap.bolumler.length} bölüm · ${kitap.toplamGorev} iş`}</span><b>%${yuzde}</b></div>
-      ${devam ? `<a class="devam" href="${adres}">
-        <span><small>${basla ? 'Başla' : 'Devam et'}</small>${esc(basla ? 'Rehberi tanı' : devam.kisa)}</span>${ikon('ok')}</a>` :
-        `<p class="tebrik">Bütün bölümleri tamamladın.</p>`}
-    </header>
-    <nav class="rota" aria-label="Yol haritası">
-      <div class="rota__bas"><h2>Bölümler</h2><a href="#araclar">${ikon('liste')} Kısayollar</a></div>
-      <ol class="yol">${liste}</ol>
-    </nav>
-    <nav id="araclar" aria-label="Kısayollar"><h2>Kısayollar</h2>
-      ${araclar.map((a) => kisayol(...a)).join('')}
-      <details class="surum"><summary>Yenilikler · ${esc(kitap.surum.ad)}</summary>
-        ${kitap.surum.notlar.map((n) => `<p>${esc(n)}</p>`).join('')}</details>
-    </nav>
-  </div>`;
-}
-
-// Her başlık ayrı bir ders. Formları ve dosya önizlemelerini sayfa içinde koru.
+// Her başlığı kaydırarak okunabilen ayrı bir sayfaya dönüştür.
 export function derslereAyir(kok, slug) {
   const elemanlar = [...kok.children];
   const konular = [];
@@ -79,14 +25,13 @@ export function derslereAyir(kok, slug) {
   const ekle = (id, baslik) => {
     const alan = document.createElement('section');
     alan.className = 'ders-panel';
-    alan.hidden = true;
     alan.setAttribute('aria-label', baslik);
     alan.dataset.konu = id;
     kok.append(alan);
     konu = { id, baslik, alan };
     konular.push(konu);
   };
-  if (girisler[slug]) ekle('giris', girisler[slug]);
+  if (girisler[slug] || !kok.querySelector('h2[id]')) ekle('giris', girisler[slug] || 'Başlangıç');
   for (const el of elemanlar) {
     if (el.matches('h2[id]')) {
       ekle(el.id, el.textContent.replace(/^\d+\.\s*/, ''));
@@ -101,7 +46,8 @@ export function derslereAyir(kok, slug) {
   kok.querySelector('[data-profil]')?.parentElement.querySelector('.komut')?.remove();
   const menu = kok.querySelector('[data-instagram]');
   if (menu) konular[0].alan.prepend(menu);
-  if (slug === 'sorular') kok.querySelector(':scope > p')?.remove();
+  // İlk başlıktan önce gelen açıklamayı da kitabın içinde tut.
+  if (konular.length) konular[0].alan.prepend(...kok.querySelectorAll(':scope > :not(.ders-panel)'));
   const baslangic = kok.querySelector('[data-baslangic]');
   if (baslangic) {
     baslangic.innerHTML = `<div class="ilk-secim">
@@ -115,23 +61,7 @@ export function derslereAyir(kok, slug) {
   const takvim = kok.querySelector('[data-takvim]');
   if (takvim) takvimiKur(takvim, dersler);
   for (const kutu of kok.querySelectorAll('[data-hesapla]')) hesapKur(kutu);
-  const defter = konular.find((k) => k.id === 'defter');
-  return { konular, dersler, defter, alternatif, menu };
-}
-
-export function dersMenusu(dersler, aktif, yol) {
-  const maddeler = dersler.map((k, i) =>
-    `<li><a href="${yol}/${k.id}" ${aktif === i ? 'aria-current="step"' : ''} aria-label="${i + 1}. ${esc(k.baslik)}">
-      <span>${i + 1}</span><b>${esc(k.baslik)}</b></a></li>`).join('');
-  return `<ol>${maddeler}</ol>`;
-}
-
-export function dersSonu(onceki, sonraki, yol, bolum) {
-  const hedef = sonraki ? `${yol}/${sonraki.id}` : bolum ? `#/bolum/${bolum.slug}` : '#/';
-  const ad = sonraki?.baslik || bolum?.kisa || 'Yol haritama dön';
-  return `<a class="onceki" href="${onceki ? `${yol}/${onceki.id}` : '#/'}" aria-label="${onceki ? 'Önceki ders' : 'Yol haritası'}">${ikon('geri')}</a>
-    <a class="sonraki" href="${hedef}"><span><small>${sonraki ? 'Sıradaki' : bolum ? 'Sonraki bölüm' : 'Bitti'}</small>${esc(ad)}</span>
-    ${ikon(sonraki?.id === 'defter' ? 'defter' : 'ok')}</a>`;
+  return konular;
 }
 
 function takvimiKur(kutu, dersler) {

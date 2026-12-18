@@ -13,7 +13,7 @@ const book = createLibrary(path.join(root, 'kitaplar'), { mediaBase: '../medya' 
 if (!book) throw new Error('GitHub Pages için varsayılan rehber bulunamadı.');
 
 const manifest = JSON.parse(await readFile(path.join(publicDir, 'manifest.webmanifest'), 'utf8'));
-manifest.start_url = './oku/';
+manifest.start_url = './oku/#/kitaplik';
 manifest.scope = './';
 for (const icon of manifest.icons) icon.src = `.${icon.src}`;
 

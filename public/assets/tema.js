@@ -2,10 +2,11 @@
 (() => {
   const kok = document.documentElement;
   let olcek = '1';
-  let tema = 'gunduz';
+  let tema = 'kagit';
   try {
     olcek = localStorage.getItem('rehber-olcek') || olcek;
-    if (localStorage.getItem('rehber-tema') === 'gece') tema = 'gece';
+    const secim = localStorage.getItem('rehber-tema');
+    if (['kagit', 'gece', 'gunduz'].includes(secim)) tema = secim;
   } catch {
     /* localStorage kapalıysa varsayılanlar kalır */
   }

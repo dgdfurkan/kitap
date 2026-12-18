@@ -26,7 +26,7 @@ function layout({ title, body, bodyClass = '', head = '', scripts = [], descript
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${h(title)}</title>
 ${description ? `<meta name="description" content="${h(description)}">` : ''}
-<meta name="theme-color" content="${bodyClass === 'okuyucu' ? '#ffffff' : '#F4EEE2'}">
+<meta name="theme-color" content="${bodyClass === 'okuyucu' ? '#f8f1df' : '#F4EEE2'}">
 <link rel="icon" href="${assetBase}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${assetBase}apple-touch-icon.png">
 <link rel="manifest" href="${assetBase}manifest.webmanifest">
@@ -58,15 +58,7 @@ ${loginLink ? '<a class="site-ust__giris" href="/giris">Giriş yap</a>' : ''}
 }
 
 export function cover(book, { size = '' } = {}) {
-  return `<div class="kapak ${size ? `kapak--${size}` : ''}" aria-hidden="true">
-<div class="kapak__yuz">
-<span class="kapak__ust">Rehber · No. 1</span>
-<span class="kapak__baslik">${book.coverLines.map(h).join('<br>')}</span>
-${mark('kapak__isaret')}
-<span class="kapak__alt">${h(book.current.ad)} sürümü</span>
-</div>
-<span class="kapak__etiket">Her ay<br>güncel</span>
-</div>`;
+  return `<div class="kapak ${size ? `kapak--${size}` : ''}"><img src="./assets/kapak.svg" width="600" height="900" alt="${h(book.title)}"></div>`;
 }
 
 // ---------------------------------------------------------------- Satış sayfası
@@ -84,7 +76,7 @@ function kitapSayilari(book) {
 export function landing({ config, book, preview = false }) {
   const sayac = kitapSayilari(book);
   const actionUrl = preview ? './oku/' : '/satin-al';
-  const actionLabel = preview ? 'Rehberi aç' : 'Rehberi al';
+  const actionLabel = preview ? 'Kitabı aç' : 'Kitabı al';
   const steps = [
     ['Dükkanını tanıt', 'Dükkanının adını ve yaptığın işi bir kez yaz. Bu bilgileri Gemini’de de kullan.'],
     ['Instagram hesabını hazırla', 'Yeni bir hesap aç veya mevcut hesabını düzenle. Fotoğrafını seç, biyografini yaz ve adresini kontrol et.'],
@@ -123,7 +115,7 @@ ${siteHeader(config, preview ? { loginLink: false, home: './' } : undefined)}
 <p class="hero__giris">Instagram hesabını aç, profilini düzenle ve ilk videonu paylaş. Her adımda telefonunda nereye dokunacağını örnek ekranlarda gör.</p>
 <div class="hero__eylem">
 <a class="dugme dugme--buyuk" href="${actionUrl}">${actionLabel}${preview ? '' : ` · ${h(config.price)}`}</a>
-${preview ? '<a class="metin-baglanti" href="./oku/#/bolum/instagram">Instagram dersine geç →</a>' : '<a class="metin-baglanti" href="#icinde">İçinde ne var?</a>'}
+${preview ? '<a class="metin-baglanti" href="./oku/#/kitaplik">Kitaplığı gör →</a>' : '<a class="metin-baglanti" href="#icinde">İçinde ne var?</a>'}
 </div>
 <ul class="hero__meta">
 <li>${preview ? 'Şifresiz demo' : 'Tek seferlik ödeme'}</li>
@@ -177,17 +169,17 @@ ${preview ? '' : `<section class="nasil">
 <div class="nasil__izgara">
 <ol class="nasil__adimlar">
 <li><b>Ödemeyi yaparsın.</b> Tek seferlik, abonelik yok.</li>
-<li><b>E-postana giriş linkin ve şifren gelir.</b> Birkaç saniye içinde.</li>
-<li><b>Linke basar, şifreni yazarsın.</b> Rehber açılır. Telefon, tablet, bilgisayar fark etmez.</li>
+<li><b>E-postana kitabının bağlantısı gelir.</b> Mesajı telefonundan aç.</li>
+<li><b>“Kitabımı aç” düğmesine dokunursun.</b> Kapağı görünce aşağı kaydırıp okumaya başla.</li>
 </ol>
 <div class="posta-ornek" aria-hidden="true">
 <div class="posta-ornek__ust"><span>${h(config.brand)}</span><span>şimdi</span></div>
-<p class="posta-ornek__konu">Rehberin hazır: giriş linkin ve şifren</p>
-<div class="posta-ornek__sifre"><small>Şifren</small>kiraz-4827-defne</div>
-<span class="posta-ornek__dugme">Rehberi aç</span>
+<p class="posta-ornek__konu">Kitabın hazır</p>
+<p>${h(book.title)} kitaplığına eklendi.</p>
+<span class="posta-ornek__dugme">Kitabımı aç</span>
 </div>
 </div>
-<p class="nasil__not"><b>Her ay yeni sürüm.</b> Instagram değiştikçe biz de değiştiriyoruz. Yeni bölümler aynı link, aynı şifreyle senin.</p>
+<p class="nasil__not"><b>Her ay yeni sürüm.</b> Instagram değiştikçe biz de değiştiriyoruz. Yeni bölümleri de kitaplığında bulursun.</p>
 </div>
 </section>`}
 
@@ -251,7 +243,7 @@ ${cover(book, { size: 'kucuk' })}
 <h2>Bilgilerin</h2>
 <form method="post" action="/satin-al" novalidate>
 ${field('ad', 'Adın soyadın', 'text', '', 'autocomplete="name" maxlength="80"')}
-${field('eposta', 'E-posta adresin', 'email', 'Giriş linkin ve şifren bu adrese gelecek. Doğru yazdığından emin ol.', 'autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"')}
+${field('eposta', 'E-posta adresin', 'email', 'Kitabının bağlantısı bu adrese gelecek. Doğru yazdığından emin ol.', 'autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"')}
 <button class="dugme dugme--buyuk dugme--tam" type="submit">${config.testSales ? 'Deneme satın alımı yap' : `Öde · ${h(config.price)}`}</button>
 ${
   config.testSales
@@ -278,18 +270,18 @@ ${siteHeader(config, { loginLink: false })}
 <div class="muhur muhur--buyuk" aria-hidden="true">Alındı</div>
 <h1>${order ? `Teşekkürler ${h(firstName(order.name))}.` : 'Teşekkürler.'}</h1>
 <p class="tesekkur__giris">${
-    order ? `Giriş linkin ve şifren <b>${h(order.email)}</b> adresine gönderildi.` : 'Giriş linkin ve şifren e-postana gönderildi.'
+    order ? `Kitabının bağlantısını <b>${h(order.email)}</b> adresine gönderdik.` : 'Kitabının bağlantısını e-posta adresine gönderdik.'
   }</p>
 <ol class="sirali-adimlar">
-<li>E-postanı aç. Konu: <b>Rehberin hazır</b></li>
-<li><b>Rehberi aç</b> düğmesine bas.</li>
-<li>Şifreni yaz, okumaya başla.</li>
+<li><b>Kitabın hazır</b> başlıklı e-postayı aç.</li>
+<li><b>Kitabımı aç</b> düğmesine dokun.</li>
+<li>Kapağı görünce aşağı kaydırıp okumaya başla.</li>
 </ol>
 <p class="kucuk-not">E-posta birkaç dakikada gelmezse gereksiz (spam) klasörüne de bak.</p>
 ${
   config.mail.mode === 'test'
     ? `<div class="deneme-kutusu">
-<p><b>Deneme modundasın.</b> E-posta gerçek adrese gitmedi; alıcının göreceği haliyle test posta kutusuna düştü.</p>
+<p><b>Deneme modundasın.</b> E-postayı yalnızca test posta kutusunda görebilirsin.</p>
 <a class="dugme dugme--tam" href="/posta${order?.mailId ? `?m=${h(order.mailId)}` : ''}">Test posta kutusunu aç ${icon.arrow}</a>
 </div>`
     : ''
@@ -319,7 +311,7 @@ ${notice ? `<p class="bilgi-kutu">${h(notice)}</p>` : ''}
 ${
   reader
     ? `<p class="giris__selam">Merhaba ${h(firstName(reader.name))},</p><h1>Rehberine hoş geldin.</h1><p class="giris__aciklama">E-postandaki şifreyi yaz, rehberin açılsın.</p>`
-    : '<h1>Rehberine giriş</h1><p class="giris__aciklama">Satın aldığında e-postana gelen şifreyle giriş yap.</p>'
+    : '<h1>Kitaplığına giriş</h1><p class="giris__aciklama">Satın aldığında e-postana gelen şifreyle giriş yap.</p>'
 }
 ${error ? `<p class="hata-kutu" role="alert">${h(error)}</p>` : ''}
 <form method="post" action="/giris">
@@ -331,7 +323,7 @@ ${
 ${passwordField}
 <button class="dugme dugme--buyuk dugme--tam" type="submit">Giriş yap</button>
 </form>
-<p class="giris__yardim">Şifreni bulamıyor musun? E-postanda <b>“Rehberin hazır”</b> konulu mesaja bak. Yine bulamazsan o e-postaya cevap yaz, yenisini gönderelim.</p>
+<p class="giris__yardim">Şifreni bulamıyor musun? E-postanda <b>“Kitabın hazır”</b> konulu mesaja bak. Yine bulamazsan o e-postaya cevap yaz, yenisini gönderelim.</p>
 ${reader ? '<p class="giris__yardim"><a href="/giris">Başka bir hesapla giriş yap</a></p>' : ''}
 </div>
 </main>`;
@@ -345,7 +337,12 @@ export function tooManyAttempts({ config }) {
 
 // ---------------------------------------------------------------- Okuyucu kabuğu
 
-export function reader({ reader: r, book, preview = false }) {
+export function openBook() {
+  return layout({ title: 'Kitabın açılıyor', scripts: ['/assets/ac.js'], body: `<main class="kap ortala"><div class="kart kart--dar"><h1>Kitabın açılıyor…</h1>
+<p>Sayfa açılmazsa e-postandaki şifreyi kullanabilirsin.</p><a href="/giris">Şifreyle giriş yap</a></div></main>` });
+}
+
+export function reader({ reader: r, book, shelf = [], preview = false }) {
   const assetBase = preview ? '../' : '/';
   const surum = encodeURIComponent(book.current.no);
   const sizes = [
@@ -357,9 +354,10 @@ export function reader({ reader: r, book, preview = false }) {
   const body = `<a class="atla" href="#sahne">İçeriğe geç</a>
 <header class="ust" id="ust">
 <div class="ust__satir">
-<a class="ust__ana" href="#/" aria-label="Rehberin ana sayfası"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#305ce2"/><path fill="#a9caff" d="M6 9q6-1 10.8 2v17Q12 25 6 26z"/><path fill="white" d="M19.2 11Q24 8 30 9v17q-6-1-10.8 2z"/></svg><span>Rehberim</span></a>
+<a class="ust__ana" href="#/kitaplik"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5-7 7 7 7"/></svg>Kitaplık</a>
+<button class="ekle" id="ekle" type="button" hidden>Ana ekrana ekle</button>
 <p class="ust__baslik" id="ust-baslik" aria-hidden="true"></p>
-<button class="ust__dugme" id="tema-dugmesi" type="button" aria-label="Gece görünümüne geç"></button>
+<button class="ust__dugme" id="ayrac" type="button" aria-label="Bu sayfaya ayraç koy" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 4q0-2 2-2h10q2 0 2 2v17l-7-4.6L5 21Z"/></svg></button>
 <button class="ust__dugme" id="ayar-dugmesi" type="button" aria-expanded="false" aria-controls="ayar-paneli" aria-label="Yazı boyutu ve görünüm"><span class="ust__aa" aria-hidden="true">Aa</span></button>
 <button class="ust__dugme" id="menu-dugmesi" type="button" aria-expanded="false" aria-controls="cekmece" aria-label="İçindekiler">${icon.menu}</button>
 </div>
@@ -370,10 +368,18 @@ export function reader({ reader: r, book, preview = false }) {
     .map(([v, label, fs]) => `<button type="button" data-olcek="${v}" aria-label="${label} yazı" aria-pressed="false"><span style="font-size:${fs}">A</span></button>`)
     .join('')}</div>
 <p class="ayar-paneli__baslik">Görünüm</p>
-<div class="ayar-grubu ayar-grubu--iki"><button type="button" data-tema="gunduz" aria-pressed="false">Gündüz</button><button type="button" data-tema="gece" aria-pressed="false">Gece</button></div>
+<div class="ayar-grubu ayar-grubu--uc"><button type="button" data-tema="kagit" aria-pressed="false">Kağıt</button><button type="button" data-tema="gunduz" aria-pressed="false">Beyaz</button><button type="button" data-tema="gece" aria-pressed="false">Gece</button></div>
 </div>
 </header>
-<main id="sahne" tabindex="-1"><div class="yukleniyor">${mark('yukleniyor__isaret')}<p>Rehberin açılıyor…</p></div></main>
+<main id="sahne" tabindex="-1"><div class="yukleniyor"><p>Kitabın açılıyor…</p></div></main>
+<main id="ekler" tabindex="-1" hidden></main>
+<nav id="sayfalama" aria-label="Sayfa çevir" hidden>
+<button type="button" aria-label="Önceki sayfa" id="geri-sayfa">‹</button>
+<button type="button" id="sayac" title="Sayfaya git" aria-haspopup="dialog"></button>
+<button type="button" aria-label="Sonraki sayfa" id="ileri-sayfa">›</button>
+</nav>
+<dialog id="pencere" aria-labelledby="pencere-adi"><header><h2 id="pencere-adi"></h2><button class="ust__dugme" aria-label="Kapat" type="button" data-kapat>${icon.close}</button></header><div></div></dialog>
+<div id="secim" hidden><button type="button" data-vurgula>Vurgula</button><button type="button" data-not>Not ekle</button></div>
 <div class="perde" id="perde" hidden></div>
 <aside class="cekmece" id="cekmece" aria-label="İçindekiler" hidden>
 <div class="cekmece__ust"><p class="cekmece__baslik">İçindekiler</p><button class="ust__dugme" id="cekmece-kapat" type="button" aria-label="Kapat">${icon.close}</button></div>
@@ -395,15 +401,19 @@ ${preview ? '<a class="cizgili-dugme" href="../">Tanıtım sayfasına dön</a>' 
 <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>`;
 
   return layout({
-    title: `${book.title} · Rehberim`,
+    title: `${book.title} · Kitaplık`,
     body,
     bodyClass: 'okuyucu',
-    head: `<script src="${assetBase}assets/tema.js?v=${surum}"></script>
+    head: `<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kitaplık">
+<script src="${assetBase}assets/tema.js?v=${surum}"></script>
 <link rel="stylesheet" href="${assetBase}assets/okuyucu.css?v=${surum}">
 <link rel="stylesheet" href="${assetBase}assets/atolye.css?v=${surum}">
+<link rel="stylesheet" href="${assetBase}assets/kitap.css?v=${surum}">
 <script type="module" src="${assetBase}assets/okuyucu.js?v=${surum}"></script>`,
     assetBase,
-  }).replace('<body class="okuyucu">', `<body class="okuyucu" data-kitap="${h(book.id)}"${preview ? ' data-onizleme' : ` data-okur="${h(firstName(r.name))}" data-hesap="${h(r.id)}"`}>`);
+  }).replace('<body class="okuyucu">', `<body class="okuyucu" data-kitap="${h(book.id)}"${preview ? ' data-onizleme' : ` data-okur="${h(firstName(r.name))}" data-hesap="${h(r.id)}" data-kitaplar="${h(JSON.stringify(shelf))}"`}>`);
 }
 
 // ---------------------------------------------------------------- Test posta kutusu

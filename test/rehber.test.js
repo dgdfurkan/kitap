@@ -4,7 +4,9 @@ import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { bookForReader, createLibrary } from '../server/book.js';
-import { dersMenusu, dersSonu, harita } from '../public/assets/dersler.js';
+import { dizinSatiri, gorevYerleri, rafCiz } from '../public/assets/sayfalar.js';
+import { composeAccessMail } from '../server/mail.js';
+import { reader } from '../server/pages.js';
 import { sablonlar } from '../public/assets/sablonlar.js';
 
 const kutuphane = createLibrary(fileURLToPath(new URL('../kitaplar', import.meta.url)), { mediaBase: '../medya' });
@@ -42,9 +44,9 @@ test('Her şablonda çekim tarifi, konuşma ve telefonla uygulama yolu var', () 
   }
 });
 
-test('Rehber beyaz açılır ve okuyucunun gece seçimini hatırlar', () => {
+test('Kitap kağıt görünümünde açılır ve seçilen temayı hatırlar', () => {
   const kod = readFileSync(new URL('../public/assets/tema.js', import.meta.url), 'utf8');
-  for (const [secim, beklenen] of [[null, 'gunduz'], ['gece', 'gece'], ['gunduz', 'gunduz'], ['bozuk', 'gunduz']]) {
+  for (const [secim, beklenen] of [[null, 'kagit'], ['kagit', 'kagit'], ['gece', 'gece'], ['gunduz', 'gunduz'], ['bozuk', 'kagit']]) {
     const kok = { dataset: {}, style: { setProperty() {} } };
     runInNewContext(kod, {
       document: { documentElement: kok },
@@ -55,31 +57,52 @@ test('Rehber beyaz açılır ve okuyucunun gece seçimini hatırlar', () => {
   }
 });
 
-test('Yol haritası her bölüme gider ve son dersin bağlantısını korur', () => {
+test('Her iş aynı bölümde var olan bir sayfaya bağlanır', () => {
   const veri = bookForReader(kitap);
-  const instagram = veri.bolumler.find((b) => b.slug === 'instagram');
-  const adres = '#/bolum/instagram/b-4-profilini-doldur';
-  const durum = (b) => ({ acildi: b === instagram, yapilan: 0, toplam: b.gorevler.length });
-  const html = harita(veri, durum, instagram, adres, 0, 0);
-  assert.ok(html.includes(`class="devam" href="${adres}"`));
-  for (const b of veri.bolumler) assert.ok(html.includes(`class="yol__adim" href="#/bolum/${b.slug}"`));
-  assert.equal((html.match(/aria-current="step"/g) || []).length, 1);
+  assert.equal(Object.keys(gorevYerleri).length, veri.toplamGorev);
+  for (const b of veri.bolumler) {
+    for (const gorev of b.gorevler) {
+      const yer = gorevYerleri[gorev];
+      assert.ok(yer === 'giris' || b.basliklar.some((k) => k.id === yer), gorev);
+    }
+    assert.match(dizinSatiri('#/bolum/' + b.slug, b.kisa, 12), /<b>12<\/b>/);
+  }
 });
 
-test('Dersler tek tek seçilir, son dersten deftere ve sonraki bölüme geçilir', () => {
-  const yol = '#/bolum/instagram';
-  const dersler = kitap.chapters.find((b) => b.slug === 'instagram').basliklar.filter((k) => /^\d+\./.test(k.baslik));
-  const liste = dersMenusu(dersler, 0, yol);
-  assert.equal(dersler.length, 7);
-  assert.equal((liste.match(/aria-current="step"/g) || []).length, 1);
-  assert.match(liste, /b-1-hesabi-ac" aria-current="step"/);
-  for (const k of dersler) assert.ok(liste.includes(`href="${yol}/${k.id}"`));
-  const defter = { id: 'defter', baslik: 'İş defterim' };
-  const sonraki = kitap.chapters.find((b) => b.slug === 'icerik');
-  assert.ok(dersSonu(dersler.at(-2), defter, yol, sonraki).includes(`href="${yol}/defter"`));
-  const son = dersSonu(dersler[3], null, yol, sonraki);
-  assert.ok(son.includes(`href="${yol}/${dersler[3].id}"`));
-  assert.ok(son.includes('href="#/bolum/icerik"'));
+test('Kitaplıkta yalnız okura verilen kitaplar görünür, okunmuş kitap doğru yerden açılır', () => {
+  const veri = bookForReader(kitap);
+  const ikinci = { id: 'ikinci', baslik: 'İkinci kitap', yer: { sayfa: 12, toplam: 60 } };
+  const bir = rafCiz([veri], veri.id);
+  assert.match(bir, /href="#\/kapak"/);
+  assert.doesNotMatch(bir, /İkinci kitap/);
+  const iki = rafCiz([veri, ikinci], veri.id);
+  assert.equal((iki.match(/class="raftaki"/g) || []).length, 2);
+  assert.match(iki, /href="\/oku\/ikinci#\/devam"/);
+  assert.match(iki, /%20/);
+  assert.match(iki, /Sayfa 12/);
+});
+
+test('Doğrudan bağlantı ve başka cihaz için şifre aynı postada yer alır', () => {
+  const loginUrl = 'https://orneksite.test/ac#abc';
+  const reader = { name: 'Ali <örnek>', email: 'ali@example.test' };
+  const config = { mail: {}, siteUrl: 'https://orneksite.test', brand: 'Kitaplık' };
+  const posta = composeAccessMail({ config, reader, password: 'yedek-sifre', loginUrl, bookTitle: kitap.title });
+  for (const metin of [posta.html, posta.text]) {
+    assert.ok(metin.includes(loginUrl));
+    assert.ok(metin.includes('yedek-sifre'));
+    assert.ok(metin.includes('24 saat'));
+    assert.doesNotMatch(metin, /giris\?k=/);
+  }
+});
+
+test('Ana ekran kitaplığı açar ve demo özel okur bilgisi içermez', () => {
+  const manifest = JSON.parse(readFileSync(new URL('../public/manifest.webmanifest', import.meta.url)));
+  assert.equal(manifest.start_url, '/oku/#/kitaplik');
+  assert.equal(manifest.short_name, 'Kitaplık');
+  const html = reader({ book: kitap, preview: true });
+  assert.match(html, /apple-mobile-web-app-title/);
+  assert.match(html, /data-onizleme/);
+  assert.doesNotMatch(html, /data-hesap|data-kitaplar/);
 });
 
 function ekran(ad) {
