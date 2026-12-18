@@ -6,7 +6,7 @@ Esnafın Yapay Zeka Rehberi, sayfaları sağa ve sola çevrilen etkileşimli bir
 
 [Kapağı aç](https://dgdfurkan.github.io/kitap/oku/#/kapak) · [Kitaplığa git](https://dgdfurkan.github.io/kitap/oku/#/kitaplik) · [Tanıtım sayfası](https://dgdfurkan.github.io/kitap/)
 
-Kapaktan sonra içindekiler, ön söz, kullanım örnekleri, uygulamalı bölümler ve son söz gelir. Yazı boyutu veya ekran değiştiğinde metin yeniden sayfalara ayrılır. Okuma konumu ve ayraçlar metin parçalarına bağlıdır. 39 işi anlatımın hemen yanında ve bölüm sonundaki defterde işaretleyebilirsin. Defterdeki sayfa numarası ilgili konuya götürür. [Kaldığın yeri aç](https://dgdfurkan.github.io/kitap/oku/#/devam).
+Kapaktan sonra içindekiler, ön söz, [40 saniyelik sesli kullanım videosu](https://dgdfurkan.github.io/kitap/oku/#/bolum/baslarken/film), resimli kullanım örnekleri, uygulamalı bölümler ve son söz gelir. Yazı boyutu veya ekran değiştiğinde metin yeniden sayfalara ayrılır. Okuma konumu ve ayraçlar metin parçalarına bağlıdır. 39 işi anlatımın hemen yanında ve bölüm sonundaki defterde işaretleyebilirsin. Defterdeki sayfa numarası ilgili konuya götürür. [Kaldığın yeri aç](https://dgdfurkan.github.io/kitap/oku/#/devam).
 
 Kitaplıkta **Ana ekrana ekle** düğmesine dokun. Telefonun destekliyorsa kurulum penceresi açılır. Diğer durumlarda cihazına uygun adımları görürsün. Ana ekran simgesi kitaplığı açar. İnternet bağlantısı gerekir.
 
@@ -15,6 +15,17 @@ Demo şifresiz açılır. [Dükkanını Gemini’ye tanıt](https://dgdfurkan.gi
 Notlar, vurgular, ayraçlar ve dükkan bilgileri her iki sürümde de yalnızca kullanılan tarayıcıya kaydedilir. Çekimler geçici olarak cihazda önizlenir. Videoyu oluşturmak için hazırlanan metni kopyalayıp aynı dosyaları Gemini’ye ekle. YouTube bağlantısı yalnızca dinlenecek 8 saniyelik aralığı işaretler.
 
 `main` dalındaki her güncelleme demoyu yeniden yayımlar. Yerel olarak statik dosyaları oluşturmak için `npm run build:pages` çalıştır ve `_site/` klasörünü bir HTTP sunucusuyla aç.
+
+## Kullanım videosu
+
+Video, kapak görseli ve Türkçe altyazı `kitaplar/esnaf-yapay-zeka/medya/kitabi-kullan.*` dosyalarında hazırdır. Video, okur **İzle** düğmesine dokunduğunda başlar. Sayfayı çevirince durur.
+
+Yalnızca videoyu yeniden üreteceksen `araclar/okuma-filmi.json` içindeki sahneleri düzenle. [Piper Türkçe Fahrettin ses modeli](https://huggingface.co/rhasspy/piper-voices/tree/refs%2Fpr%2F37/tr/tr_TR/fahrettin/medium) için `tr_TR-fahrettin-medium.onnx` ve `.onnx.json` dosyalarını aynı geçici klasöre koy. Python 3.11, `piper-tts` 1.9.2, NumPy, Node.js 22, `@napi-rs/canvas` 1.2.1 ve FFmpeg kullanıldı. Çizimler Avenir Next ve Georgia ile hazırlandı.
+
+```bash
+python3 araclar/okuma-sesi.py /tmp/kitap-sesleri
+node araclar/okuma-filmi.mjs /tmp/kitap-sesleri
+```
 
 ## Çalıştırma
 

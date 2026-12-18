@@ -1,0 +1,11 @@
+[
+  {"sure":4,"adim":1,"baslik":["Parmağını sola kaydır."],"anlatim":"Sayfayı çevirmek için parmağını sola kaydır."},
+  {"sure":3.8,"adim":1,"baslik":["Geri dönmek için","sol oka dokun."],"anlatim":"Geri dönmek için alttaki sol oka dokun."},
+  {"sure":4.3,"adim":2,"baslik":["Üstteki ayraç simgesine","dokun."],"anlatim":"Bu sayfaya ayraç koymak için üstteki simgeye dokun."},
+  {"sure":5.3,"adim":2,"baslik":["İçi doldu.","Sayfa işaretlendi."],"anlatim":"Simgenin içi doldu. Artık bu sayfayı kolayca bulabilirsin."},
+  {"sure":4.3,"adim":3,"baslik":["Alttaki sayfa numarasına","dokun."],"anlatim":"Ayracına dönmek için alttaki sayfa numarasına dokun."},
+  {"sure":4.6,"adim":3,"baslik":["Ayraçlarım bölümünden","sayfanı seç."],"anlatim":"Ayraçlarım bölümünden işaretlediğin sayfayı seç."},
+  {"sure":4.1,"adim":4,"baslik":["Kitap son okuduğun","sayfayı hatırlar."],"anlatim":"Kitap, son okuduğun sayfayı da hatırlar."},
+  {"sure":5.4,"adim":4,"baslik":["Kitaplıkta kapağa dokun,","kaldığın yerden devam et."],"anlatim":"Kitaplıkta kitabın kapağına dokun. Kaldığın yerden devam et."},
+  {"sure":4.2,"adim":5,"baslik":["Alttaki sağ oka dokun."],"anlatim":"Şimdi sıra sende. Alttaki sağ oka dokun."}
+]

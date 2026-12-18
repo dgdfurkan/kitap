@@ -151,7 +151,8 @@ export function dizgiyiKur(sahne, konular, bildir) {
     for (const { el, alt, ogeler } of duzen) {
       el.hidden = false;
       el.classList.remove('yeni-yaprak', 'kisa-baslik');
-      alt.before(...ogeler);
+      // Ekran döndüğünde tek başına duran video yeniden yüklenmesin.
+      if (ogeler.some(oge => oge.parentElement !== el)) alt.before(...ogeler);
     }
     const ornek = duzen[1].el;
     const css = getComputedStyle(ornek);

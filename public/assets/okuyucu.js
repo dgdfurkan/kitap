@@ -1,6 +1,6 @@
 import { etiket, ikon } from './cizimler.js?v=2';
-import { rafCiz, sayfalariDiz } from './sayfalar.js?v=2.1';
-import { adresiBul, dizgiyiKur, telefonSec, telefonTuru } from './dizgi.js?v=2.1';
+import { rafCiz, sayfalariDiz } from './sayfalar.js?v=2.2';
+import { adresiBul, dizgiyiKur, telefonSec, telefonTuru } from './dizgi.js?v=2.2';
 import { notlariKur } from './notlar.js?v=2.1';
 import { atolyeCiz, dersleriKur, esc, panoyaYaz, geminiAdresi, istekHazirla, kopyalaVeAc } from './atolye.js?v=2';
 import { profiliKur } from './instagram.js?v=2';
@@ -181,6 +181,7 @@ function kitapKur() {
     if (Number.isInteger(secim)) anketiGoster(anket, secim, false);
   }
   for (const fig of $$('.ekran', sahne)) ekranTuruKur(fig);
+  for (const film of $$('.okuma-filmi', sahne)) filmiHazirla(film);
   belirmeyiIzle();
   if ('IntersectionObserver' in window) {
     const izle = new IntersectionObserver(kayitlar => {
@@ -193,7 +194,9 @@ function kitapKur() {
         }
       }
     }, { threshold: .5 });
-    for (const v of $$('video', sahne)) izle.observe(v);
+    for (const v of $$('video', sahne)) {
+      if (!v.closest('.okuma-filmi')) izle.observe(v);
+    }
   }
   const tercih = yerel('telefon:' + dersKaydi);
   telefon = ['ios','android'].includes(tercih) ? tercih : telefonTuru(navigator.userAgent, navigator.maxTouchPoints);
@@ -223,6 +226,55 @@ function kitapKur() {
       yenidenDiz(true);
       bildir((tur === 'ios' ? 'iPhone' : 'Android') + ' seçildi.');
     }
+  });
+}
+
+// Sesli anlatım yalnızca okur istediğinde başlar. Diğer örnekler sessiz oynayabilir.
+function filmiHazirla(film) {
+  const video = $('video', film);
+  const dugme = $('.filmi-baslat', film);
+  const yazi = $('b', dugme);
+  dugme.insertAdjacentHTML('afterend', `<div class="film-sonu" hidden>
+    ${etiket('baslarken')}<strong>Şimdi sıra sende</strong>
+    <button type="button" class="film-ileri">Sayfayı çevir ${ikon('ok')}</button>
+    <button type="button" class="film-tekrar">${ikon('oynat')} Tekrar izle</button>
+  </div>`);
+  const son = $('.film-sonu', film);
+  const ileri = $('.film-ileri', son);
+  ileri.onclick = () => cevir(1);
+  const davet = (metin) => {
+    video.controls = false;
+    dugme.hidden = false;
+    yazi.textContent = metin;
+  };
+  davet('İzle');
+  function acilamadi() {
+    if (!dugme.hidden) return;
+    davet('Tekrar dene');
+    if (film.offsetHeight) bildir('Video açılamadı. Sonraki sayfada resimli anlatım var.');
+  }
+  async function oynat() {
+    const klavye = film.contains(document.activeElement) && document.activeElement.matches(':focus-visible');
+    son.hidden = true;
+    dugme.hidden = true;
+    video.controls = true;
+    if (video.error) video.load();
+    if (video.ended) video.currentTime = 0;
+    if (klavye) video.focus({ preventScroll: true });
+    try {
+      await video.play();
+    } catch (hata) {
+      if (hata.name !== 'AbortError') acilamadi();
+    }
+  }
+  video.addEventListener('error', acilamadi);
+  dugme.onclick = oynat;
+  $('.film-tekrar', son).onclick = oynat;
+  video.addEventListener('ended', () => {
+    const odak = document.activeElement === video;
+    video.controls = false;
+    son.hidden = false;
+    if (odak) ileri.focus({ preventScroll: true });
   });
 }
 
@@ -623,6 +675,7 @@ function icindekileriCiz() {
 <a class="cek-ana" href="#/kapak">${ikon('kitap')}Kapak</a>
 <a class="cek-ana" href="#/icindekiler">${ikon('liste')}İçindekiler</a>
 <a class="cek-ana" href="#/on-soz">${ikon('yazilar')}Ön söz</a>
+${sahne.querySelector('.okuma-filmi') ? `<a class="cek-ana" href="#/bolum/baslarken/film">${ikon('oynat')}Kullanım videosu</a>` : ''}
 ${isaretler.map((s) => `<a class="cek-ana" href="${s.dataset.adres}">${ikon('ayrac')}${s.dataset.sayfa} · ${esc(s.getAttribute('aria-label'))}</a>`).join('')}
 <a class="cek-ana" href="#/notlar">${ikon('kalem')}Notlarım ve vurgularım</a>
 <ol class="cek-liste">${satirlar}</ol>

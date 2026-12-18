@@ -146,3 +146,34 @@ test('Hesap kurulumu, ad değişikliği ve işletme profili aynı örneği sürd
     assert.deepEqual(icerik('profili-duzenle', alan), icerik('iyi-profil', alan));
   }
 });
+
+test('Sesli anlatım demoda ve okur sürümünde okurun isteğiyle başlar', () => {
+  const sunucu = createLibrary(fileURLToPath(new URL('../kitaplar', import.meta.url))).load('esnaf-yapay-zeka');
+  for (const [surum, kok] of [[kitap, '../medya'], [sunucu, '/medya']]) {
+    const { html } = surum.chapters.find((b) => b.slug === 'baslarken');
+    assert.match(html.trim(), /^<figure class="okuma-filmi">[\s\S]+?<\/figure>\s*<div data-baslangic/);
+    const [film] = html.match(/<figure class="okuma-filmi">[\s\S]+?<\/figure>/);
+    assert.match(film, /<video controls playsinline preload="none"/);
+    assert.doesNotMatch(film, /\b(?:autoplay|muted)\b/);
+    assert.match(film, /<track kind="captions" label="Türkçe" srclang="tr"/);
+    for (const uzanti of ['jpg', 'mp4', 'vtt']) {
+      assert.ok(film.includes(`"${kok}/esnaf-yapay-zeka/kitabi-kullan.${uzanti}"`), uzanti);
+    }
+  }
+});
+
+test('Kullanım videosundaki Türkçe altyazılar seslendirme metniyle ve süreyle uyumlu', () => {
+  const sahneler = JSON.parse(readFileSync(new URL('../araclar/okuma-filmi.json', import.meta.url), 'utf8'));
+  const altyazi = readFileSync(new URL('../kitaplar/esnaf-yapay-zeka/medya/kitabi-kullan.vtt', import.meta.url), 'utf8');
+  const [tur, ...satirlar] = altyazi.trim().split(/\r?\n\r?\n/);
+  assert.equal(tur, 'WEBVTT');
+  assert.equal(satirlar.length, sahneler.length);
+  const zaman = ms => new Date(ms).toISOString().slice(11, 23);
+  let sure = 0;
+  for (const [i, sahne] of sahneler.entries()) {
+    const bas = zaman(sure + 100);
+    sure += Math.round(sahne.sure * 1000);
+    assert.equal(satirlar[i], `${bas} --> ${zaman(sure - 200)} line:53%\n${sahne.anlatim}`);
+  }
+  assert.ok(kitap.chapters.find((b) => b.slug === 'baslarken').html.includes(`Sesli anlatım · ${sure / 1000} saniye`));
+});

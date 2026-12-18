@@ -302,6 +302,25 @@ function renderDirective(type, attrs, body, ctx) {
       return `<figure class="mesaj-ornek"><figcaption>Örnek konuşma</figcaption>
         <p><b>Müşteri</b>${esc(soru)}</p><p><b>Sen</b>${esc(cevap)}</p></figure>`;
     }
+    case 'film': {
+      const src = mediaUrl(attrs.kaynak, ctx);
+      const poster = mediaUrl(attrs.kapak, ctx);
+      const captions = mediaUrl(attrs.altyazi, ctx);
+      if (!src || !poster || !captions) return problem(ctx, 'Kullanım videosu, kapağı veya altyazısı eksik.');
+      const title = esc(attrs.baslik || 'Kitabı nasıl kullanacaksın?');
+      ctx.media++;
+      return `<figure class="okuma-filmi">
+        <figcaption><h2>${title}</h2><p>Sesli anlatım · ${esc(attrs.sure)}</p></figcaption>
+        <div class="film-alani"><div class="film-cerceve">
+          <video controls playsinline preload="none" poster="${poster}" src="${src}" aria-label="${title}">
+            <track kind="captions" label="Türkçe" srclang="tr" src="${captions}">
+          </video>
+          <button type="button" class="filmi-baslat" hidden><span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3.8Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></svg>
+            <b>İzle</b></span></button>
+        </div></div>
+      </figure>`;
+    }
     case 'baslangic':
       return '<div data-baslangic></div>';
     case 'kullanim':

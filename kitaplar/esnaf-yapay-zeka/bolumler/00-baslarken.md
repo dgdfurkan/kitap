@@ -6,6 +6,9 @@ simge: baslangic
 ozet: Sayfayı çevirmeyi, kaldığın yeri bulmayı ve kitabı telefonuna eklemeyi dene.
 ---
 
+:::film kaynak="kitabi-kullan.mp4" kapak="kitabi-kullan.jpg" altyazi="kitabi-kullan.vtt" sure="40 saniye" baslik="Kitabı nasıl kullanacaksın?"
+:::
+
 :::baslangic
 :::
 

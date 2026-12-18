@@ -1,5 +1,5 @@
 import { esc, geminiAdresi } from './atolye.js?v=2';
-import { derslereAyir } from './dersler.js?v=2.1';
+import { derslereAyir } from './dersler.js?v=2.2';
 import { ikon } from './cizimler.js?v=2';
 
 // Görevleri bölümün sırasına göre değil, değişmeyen konu kimliğine göre yerleştir.
@@ -185,7 +185,7 @@ export function sayfalariDiz(sahne, kitap) {
     const konular = derslereAyir(bolum, b.slug);
     satirlar += dizinSatiri('#/bolum/' + b.slug, b.kisa, sayfalar.length);
     for (const { id, baslik, alan } of konular) {
-      if (id !== 'defter') alan.insertAdjacentHTML('afterbegin', `<h2>${esc(baslik)}</h2>`);
+      if (id !== 'defter' && id !== 'film') alan.insertAdjacentHTML('afterbegin', `<h2>${esc(baslik)}</h2>`);
       if (b.slug === 'baslarken' && (id === 'giris' || id === 'b-rehberi-nasil-kullanacaksin')) {
         alan.classList.add('tanitim');
         if (id !== 'giris') alan.querySelector('h2').textContent = 'Kaldığın yeri bul';

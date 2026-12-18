@@ -59,6 +59,11 @@ export function derslereAyir(kok, slug) {
     konu = { id, baslik, alan };
     konular.push(konu);
   };
+  if (elemanlar[0]?.matches('.okuma-filmi')) {
+    const film = elemanlar.shift();
+    ekle('film', film.querySelector('h2').textContent);
+    konu.alan.append(film);
+  }
   if (girisler[slug] || !kok.querySelector('h2[id]')) ekle('giris', girisler[slug] || 'Başlangıç');
   for (const el of elemanlar) {
     if (el.matches('h2[id]')) {
