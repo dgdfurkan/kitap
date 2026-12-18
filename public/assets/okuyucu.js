@@ -1,6 +1,7 @@
 import { etiket, ikon } from './cizimler.js?v=2';
-import { rafCiz, sayfalariDiz } from './sayfalar.js';
-import { notlariKur } from './notlar.js';
+import { rafCiz, sayfalariDiz } from './sayfalar.js?v=2.1';
+import { adresiBul, dizgiyiKur, telefonSec, telefonTuru } from './dizgi.js?v=2.1';
+import { notlariKur } from './notlar.js?v=2.1';
 import { atolyeCiz, dersleriKur, esc, panoyaYaz, geminiAdresi, istekHazirla, kopyalaVeAc } from './atolye.js?v=2';
 import { profiliKur } from './instagram.js?v=2';
 
@@ -65,10 +66,7 @@ async function baslat() {
   kitapKur();
   window.addEventListener('hashchange', yonlendir);
   yonlendir();
-  const ilk = simdiki, y = scrollY;
-  document.fonts?.ready.then(() => {
-    if (ilk >= 0 && ilk === simdiki && Math.abs(scrollY - y) < 3) yerlestir(sayfalar[ilk], konum?.oran || 0);
-  });
+  document.fonts?.ready.then(() => yenidenDiz(true));
 }
 
 // ---------------------------------------------------------------- sunucu
@@ -158,11 +156,13 @@ let aracTemizligi = [];
 let notlar;
 let raf;
 let kurulum;
+let diz, olcu, telefon;
 
 function kitapKur() {
   const cihaz = yerel(konumAnahtari);
   konum = (ilerleme.yer?.zaman || 0) > (cihaz?.zaman || 0) ? ilerleme.yer : cihaz;
   raf = onizleme ? [kitap] : JSON.parse(document.body.dataset.kitaplar);
+  document.body.dataset.gorunum = 'kitap';
   sayfalar = sayfalariDiz(sahne, kitap);
   dersleriKur(sahne, bildir, temizlikler);
   profiliKur(sahne, bildir, temizlikler);
@@ -183,39 +183,46 @@ function kitapKur() {
   for (const fig of $$('.ekran', sahne)) ekranTuruKur(fig);
   belirmeyiIzle();
   if ('IntersectionObserver' in window) {
-    const izle = new IntersectionObserver((kayitlar) => {
+    const izle = new IntersectionObserver(kayitlar => {
       for (const { target, isIntersecting, intersectionRatio } of kayitlar) {
-        if (!isIntersecting || intersectionRatio < 0.5) {
-          if (target.tagName === 'VIDEO') target.pause();
-          continue;
-        }
-        if (target.tagName === 'VIDEO') {
-          if (!azHareket && !target.dataset.izlendi && !navigator.connection?.saveData) {
-            target.dataset.izlendi = '1';
-            target.muted = true;
-            target.play().catch(() => {});
-          }
-        } else {
-          const slug = target.closest('[data-bolum]').dataset.bolum;
-          if (!ilerleme.okunan[slug]) kaydet({ okundu: slug });
-          izle.unobserve(target);
+        if (!isIntersecting || intersectionRatio < .5) target.pause();
+        else if (!azHareket && !target.dataset.izlendi && !navigator.connection?.saveData) {
+          target.dataset.izlendi = '1';
+          target.muted = true;
+          target.play().catch(() => {});
         }
       }
-    }, { threshold: 0.5 });
-    for (const el of $$('video, article > section:last-child > .folyo', sahne)) izle.observe(el);
+    }, { threshold: .5 });
+    for (const v of $$('video', sahne)) izle.observe(v);
   }
-  notlar = notlariKur(sahne, sayfalar, 'not:' + dersKaydi, yerel, pencere, bildir);
+  const tercih = yerel('telefon:' + dersKaydi);
+  telefon = ['ios','android'].includes(tercih) ? tercih : telefonTuru(navigator.userAgent, navigator.maxTouchPoints);
+  telefonSec(sahne, telefon);
+  diz = dizgiyiKur(sahne, sayfalar, bildir);
+  notlar = notlariKur(sahne, 'not:' + dersKaydi, yerel, pencere, bildir, sayfaBul);
+  yenidenDiz(true);
   okumaTusu();
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); kurulum = e; });
   $('#ekle').onclick = eklemeyiGoster;
   sahne.addEventListener('click', (e) => {
-    if (e.target.closest('.on-kapak a') && !e.ctrlKey && !e.metaKey && simdiki === 0) {
+    if (e.target.closest('.on-kapak a[href="#/icindekiler"]') && !e.ctrlKey && !e.metaKey && simdiki === 0) {
       e.preventDefault();
       cevir(1);
     }
     const is = e.target.closest('button[data-is]')?.dataset.is;
     if (is === 'ekle') eklemeyiGoster();
-    if (is === 'ayar') $('#ayar-dugmesi').click();
+    if (is === 'ayar' && $('#ayar-paneli').hidden) $('#ayar-dugmesi').click();
+  });
+  document.addEventListener('click', (e) => {
+    const tur = e.target.closest('[data-telefon]')?.dataset.telefon;
+    if (tur) {
+      telefon = tur;
+      yerel('telefon:' + dersKaydi, tur);
+      telefonSec(sahne, tur);
+      olcu = null;
+      yenidenDiz(true);
+      bildir((tur === 'ios' ? 'iPhone' : 'Android') + ' seçildi.');
+    }
   });
 }
 
@@ -241,40 +248,53 @@ async function eklemeyiGoster() {
       return;
     } catch { /* Kurulum istemi açılamazsa cihazın adımlarını göster. */ }
   }
-  const android = /android/i.test(navigator.userAgent);
   const ios = `<h3>iPhone ve iPad</h3><ol>
     <li>Kitabı Safari’de aç. ${ikon('paylas')} <b>Paylaş</b> simgesine dokun. Gerekirse önce üç noktaya dokun.</li>
     <li><b>Ana Ekrana Ekle</b> seçeneğini bul. Varsa <b>Web Uygulaması Olarak Aç</b> seçeneğini aç.</li>
     <li><b>Ekle</b> düğmesine dokun.</li></ol>`;
-  const chrome = '<h3>Android</h3><p>Chrome’da sağ üstteki üç noktaya dokun. <b>Ana ekrana ekle</b> seçeneğini seç ve onayla.</p>';
+  const chrome = '<h3>Android</h3><p>Chrome’da adres çubuğunun yanındaki üç noktaya dokun. <b>Ana ekrana ekle</b> veya <b>Yükle ve kısayol oluştur</b> seçeneğini bul. Kısayol oluşturmayı ya da yüklemeyi onayla.</p>';
   pencere('Ana ekrana ekle', `<div class="simge"><img alt="" width="52" height="52" src="${new URL('../apple-touch-icon.png', import.meta.url)}"> Kitaplık</div>
-    ${android ? chrome + ios : ios + chrome}
+    ${telefon === 'android' ? chrome : telefon === 'ios' ? ios : ios + chrome}
     <a href="#/bolum/baslarken/b-rehberi-telefonunun-ana-ekranina-ekle">Telefonda adım adım göster ${ikon('sag')}</a>`);
 }
 
 function sayfaBul(adres) {
-  if (!adres) return;
-  return sayfalar.find((s) => s.dataset.adres === adres || s.dataset.adres.startsWith(adres + '/'));
+  return adresiBul(sayfalar, adres);
+}
+
+function ayraclar() {
+  return [...new Set((yerel(ayracAnahtari) || []).map(sayfaBul).filter(Boolean))].sort((a,b) => a.dataset.sayfa - b.dataset.sayfa);
 }
 
 function ayracDurumu() {
-  const varMi = (yerel(ayracAnahtari) || []).includes(sayfalar[simdiki]?.dataset.adres);
+  const varMi = ayraclar().includes(sayfalar[simdiki]);
   $('#ayrac').setAttribute('aria-pressed', String(varMi));
   $('#ayrac').setAttribute('aria-label', varMi ? 'Ayracı kaldır' : 'Bu sayfaya ayraç koy');
 }
 
 function sayfaDegisti(no) {
   simdiki = no;
-  aktifBolum = kitap.bolumler.find((b) => b.slug === sayfalar[no].closest('[data-bolum]')?.dataset.bolum);
+  const alan = sayfalar[no];
+  aktifBolum = kitap.bolumler.find((b) => b.slug === alan.closest('[data-bolum]')?.dataset.bolum);
   if (aktifBolum && ilerleme.son !== aktifBolum.slug) kaydet({ acildi: aktifBolum.slug });
-  const ad = sayfalar[no].getAttribute('aria-label');
+  if (aktifBolum && !ilerleme.okunan[aktifBolum.slug] && !alan.nextElementSibling) kaydet({ okundu: aktifBolum.slug });
+  const ad = alan.getAttribute('aria-label');
   document.title = ad + ' · ' + kitap.baslik;
-  ustBaslik.textContent = aktifBolum?.kisa || kitap.baslik;
-  $('#sayac').textContent = no ? `${no} / ${sayfalar.length - 1}` : 'Kapak';
+  ustBaslik.textContent = alan.matches('.kisa-baslik') || Number(alan.dataset.ilk) > 0 ? ad : aktifBolum?.kisa || kitap.baslik;
+  const toplam = sayfalar.length - 1;
+  $('#sayac').innerHTML = no ? `Sayfa <b>${no}</b> <span>/ ${toplam}</span>` : 'Kapak';
+  $('#sayac').setAttribute('aria-label', (no ? 'Sayfa ' + no + ', toplam ' + toplam : 'Kapak') + '. Sayfaya git veya ayraçları aç');
+  $('#sayfa-duyuru').textContent = no ? `${ad}, sayfa ${no}` : 'Kapak';
   $('#geri-sayfa').disabled = no === 0;
-  $('#ileri-sayfa').disabled = no === sayfalar.length - 1;
-  okumaCubugu.style.width = (100 * no / (sayfalar.length - 1)) + '%';
+  $('#ileri-sayfa').disabled = no === toplam;
+  okumaCubugu.style.width = (100 * no / toplam) + '%';
   $('#ayrac').hidden = no === 0;
+  if (!no) {
+    const devam = $('.devam-ipucu', alan);
+    const kayit = sayfaBul(konum?.adres);
+    devam.hidden = !kayit || kayit.matches('.on-kapak,.dizin');
+    if (!devam.hidden) devam.textContent = `Devam et · Sayfa ${kayit.dataset.sayfa}`;
+  }
   ayracDurumu();
 }
 
@@ -286,106 +306,165 @@ function konumGonder() {
   }
 }
 
-function oku() {
-  if (sahne.hidden || !sayfalar.length) return;
-  const ust = $('#ust').offsetHeight;
-  let sol = 0, sag = sayfalar.length - 1;
-  while (sol < sag) {
-    const orta = Math.ceil((sol + sag) / 2);
-    if (sayfalar[orta].getBoundingClientRect().top <= ust + innerHeight * .23) sol = orta;
-    else sag = orta - 1;
-  }
-  if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) sol = sayfalar.length - 1;
-  if (sol !== simdiki) sayfaDegisti(sol);
-  const sayfa = sayfalar[sol];
-  const rect = sayfa.getBoundingClientRect();
-  const oran = Math.max(0, Math.min(1, (ust - rect.top) / rect.height));
-  const adres = sayfa.dataset.adres;
-  const bag = location.hash !== adres && sayfaBul(location.hash);
-  if (bag && bag !== sayfa) {
-    history.replaceState(null, '', adres);
-  }
-  if (konum?.adres === adres && konum.sayfa === sol && konum.toplam === sayfalar.length - 1 && Math.abs(konum.oran - oran) < .001) return;
-  konum = { adres, sayfa: sol, toplam: sayfalar.length - 1, oran, zaman: Date.now() };
+function yerTut(sayfa, adres) {
+  // Kapağa veya dizine bakmak, kitabı okuduğun son yeri silmez.
+  if (sayfa.matches('.on-kapak, .dizin') && konum?.sayfa > 0 && !konum.adres.startsWith('#/icindekiler')) return;
+  const toplam = sayfalar.length - 1;
+  if (konum?.adres === adres && konum.sayfa === simdiki && konum.toplam === toplam) return;
+  konum = { adres, sayfa: simdiki, toplam, oran: 0, zaman: Date.now() };
   yerel(konumAnahtari, konum);
   clearTimeout(yedekle);
   yedekle = setTimeout(konumGonder, 750);
 }
 
-function yerlestir(alan, oran = 0) {
-  const rect = alan.getBoundingClientRect();
-  window.scrollTo(0, Math.round(scrollY + rect.top - $('#ust').offsetHeight + oran * rect.height));
-  oku();
+let cevrilen, gecis;
+function ceviriyiBitir() {
+  clearTimeout(gecis);
+  if (cevrilen) {
+    cevrilen.hidden = true;
+    cevrilen.inert = false;
+    cevrilen.classList.remove('eski-yaprak', 'kivril');
+    cevrilen = null;
+  }
+  sahne.querySelector('.yeni-yaprak')?.classList.remove('yeni-yaprak', 'geri-ac');
+}
+
+function yerlestir(alan, yon = 0, adres = alan.dataset.adres) {
+  ceviriyiBitir();
+  const eski = sayfalar[simdiki];
+  if (eski && eski !== alan) {
+    for (const v of $$('video', eski)) v.pause();
+    for (const d of $$('.ses[aria-pressed=true],.ekran__oynat[aria-pressed=true]', eski)) d.click();
+    if (yon && !azHareket) {
+      cevrilen = eski;
+      eski.inert = true;
+      eski.classList.add('eski-yaprak');
+      alan.classList.add('yeni-yaprak');
+      if (yon > 0) eski.classList.add('kivril');
+      else alan.classList.add('geri-ac');
+      gecis = setTimeout(ceviriyiBitir, 365);
+    } else eski.hidden = true;
+  }
+  if (eski !== alan) {
+    getSelection()?.removeAllRanges();
+    $('#secim').hidden = true;
+  }
+  alan.hidden = false;
+  sayfaDegisti(Number(alan.dataset.sayfa));
+  if (location.hash !== adres) history.replaceState(null, '', adres);
+  yerTut(alan, adres);
+}
+
+function yenidenDiz(zorla = false) {
+  if (!diz || sahne.hidden || $('dialog[open]')) return;
+  const yeni = [sahne.clientWidth, sahne.clientHeight, getComputedStyle(document.documentElement).fontSize].join('/');
+  if (!zorla && yeni === olcu) return;
+  olcu = yeni;
+  const once = sayfalar[simdiki];
+  const adres = once && sayfaBul(location.hash) === once ? location.hash : once?.dataset.adres;
+  ceviriyiBitir();
+  sayfalar = diz();
+  simdiki = -1;
+  if (adres) yerlestir(sayfaBul(adres) || sayfalar[0], 0, adres);
 }
 
 function cevir(yon) {
   const hedef = sayfalar[simdiki + yon];
-  if (!hedef || sahne.hidden || document.body.classList.contains('kilitli') || $('#pencere').open) return;
+  if (!hedef || sahne.hidden || document.body.classList.contains('kilitli') || $('dialog[open]')) return;
+  yerlestir(hedef, yon);
+  sahne.focus({ preventScroll: true });
+}
+
+function sayfaSec() {
+  const son = sayfalar.length - 1;
+  const isaretler = ayraclar();
+  const dugme = (s, ad, simge) => `<button type="button" class="yer-sec" data-yer="${s.dataset.sayfa}">
+    ${ikon(simge)}<span>${esc(ad)}</span><b>${s.dataset.sayfa || 0}</b>${ikon('sag')}</button>`;
+  const sonYer = sayfaBul(konum?.adres);
+  const ic = pencere('Sayfaya git', `<form class="sayfa-sec" novalidate>
+    <label for="numara">Sayfa numarası <span>1 – ${son}</span></label>
+    <div><input id="numara" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]*" enterkeyhint="go"
+      placeholder="Ör. 30" autocomplete="off" aria-describedby="numara-ad"><button type="submit">Git ${ikon('ok')}</button></div>
+    <output id="numara-ad" for="numara" aria-live="polite"></output></form>
+    ${sonYer && Number(sonYer.dataset.sayfa) !== simdiki ? dugme(sonYer, 'Kaldığım yer', 'kitap') : ''}
+    ${dugme(sayfalar[1], 'İçindekiler', 'liste')}
+    <h3>Ayraçlarım</h3>
+    ${isaretler.length ? isaretler.map(s => dugme(s, s.getAttribute('aria-label'), 'ayrac')).join('') :
+      `<p class="ayrac-ipucu">${ikon('ayrac')} Bir sayfayı saklamak için üstteki ayraç simgesine dokun.</p>`}`);
+  const girdi = $('input', ic);
+  const bilgi = $('output', ic);
   const goster = () => {
-    yerlestir(hedef);
+    const deger = girdi.value.trim();
+    const hedef = /^\d+$/.test(deger) && Number(deger) > 0 && sayfalar[Number(deger)];
+    girdi.setAttribute('aria-invalid', String(!!deger && !hedef));
+    bilgi.textContent = hedef ? hedef.getAttribute('aria-label') :
+      deger ? `1 ile ${son} arasında bir sayı yaz.` : simdiki ? `Şu an ${simdiki}. sayfadasın.` : 'Şu an kapaktasın.';
+    return hedef;
+  };
+  girdi.oninput = goster;
+  goster();
+  const git = (s, adres) => {
+    $('#pencere').close();
+    yerlestir(s, 0, adres);
     sahne.focus({ preventScroll: true });
   };
-  if (azHareket || !document.startViewTransition) return goster();
-  document.documentElement.dataset.yon = yon > 0 ? 'ileri' : 'geri';
-  const islem = document.startViewTransition(goster);
-  islem.finished.finally(() => { delete document.documentElement.dataset.yon; });
+  $('form', ic).onsubmit = (e) => {
+    e.preventDefault();
+    const hedef = goster();
+    if (hedef) return git(hedef);
+    girdi.select();
+    if (!girdi.value.trim()) bilgi.textContent = 'Önce sayfa numarasını yaz.';
+  };
+  for (const b of $$('[data-yer]', ic)) b.onclick = () => {
+    const sayfa = sayfalar[b.dataset.yer];
+    const adres = sayfa === sonYer ? konum.adres : (yerel(ayracAnahtari) || []).find(a => sayfaBul(a) === sayfa);
+    git(sayfa, adres);
+  };
+  if (matchMedia('(pointer: fine)').matches) girdi.focus();
 }
 
 function okumaTusu() {
-  $('#sayac').onclick = () => {
-    const ic = pencere('Sayfaya git', `<form method="dialog" class="sayfa-sec">
-      <output></output><input aria-label="Sayfa numarası" type="range" min="0" max="${sayfalar.length - 1}" value="${simdiki}">
-      <button type="submit">Sayfayı aç</button></form>`);
-    const aralik = $('input', ic);
-    const goster = () => {
-      const sayfa = sayfalar[aralik.value];
-      $('output', ic).textContent = (aralik.value === '0' ? '' : aralik.value + ' · ') + sayfa.getAttribute('aria-label');
-    };
-    aralik.oninput = goster;
-    goster();
-    $('form', ic).onsubmit = () => yerlestir(sayfalar[aralik.value]);
-  };
+  $('#sayac').onclick = sayfaSec;
   $('#geri-sayfa').onclick = () => cevir(-1);
   $('#ileri-sayfa').onclick = () => cevir(1);
   $('#ayrac').onclick = () => {
-    const liste = new Set(yerel(ayracAnahtari) || []);
-    const adres = sayfalar[simdiki].dataset.adres;
-    if (liste.has(adres)) liste.delete(adres);
-    else liste.add(adres);
-    yerel(ayracAnahtari, [...liste]);
+    const liste = yerel(ayracAnahtari) || [];
+    const alan = sayfalar[simdiki];
+    const eski = liste.filter(a => sayfaBul(a) !== alan);
+    const ekle = eski.length === liste.length;
+    if (ekle) eski.push(sayfaBul(location.hash) === alan ? location.hash : alan.dataset.adres);
+    yerel(ayracAnahtari, eski);
     ayracDurumu();
-    bildir(liste.has(adres) ? 'Ayraç eklendi. İçindekilerden bu sayfaya dönebilirsin.' : 'Ayraç kaldırıldı.');
+    bildir(!yerel(ayracAnahtari) ? 'Bu tarayıcı ayracı kaydedemedi.' :
+      ekle ? 'Ayraç eklendi. Bulmak için alttaki sayfa numarasına dokun.' : 'Ayraç kaldırıldı.');
   };
-  const engel = 'input,button,textarea,select,summary,video,[contenteditable],.tablo';
+  const engel = 'input,textarea,select,summary,video,[contenteditable],dialog,.tablo';
   document.addEventListener('keydown', (e) => {
-    if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest(engel)) return;
+    if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey || e.target.closest(engel) || !$('#ayar-paneli').hidden) return;
     if (e.key === 'ArrowRight') cevir(1);
     if (e.key === 'ArrowLeft') cevir(-1);
   });
   let ilk;
   sahne.addEventListener('touchstart', (e) => {
     ilk = e.touches.length === 1 && !e.target.closest(engel) ? e.touches[0] : null;
-    if (ilk && (ilk.clientX < 24 || ilk.clientX > innerWidth - 24)) ilk = null;
+    if (ilk && (ilk.clientX < 20 || ilk.clientX > innerWidth - 20)) ilk = null;
   }, { passive: true });
+  sahne.addEventListener('touchcancel', () => { ilk = null; });
   sahne.addEventListener('touchend', (e) => {
     if (!ilk || !getSelection().isCollapsed) return;
     const dx = e.changedTouches[0].clientX - ilk.clientX;
     const dy = e.changedTouches[0].clientY - ilk.clientY;
     ilk = null;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 2) cevir(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.6) cevir(dx < 0 ? 1 : -1);
   }, { passive: true });
-  let genislik = innerWidth;
-  window.addEventListener('resize', () => {
-    if (innerWidth === genislik) return;
-    genislik = innerWidth;
-    if (!sahne.hidden && simdiki >= 0) yerlestir(sayfalar[simdiki], konum?.oran || 0);
-  });
-  let bekliyor = false;
-  window.addEventListener('scroll', () => {
-    if (bekliyor || sahne.hidden) return;
-    bekliyor = true;
-    requestAnimationFrame(() => { bekliyor = false; oku(); });
-  }, { passive: true });
+  let bekle;
+  const olc = () => {
+    cancelAnimationFrame(bekle);
+    bekle = requestAnimationFrame(() => yenidenDiz());
+  };
+  window.addEventListener('resize', olc);
+  if (window.ResizeObserver) new ResizeObserver(olc).observe(sahne);
+  document.addEventListener('close', olc, true);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) konumGonder();
   });
@@ -401,7 +480,9 @@ function okumaTusu() {
 
 function kitaplikCiz() {
   document.title = 'Kitaplık';
-  const liste = raf.map((k) => k.id === kitapId ? { ...k, yer: konum } : k);
+  const sayfa = sayfaBul(konum?.adres);
+  const yer = sayfa && { sayfa: Number(sayfa.dataset.sayfa), toplam: sayfalar.length - 1 };
+  const liste = raf.map((k) => k.id === kitapId ? { ...k, yer } : k);
   ekler.innerHTML = rafCiz(liste, kitapId);
   const dugme = $('#raf-duzeni');
   const duzen = (liste) => {
@@ -432,19 +513,25 @@ function yonlendir() {
   const kitapAcik = !rafAcik && !video && !['#/yazilar', '#/sozluk'].includes(hash);
   const donus = !hash || hash === '#/' || hash === '#/devam';
   const ilkYer = konum?.adres || yerel(dersKaydi) || (ilerleme.son && '#/bolum/' + ilerleme.son);
-  const hedef = (donus ? sayfaBul(ilkYer) : sayfaBul(hash)) || sayfalar[0];
+  for (const d of $$('dialog[open]')) d.close();
+  const once = sayfalar[simdiki];
   sahne.hidden = !kitapAcik;
   ekler.hidden = kitapAcik;
   $('#sayfalama').hidden = !kitapAcik;
   $('#ekle').hidden = !rafAcik || matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   $('.ust__ana').hidden = rafAcik;
   document.body.dataset.gorunum = kitapAcik ? 'kitap' : rafAcik ? 'kitaplik' : 'arac';
-  simdiki = -1;
   if (kitapAcik) {
+    yenidenDiz();
+    const adres = donus ? ilkYer : hash;
+    const hedef = sayfaBul(adres) || sayfalar[0];
     sahne.focus({ preventScroll: true });
-    const oran = donus && konum?.adres === hedef.dataset.adres ? konum.oran : 0;
-    yerlestir(hedef, oran);
+    const yer = adres?.includes('~') && sayfaBul(adres) === hedef ? adres : hedef.dataset.adres;
+    yerlestir(hedef, 0, yer);
   } else {
+    ceviriyiBitir();
+    if (once) once.hidden = true;
+    simdiki = -1;
     konumGonder();
     for (const v of $$('video', sahne)) v.pause();
     for (const d of $$('.ses[aria-pressed=true],.ekran__oynat[aria-pressed=true]', sahne)) d.click();
@@ -472,6 +559,7 @@ function yazilarCiz() {
   okumaCubugu.style.width = '0';
   const sablon = document.createElement('template');
   const gruplar = kitap.bolumler
+    .filter((b) => b.slug !== 'baslarken')
     .map((b) => {
       sablon.innerHTML = b.html;
       const yazilar = $$('.komut', sablon.content);
@@ -530,11 +618,12 @@ function icindekileriCiz() {
 </a></li>`;
     })
     .join('');
-  const ayraclar = (yerel(ayracAnahtari) || []).map(sayfaBul).filter(Boolean).sort((a, b) => a.dataset.sayfa - b.dataset.sayfa);
+  const isaretler = ayraclar();
   $('#icindekiler').innerHTML = `<a class="cek-ana" href="#/kitaplik">${ikon('kitaplik')}Kitaplık</a>
 <a class="cek-ana" href="#/kapak">${ikon('kitap')}Kapak</a>
+<a class="cek-ana" href="#/icindekiler">${ikon('liste')}İçindekiler</a>
 <a class="cek-ana" href="#/on-soz">${ikon('yazilar')}Ön söz</a>
-${ayraclar.map((s) => `<a class="cek-ana" href="${s.dataset.adres}">${ikon('ayrac')}${s.dataset.sayfa} · ${esc(s.getAttribute('aria-label'))}</a>`).join('')}
+${isaretler.map((s) => `<a class="cek-ana" href="${s.dataset.adres}">${ikon('ayrac')}${s.dataset.sayfa} · ${esc(s.getAttribute('aria-label'))}</a>`).join('')}
 <a class="cek-ana" href="#/notlar">${ikon('kalem')}Notlarım ve vurgularım</a>
 <ol class="cek-liste">${satirlar}</ol>
 <p class="cekmece__ara-baslik">Araçlar</p>
@@ -574,7 +663,7 @@ function etkilesimleriBagla() {
     kaydet({ gorev: { id: kutu.dataset.gorev, deger: kutu.checked } });
     for (const diger of $$(`input[data-gorev="${kutu.dataset.gorev}"]`, sahne)) {
       diger.checked = kutu.checked;
-      const grup = diger.closest('.gorevler');
+      const grup = diger.closest('.gorevler__liste')?.closest('article')?.querySelector('.gorevler');
       if (grup) defteriGuncelle(grup);
     }
     icindekileriCiz();
@@ -626,7 +715,7 @@ function etkilesimleriBagla() {
 }
 
 function defteriGuncelle(grup) {
-  const kutular = $$('input[data-gorev]', grup);
+  const kutular = $$('.gorevler__liste input[data-gorev]', grup.closest('article'));
   const yapilan = kutular.filter((k) => k.checked).length;
   const bitti = yapilan === kutular.length;
   const sayac = `${yapilan}/${kutular.length}`;
@@ -640,13 +729,8 @@ function anketiGoster(anket, secim, animasyon) {
   const yanit = $('.anket__yanit', anket);
   const sablon = $(`template[data-yanit="${secim}"]`, anket);
   const metin = sablon ? sablon.innerHTML.trim() : '';
-  yanit.innerHTML = metin ? `<p class="anket__yanit-etiket">Sana önerimiz</p><p>${metin}</p>` : '';
-  yanit.hidden = !metin;
-  if (animasyon && metin) {
-    yanit.classList.remove('belir');
-    void yanit.offsetWidth;
-    yanit.classList.add('belir');
-  }
+  yanit.hidden = true;
+  if (animasyon && metin) pencere('Önerimiz', `<p>${metin}</p>`);
 }
 
 const ipuclari = {
@@ -669,6 +753,7 @@ function gonderilecekMetniYenile(komut) {
 
 function bosluklariHazirla(kok) {
   for (const komut of $$('.komut', kok)) {
+    if (komut.closest('[data-bolum="baslarken"]')) continue;
     const kaynak = $('.komut__metin', komut);
     kaynak.hidden = true;
     const alan = $('.komut__not', komut);
@@ -743,7 +828,7 @@ async function komutuKopyala(dugme, ac = false, paylas = false) {
 
 let bildirimZamani;
 function bildir(mesaj) {
-  const kutu = $('#bildirim');
+  const kutu = $('dialog[open] .calisma-bilgi') || $('#bildirim');
   kutu.textContent = mesaj;
   kutu.classList.add('gorunur');
   clearTimeout(bildirimZamani);
@@ -828,6 +913,27 @@ function ekranTuruKur(fig) {
   sabit.className = 'ekran-sabit';
   sabit.append($('.ekran__telefon', fig), $('.ekran__kontrol', fig));
   fig.prepend(sabit);
+  // Büyütürken aynı çizimi ve adım düğmelerini kullan. Kişiselleştirilmiş
+  // fotoğraf, vurgunun yeri ve okurun geldiği adım değişmez.
+  const telefon = $('.ekran__telefon', fig);
+  const cam = $('.ekran__cam', telefon);
+  const kontrol = $('.ekran__kontrol', sabit);
+  telefon.insertAdjacentHTML('beforeend', `<button type="button" class="cizimi-buyut" aria-label="Örnek ekranı büyüt" aria-haspopup="dialog">${ikon('ara')}</button>`);
+  const mercek = document.createElement('dialog');
+  mercek.className = 'mercek';
+  mercek.setAttribute('aria-label', svg.getAttribute('aria-label') || 'Örnek ekran');
+  mercek.innerHTML = `<button type="button" class="mercek-kapat">${ikon('sol')} Kitaba dön</button><div class="mercek-cizim"></div>`;
+  fig.append(mercek);
+  $('.cizimi-buyut', telefon).onclick = () => {
+    $('.mercek-cizim', mercek).append(cam);
+    mercek.append(kontrol);
+    mercek.showModal();
+  };
+  $('.mercek-kapat', mercek).onclick = () => mercek.close();
+  mercek.addEventListener('close', () => {
+    telefon.prepend(cam);
+    sabit.append(kontrol);
+  });
   const sahneler = $$('[data-sahne]', svg);
   fig.classList.add('hazir');
 
@@ -856,8 +962,6 @@ function ekranTuruKur(fig) {
     rozet.setAttribute('transform', `translate(${rx} ${ry})`);
   };
 
-  const dar = matchMedia('(max-width: 38rem) and (min-height: 560px)');
-  let elleSecilenY;
   const git = (n, kullanici) => {
     aktif = (n + toplam) % toplam;
     const hedef = svg.querySelector(`[data-adim="${aktif + 1}"]`);
@@ -896,15 +1000,7 @@ function ekranTuruKur(fig) {
     onceki.disabled = aktif === 0;
     sonraki.textContent = aktif === toplam - 1 ? 'Başa dön' : 'İleri →';
     sonraki.setAttribute('aria-label', aktif === toplam - 1 ? 'Başa dön' : 'Sonraki adım');
-    if ((kullanici || oynuyor) && dar.matches) {
-      const satir = adimlar[aktif].getBoundingClientRect();
-      const pay = $('#ust').offsetHeight + sabit.offsetHeight + 20;
-      if (satir.top < pay || satir.bottom > innerHeight - 65) window.scrollBy(0, satir.top - pay);
-    }
-    if (kullanici) {
-      elleSecilenY = scrollY;
-      yerel(adimAnahtari, aktif);
-    }
+    if (kullanici) yerel(adimAnahtari, aktif);
     if (kullanici) durdur();
     else planla();
   };
@@ -943,25 +1039,10 @@ function ekranTuruKur(fig) {
   oynatmaDugmesi();
   const kayit = yerel(adimAnahtari);
   git(Number.isInteger(kayit) && kayit >= 0 && kayit < toplam ? kayit : 0, false);
-  // Yalnız görünür örnekler kaydırmayı izler. Telefon okunan adımı gösterir.
-  const izle = () => {
-    if (!gorunur || oynuyor || Math.abs(scrollY - elleSecilenY) < 20) return;
-    const konum = $('#ust').offsetHeight + (dar.matches ? sabit.offsetHeight + 48 : 125);
-    if (adimlar[0].getBoundingClientRect().top > konum + 48) return;
-    let no = 0;
-    while (no + 1 < toplam && adimlar[no + 1].getBoundingClientRect().top <= konum) no++;
-    if (no !== aktif) git(no, false);
-  };
   if ('IntersectionObserver' in window) {
     const gozlemci = new IntersectionObserver(([kayit]) => {
       gorunur = kayit.isIntersecting;
-      if (gorunur) {
-        window.addEventListener('scroll', izle, { passive: true });
-        izle();
-      } else {
-        window.removeEventListener('scroll', izle);
-        durdur();
-      }
+      if (!gorunur) durdur();
       planla();
     });
     gozlemci.observe(fig);
@@ -983,7 +1064,7 @@ function ayarlariBagla() {
     dugme.setAttribute('aria-expanded', String(ac));
   });
   document.addEventListener('click', (e) => {
-    if (!panel.hidden && !panel.contains(e.target) && !dugme.contains(e.target)) kapat();
+    if (!panel.hidden && !panel.contains(e.target) && !dugme.contains(e.target) && !e.target.closest('[data-is="ayar"]')) kapat();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !panel.hidden) kapat();
@@ -997,10 +1078,8 @@ function ayarlariBagla() {
     } catch {
       /* gizli sekmede localStorage kapalı olabilir; ayar bu oturumla sınırlı kalır */
     }
-    const once = sayfalar[simdiki];
-    const oran = konum?.oran || 0;
     ayarlariUygula(olcek?.dataset.olcek, tema?.dataset.tema);
-    if (once) yerlestir(once, oran);
+    if (olcek) yenidenDiz(true);
   });
   ayarlariUygula();
 }
@@ -1013,7 +1092,7 @@ function ayarlariUygula(olcekSecimi, temaSecimi) {
   kok.dataset.tema = tema;
   for (const b of $$('[data-olcek]')) b.setAttribute('aria-pressed', String(b.dataset.olcek === olcek));
   for (const b of $$('button[data-tema]')) b.setAttribute('aria-pressed', String(b.dataset.tema === tema));
-  $('meta[name="theme-color"]').setAttribute('content', tema === 'gece' ? '#000000' : tema === 'kagit' ? '#f8f1df' : '#ffffff');
+  $('meta[name="theme-color"]').setAttribute('content', tema === 'gece' ? '#000000' : tema === 'kagit' ? '#faf7ee' : '#ffffff');
 }
 
 function cekmeceyiBagla() {

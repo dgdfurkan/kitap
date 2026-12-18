@@ -2,7 +2,7 @@ import { esc } from './atolye.js?v=2';
 import { etiket, ikon } from './cizimler.js?v=2';
 
 const girisler = {
-  baslarken: 'Bugün ne yapmak istiyorsun?',
+  baslarken: 'Sayfayı nasıl çevireceksin?',
   'yapay-zeka': 'Dükkan bilgilerini gir',
   icerik: 'İlk çekimin',
   video: '8 saniyelik bir örnek',
@@ -12,12 +12,40 @@ const girisler = {
   plan: 'Bu ay neler yapacaksın?',
 };
 
-export function kisayol(simge, baslik, adres, ipucu = '') {
-  return `<a class="kisayol" href="${adres}">${ikon(simge)}
-    <span>${esc(baslik)}${ipucu ? `<small>${esc(ipucu)}</small>` : ''}</span>${ikon('sag')}</a>`;
+function kitapKullanimi(kok) {
+  const giris = kok.querySelector('[data-baslangic]');
+  if (!giris) return;
+  giris.outerHTML = `<div class="cevirim-resmi" aria-hidden="true">
+    <svg viewBox="0 0 260 116" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M32 18q52-15 98 2 46-17 98-2v83q-53-11-98 3-45-14-98-3Z" fill="var(--yuzey-2)"/>
+      <path d="M37 13Q85 0 130 20q45-20 93-7v82q-44-12-93 9-49-21-93-9Z M130 20v84" fill="var(--yuzey)"/>
+      <path d="M53 33q24-5 49 2M53 46q28-5 60 4M53 59q28-5 60 4M53 72q21-4 37 0M149 36q29-8 57-3M149 49q30-8 57-3M149 62q19-5 40-5" opacity=".36"/>
+      <path d="M180 11v31l9-7 9 7V10" stroke="none" fill="var(--ozel)"/>
+      <g class="kivrilan"><path d="M130 20q45-20 93-7v64l-20 15q-36-3-73 12Z" fill="var(--yuzey)"/>
+        <path d="M203 92l2-17 18 2Z" fill="var(--yuzey-3)"/>
+        <path d="M149 36q29-8 57-3M149 49q30-8 57-3M149 62q19-5 40-5" opacity=".4"/></g>
+      <path d="M169 75Q132 60 88 75m9-14L87 75l16 5" stroke="var(--ozel)" stroke-width="3"/>
+    </svg></div>
+    <p>Parmağını sayfanın ortasından <strong>sola sürükle.</strong> Geri dönmek için sağa sürükle. Alttaki okları da kullanabilirsin.</p>
+    <div class="telefon-sec"><strong>Telefonun hangisi?</strong>
+      <div role="group" aria-label="Telefon türü">
+      <button type="button" data-telefon="ios">iPhone</button>
+      <button type="button" data-telefon="android">Android</button></div>
+      <small>Samsung, Xiaomi veya Oppo kullanıyorsan Android’i seç.</small>
+    </div>
+    <p class="ince-not">Örnek telefondaki <b class="mavi-isaret">mavi işarete</b> bak. Kendi telefonunda aynı yere dokun. Kitaba dönüp <b>İleri</b> düğmesiyle bir sonraki adımı gör.</p>`;
+  const kullanim = kok.querySelector('[data-kullanim]');
+  const bilgi = (simge, metin) => `<div class="tarif"><span aria-hidden="true">${simge}</span><p>${metin}</p></div>`;
+  kullanim.outerHTML = [
+    bilgi(ikon('ayrac'), '<b>Ayraç koy.</b> Üstteki ayraç simgesine dokun. İçi dolunca bu sayfa kaydedilir.'),
+    bilgi('30', '<b>Sayfayı bul.</b> Alttaki numaraya dokun. Ayracını seç ya da 30 yazıp <b>Git</b> düğmesine dokun.'),
+    bilgi(ikon('kitaplik'), '<b>Kaldığın yerden devam et.</b> Kitaplıkta kapağa dokun. Son okuduğun sayfa açılır.'),
+    bilgi('Aa', '<b>Yazıyı büyüt.</b> Üstteki <b>Aa</b> düğmesine dokun. Rahat okuduğun boyu seç.'),
+    bilgi(ikon('tik'), '<b>Yaptığın işi işaretle.</b> İşin yanındaki boş kutuya dokun. İlk denemeyi şimdi yap.'),
+  ].join('');
 }
 
-// Her başlığı kaydırarak okunabilen ayrı bir sayfaya dönüştür.
+// Konu adresi değişmez. Bir konunun kaç yaprak tutacağını ekran ölçüsü belirler.
 export function derslereAyir(kok, slug) {
   const elemanlar = [...kok.children];
   const konular = [];
@@ -48,14 +76,7 @@ export function derslereAyir(kok, slug) {
   if (menu) konular[0].alan.prepend(menu);
   // İlk başlıktan önce gelen açıklamayı da kitabın içinde tut.
   if (konular.length) konular[0].alan.prepend(...kok.querySelectorAll(':scope > :not(.ders-panel)'));
-  const baslangic = kok.querySelector('[data-baslangic]');
-  if (baslangic) {
-    baslangic.innerHTML = `<div class="ilk-secim">
-      ${kisayol('dukkan', 'Dükkanımı tanıtacağım', '#/bolum/yapay-zeka', 'Ad, adres ve çalışma saatleri')}
-      ${kisayol('profil', 'Instagram hesabımı hazırlayacağım', '#/bolum/instagram', 'Hesap açma ve profil düzenleme')}
-      ${kisayol('kamera', 'Video çekeceğim', '#/bolum/icerik', 'Çekimden paylaşıma')}
-    </div>`;
-  }
+  kitapKullanimi(kok);
   const alternatif = konular.find((k) => k.id === 'b-kisisel-hesabim-var');
   const dersler = konular.filter((k) => k !== alternatif && k.id !== 'defter');
   const takvim = kok.querySelector('[data-takvim]');

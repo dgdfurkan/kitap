@@ -452,7 +452,7 @@ async function handle(req, res) {
         if (book.chapterSlugs.has(patch.okundu)) progress.okunan[patch.okundu] ??= Date.now();
         if (patch.yer) {
           const { adres, sayfa, toplam, oran } = patch.yer;
-          if (typeof adres === 'string' && /^#\/(?:kapak|on-soz|icindekiler|son|bolum\/[\w-]+\/[\w-]+)$/.test(adres)
+          if (typeof adres === 'string' && /^#\/(?:kapak|on-soz|icindekiler|son|bolum\/[\w-]+\/[\w-]+)(?:~\d{1,4})?$/.test(adres)
             && Number.isInteger(sayfa) && Number.isInteger(toplam) && sayfa >= 0 && sayfa <= toplam && toplam <= 10000
             && Number.isFinite(oran) && oran >= 0 && oran <= 1) {
             progress.yer = { adres, sayfa, toplam, oran, zaman: Date.now() };

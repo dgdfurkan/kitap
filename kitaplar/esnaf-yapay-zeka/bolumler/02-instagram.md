@@ -10,7 +10,15 @@ ozet: Hesabın varsa profilinden başla. İlk kez hesap açacaksan her adımı t
 
 ## 1. Hesabı aç
 
-Instagram’ı **App Store** veya **Play Store**’dan indirip aç.
+:::cihaz tur="ios"
+**App Store**’u aç. Arama bölümüne **Instagram** yaz. Uygulamayı indirip aç.
+:::
+
+:::cihaz tur="android"
+**Play Store**’u aç. Arama bölümüne **Instagram** yaz. [[Yükle]] düğmesine, ardından [[Aç]] düğmesine dokun.
+:::
+
+Dükkanının hesabı zaten varsa [kullanıcı adını kontrol et](#/bolum/instagram/b-2-kullanici-adini-sec). Kişisel hesabın varsa [dükkan için ikinci bir hesap açabilirsin](#/bolum/instagram/b-kisisel-hesabim-var).
 
 :::ekran kaynak="hesap-ac.svg" baslik="İlk Instagram hesabını aç"
 - [[Yeni hesap oluştur]] seçeneğine dokun. Bazı telefonlarda [[Kaydol]] yazar.

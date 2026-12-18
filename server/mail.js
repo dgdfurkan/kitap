@@ -21,7 +21,7 @@ export function composeAccessMail({ config, reader, password, loginUrl, bookTitl
 <p style="color:#974329;font-size:14px">${esc(config.brand)}</p>
 <h1 style="font:700 34px/1.17 Georgia,serif">Kitabın hazır.</h1>
 <p>Merhaba ${esc(name)},</p>
-<p><b>${esc(bookTitle)}</b> kitaplığına eklendi. Kapağı açıp sayfaları aşağı kaydırarak okumaya başlayabilirsin.</p>
+<p><b>${esc(bookTitle)}</b> kitaplığına eklendi. Kapağa dokun. Sayfayı çevirmek için parmağını sola sürükle veya sağ oka dokun.</p>
 <p style="margin:28px 0"><a href="${esc(loginUrl)}" style="display:inline-block;padding:14px 28px;background:#154644;color:#fff;text-decoration:none;font-weight:bold;border-radius:8px">Kitabımı aç</a></p>
 <p style="font-size:15px;color:#565349">${help}</p>
 <p style="border-top:1px solid #decdb5;padding-top:20px;font-size:15px">${backup}</p>

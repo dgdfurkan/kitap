@@ -85,6 +85,18 @@ Cümleni kısalt. Arka plan müziğini kaldır. Yine istediğin gibi olmadıysa 
 
 ## Rehberi kullanırken
 
+### Kaldığım sayfayı nasıl bulurum?
+
+Kitaplığı aç ve kitabının kapağına dokun. Belli bir sayfaya dönmek için alttaki numaraya dokun. Sayıyı yaz ve [[Git]] düğmesine dokun.
+
+### Bir yere ayraç koydum
+
+Alttaki sayfa numarasına dokun. **Ayraçlarım** bölümünden işaretlediğin sayfayı aç. Ayracı kaldırmak için üstteki dolu ayraç simgesine yeniden dokun.
+
+### Yazıyı büyütünce sayfa numarası değişti
+
+Yazı büyüyünce aynı sayfaya daha az satır sığar. Kitap, yerini bulabilmen için kaldığın metni ve ayraçlarını takip eder.
+
 ### Telefonumu değiştirdim
 
 Demoda işaretlediğin adımlar ve dükkan bilgilerin kullandığın tarayıcıda saklanır. Şifreli sürümde görevler ve anketler hesabına bağlıdır. Dükkan bilgilerini yeni cihazda tekrar girmen gerekir.

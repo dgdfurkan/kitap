@@ -68,6 +68,15 @@
         "Kitabı baştan sona kaydırarak okuyabilir veya tek tek sayfa çevirebilirsin.",
         "Önemli satırları işaretleyebilir, not alabilir ve kitaplığından kaldığın sayfaya dönebilirsin."
       ]
+    },
+    {
+      "no": "2.1",
+      "ad": "Sayfa sayfa",
+      "tarih": "2026-12-18",
+      "notlar": [
+        "Kitabın başında sayfaları nasıl çevireceğini ve ayraç koymayı öğrenebilirsin.",
+        "Metin, ekranına ve yazı boyutuna göre sayfalara ayrılır. Alttaki numaraya dokunarak istediğin sayfayı açabilirsin."
+      ]
     }
   ],
   "siradaki": {

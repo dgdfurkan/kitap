@@ -1,5 +1,5 @@
 import { esc, geminiAdresi } from './atolye.js?v=2';
-import { derslereAyir } from './dersler.js?v=2';
+import { derslereAyir } from './dersler.js?v=2.1';
 import { ikon } from './cizimler.js?v=2';
 
 // Görevleri bölümün sırasına göre değil, değişmeyen konu kimliğine göre yerleştir.
@@ -117,11 +117,31 @@ export function rafCiz(liste, kitapId) {
 }
 
 const onSoz = `<h2>Ön söz</h2>
-  <p>Sabah kepengi kaldırdın. Daha çayın soğumadan ilk müşteri kapıdan başını uzattı. “Usta, bugün ne var?”</p>
-  <p>Dükkanda bu soruyu cevaplamak kolay. Tepsiyi gösterirsin, kumaşı eline alırsın ya da az önce bitirdiğin işi anlatırsın. Peki ya o soruyu soracak kişi sokağından hiç geçmediyse?</p>
-  <p>Bu kitapta, ona da işini göstermenin yollarını birlikte deneyeceğiz. Bir fotoğraf, birkaç saniyelik bir çekim ve kendi ağzından bir cümleyle başlayacağız.</p>
-  <p>Telefonunu eline al. Bugün bir işini kolaylaştırsak yeter. Kalanına yarın devam ederiz.</p>
+  <p>Her sabah aynı sokaktan geçen biri seni tanır. Fırından ekmeğin ne zaman çıktığını da bilir, terzinin kaçta kapattığını da. Peki ya mahalleye dün taşınan biri seni nasıl bulacak?</p>
+  <p>Bu kitabı, o komşunun da dükkanından haberi olsun diye yazdık. Kapının bir fotoğrafı, açık olduğun saatler ve işini gösteren kısa bir video ona yol gösterebilir.</p>
+  <p>İlk gün dükkanını birkaç cümleyle anlatacaksın. Ardından adresini ve çalışma saatlerini Instagram profiline ekleyeceğiz.</p>
+  <p>Bir konuyu beş dakikada okuyabilirsin. Asıl vakti denemeye ayır. Bir işi bitirince kitabı kapat, yarın kaldığın yerden devam et.</p>
   <p class="imza">İşin rast gitsin.</p>`;
+
+const aralar = {
+  baslarken: ['Artık hazırsın.', 'İlk işin, dükkanını seni hiç tanımayan birine anlatmak.'],
+  'yapay-zeka': ['İkinci günün sonu', 'Yarın bir müşteri gibi kendi Instagram hesabına bakacaksın.'],
+  instagram: ['Profiline bir de dışarıdan bak.', 'Bir yakınına göster. Dükkanının nerede olduğunu hemen bulabildi mi?'],
+  icerik: ['Bugünlük bu kadar.', 'İlk çekimini sakla. Yarın aynı görüntüye kendi sesini eklemeyi dene.'],
+  video: ['Sesi bir kez daha dinle.', 'Söylediğin cümleyi dükkanda da böyle söyler miydin?'],
+  musteri: ['Bir soruyu not et.', 'Bugün en çok hangi soruyu duydun? Yarın paylaşımında onu cevapla.'],
+  buyut: ['Defterini kapatabilirsin.', 'Gelecek hafta aynı gün, kaç kişinin sana yazdığına tekrar bak.'],
+  reklam: ['Acele etme.', 'Para harcamadan önce bir paylaşım daha dene. Sonuçlarını not al.'],
+  plan: ['Bir ayın sonunda', 'En çok işine yarayan alışkanlığı seç. Gelecek ay onu sürdür.'],
+  sorular: ['Son bir sayfa', 'Sık döneceğin bir yer varsa ayracını koy.'],
+};
+
+function mola([baslik, metin]) {
+  return `<div class="mola-metni"><svg viewBox="0 0 116 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M1 16h41c8 0 12 7 16 12 4-5 8-12 16-12h41M58 28V4m0 15c0-10-8-13-17-13 4 8 9 13 17 13 8 0 13-5 17-13-9 0-17 3-17 13Z"/>
+    <path d="m58 1 3 4-3 4-3-4Z" fill="currentColor"/></svg>
+    <h2>${esc(baslik)}</h2><p>${esc(metin)}</p></div>`;
+}
 
 export function dizinSatiri(adres, baslik, no) {
   return `<a href="${esc(adres)}"><span>${esc(baslik)}</span><i></i><b>${no}</b></a>`;
@@ -129,8 +149,9 @@ export function dizinSatiri(adres, baslik, no) {
 
 export function sayfalariDiz(sahne, kitap) {
   sahne.innerHTML = `<section class="on-kapak" data-adres="#/kapak" data-sayfa="0" aria-label="Kapak">
-      <h1><a href="#/on-soz" aria-label="${esc(kitap.baslik)} kitabını aç">${cilt(kitap)}</a></h1>
-      <a class="oku-ipucu" href="#/on-soz">Okumak için aşağı kaydır ${ikon('alt')}</a>
+      <h1><a href="#/icindekiler" aria-label="${esc(kitap.baslik)} kitabını aç">${cilt(kitap)}</a></h1>
+      <div class="kapak-baglari"><a class="oku-ipucu" href="#/icindekiler">Kitabı aç ${ikon('ok')}</a>
+        <a class="devam-ipucu" href="#/devam" hidden></a></div>
     </section>`;
   const sayfalar = [sahne.firstElementChild];
   const sayfala = (alan, adres, baslik, ust) => {
@@ -152,9 +173,9 @@ export function sayfalariDiz(sahne, kitap) {
     sayfala(alan, adres, ad, kitap.baslik);
     return alan;
   };
+  const dizin = ekle('#/icindekiler', 'İçindekiler', 'dizin', '<h2>İçindekiler</h2>');
   ekle('#/on-soz', 'Ön söz', 'on-soz', onSoz);
-  const dizin = ekle('#/icindekiler', 'İçindekiler', 'dizin', '<h2>İçindekiler</h2><nav aria-label="Kitabın bölümleri"></nav>');
-  let satirlar = dizinSatiri('#/on-soz', 'Ön söz', 1);
+  let satirlar = dizinSatiri('#/on-soz', 'Ön söz', 2);
   for (const b of kitap.bolumler) {
     const bolum = document.createElement('article');
     bolum.dataset.bolum = b.slug;
@@ -165,13 +186,27 @@ export function sayfalariDiz(sahne, kitap) {
     satirlar += dizinSatiri('#/bolum/' + b.slug, b.kisa, sayfalar.length);
     for (const { id, baslik, alan } of konular) {
       if (id !== 'defter') alan.insertAdjacentHTML('afterbegin', `<h2>${esc(baslik)}</h2>`);
-      sayfala(alan, `#/bolum/${b.slug}/${id}`, baslik, `${b.etiket} · ${b.kisa}`);
+      if (b.slug === 'baslarken' && (id === 'giris' || id === 'b-rehberi-nasil-kullanacaksin')) {
+        alan.classList.add('tanitim');
+        if (id !== 'giris') alan.querySelector('h2').textContent = 'Kaldığın yeri bul';
+      }
+      if (id === 'b-rehberi-telefonunun-ana-ekranina-ekle') alan.querySelector('h2').textContent = 'Kitabı ana ekrana ekle';
+      sayfala(alan, `#/bolum/${b.slug}/${id}`, alan.querySelector('h2')?.textContent || baslik, `${b.etiket} · ${b.kisa}`);
+      if (b.slug === 'yapay-zeka' && id === 'giris') {
+        const son = document.createElement('section');
+        son.className = 'mola';
+        son.innerHTML = mola(['Birinci günün sonu', 'Dükkan bilgilerini kaydettiysen bugünlük bu kadar. Yarın bu bilgilerle ilk yazını hazırlayacaksın.']);
+        alan.after(son);
+        sayfala(son, '#/bolum/yapay-zeka/ilk-gun', 'Birinci günün sonu', b.kisa);
+      }
     }
     isleriYerlestir(bolum, konular);
     sahne.append(bolum);
+    const ara = aralar[b.slug];
+    if (ara) ekle('#/bolum/' + b.slug + '/ara', ara[0], 'mola', mola(ara));
   }
   satirlar += dizinSatiri('#/son', 'Son söz', sayfalar.length);
-  dizin.querySelector('nav').innerHTML = satirlar;
+  dizin.insertAdjacentHTML('beforeend', satirlar);
   ekle('#/son', 'Son söz', 'on-soz son-soz', `<h2>Son söz</h2>
     <p>Bir gün müşterin kapıdan girip “Dün paylaştığın üründen kaldı mı?” diye sorduğunda, o paylaşımı bir kenara not et. Bir sonraki çekimin için iyi bir ipucun var.</p>
     <p>Haftaya yine bir müşterinin sorusunu seç. Cevabını işinin başında, her zamanki gibi anlat.</p>

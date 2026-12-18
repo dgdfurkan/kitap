@@ -1,12 +1,12 @@
 # Esnaf Rehberi
 
-Esnafın Yapay Zeka Rehberi, kapaktan son söze kadar aşağı kaydırarak okunabilen etkileşimli bir e-kitap. İçindekilerden bir bölüme geçebilir, sayfaları yana kaydırabilir veya alttaki sayfa numarasına dokunarak istediğin sayfayı açabilirsin. Kitaplık, kitabın kapağını ve kaldığın yeri gösterir.
+Esnafın Yapay Zeka Rehberi, sayfaları sağa ve sola çevrilen etkileşimli bir e-kitap. Sayfa çevirmek için parmağını yana sürükle, alttaki oklara dokun veya klavyedeki yön tuşlarını kullan. Alttaki numaraya dokunarak bir sayı yazabilir ya da ayraçlarını açabilirsin.
 
 ## Canlı demo
 
 [Kapağı aç](https://dgdfurkan.github.io/kitap/oku/#/kapak) · [Kitaplığa git](https://dgdfurkan.github.io/kitap/oku/#/kitaplik) · [Tanıtım sayfası](https://dgdfurkan.github.io/kitap/)
 
-Kapaktan sonra ön söz, içindekiler, 10 bölüm ve son söz gelir. Bir konu kendi sayfasında başlar. Yazıyı büyütünce sayfadaki metin aşağı doğru uzar. 39 işi hem anlatımın hemen altında hem bölüm sonundaki defterde işaretleyebilirsin. Defterdeki sayfa numarası ilgili konuya götürür.
+Kapaktan sonra içindekiler, ön söz, kullanım örnekleri, uygulamalı bölümler ve son söz gelir. Yazı boyutu veya ekran değiştiğinde metin yeniden sayfalara ayrılır. Okuma konumu ve ayraçlar metin parçalarına bağlıdır. 39 işi anlatımın hemen yanında ve bölüm sonundaki defterde işaretleyebilirsin. Defterdeki sayfa numarası ilgili konuya götürür. [Kaldığın yeri aç](https://dgdfurkan.github.io/kitap/oku/#/devam).
 
 Kitaplıkta **Ana ekrana ekle** düğmesine dokun. Telefonun destekliyorsa kurulum penceresi açılır. Diğer durumlarda cihazına uygun adımları görürsün. Ana ekran simgesi kitaplığı açar. İnternet bağlantısı gerekir.
 

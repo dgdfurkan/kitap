@@ -304,20 +304,19 @@ def kitaplik_simgesi(x, y, boy):
 
 def rehber_sayfasi():
     return ''.join([
-        r(0, 36, W, 462, '#f8f1df'),
+        r(0, 36, W, 462, '#faf7ee'), ikon('kaydet', 185, 52, 19, INK),
         t(15, 66, '‹  Kitaplık', 13, INK, 700), t(223, 66, 'Aa', 16, INK, 600), ikon('menu', 258, 50, 22, INK),
         r(0, 80, W, 1, '#dacfb9'), r(0, 80, 24, 1, '#a83e21'),
         t(150, 114, 'Esnafın Yapay Zeka Rehberi', 11.5, '#6a6254', 500, 'middle'),
-        t(22, 178, 'Ön söz', 26, INK, 800),
-        t(22, 220, 'Sabah kepengi kaldırdın. Daha', 16, INK),
-        t(22, 246, 'çayın soğumadan ilk müşteri', 16, INK),
-        t(22, 272, 'kapıdan başını uzattı.', 16, INK),
-        t(22, 298, '“Usta, bugün ne var?”', 16, INK),
-        t(22, 344, 'Dükkanda bu soruyu cevaplamak', 15, INK),
-        t(22, 370, 'kolay. Tepsiyi gösterirsin, kumaşı', 15, INK),
-        t(22, 396, 'eline alırsın ya da az önce', 15, INK),
-        t(22, 422, 'bitirdiğin işi anlatırsın.', 15, INK),
-        t(150, 475, '1', 14, INK2, 500, 'middle'),
+        t(22, 165, 'Ön söz', 26, INK, 800),
+        t(22, 210, 'Her sabah aynı sokaktan geçen', 16, INK),
+        t(22, 236, 'biri seni tanır. Fırından ekmeğin', 16, INK),
+        t(22, 262, 'ne zaman çıktığını da bilir,', 16, INK),
+        t(22, 288, 'terzinin kaçta kapattığını da.', 16, INK),
+        t(22, 332, 'Peki ya mahalleye dün taşınan', 16, INK),
+        t(22, 358, 'biri seni nasıl bulacak?', 16, INK),
+        ikon('sol', 44, 453, 24, INK), t(150, 471, 'Sayfa 2', 14, INK2, 500, 'middle'),
+        ikon('sag', 232, 453, 24, INK),
     ])
 
 
@@ -332,6 +331,28 @@ def safari_alt(paylas_no=None):
         hedef(paylas_no, 128, 548, 46, 38, paylas) if paylas_no else paylas,
         ikon('kitap', 196, 554, 24, IOS, 2), ikon('sekmeler', 252, 554, 24, IOS, 2),
     ])
+
+
+def chrome_ekle():
+    cubuk = [r(12, 32, 228, 36, '#e9effa', 18), ikon('kilit', 24, 40, 18, INK),
+             t(50, 55, 'ornek.com', 14), *[c(272, y, 2.4, INK) for y in [43, 50, 57]]]
+    kitap = ''.join([zemin(), durum(), r(0, 74, W, 526, '#faf7ee'), *cubuk,
+                     '<g transform="translate(0 44)">', rehber_sayfasi(), '</g>'])
+    a = sahne('a', kitap, hedef(1, 256, 32, 32, 36))
+    b = sahne('b', kitap, r(0, 0, W, H, 'rgba(0,0,0,.28)'), r(50, 32, 240, 418, BG, 18),
+              *[ikon(simge, 63, 58 + i * 52, 22, INK) + t(97, 75 + i * 52, ad, 14)
+                for i, (simge, ad) in enumerate([('arti', 'Yeni sekme'), ('saat', 'Geçmiş'),
+                    ('kaydet', 'Yer işaretleri'), ('ara', 'Sayfada bul'), ('paylas_ios', 'Paylaş'),
+                    ('arti_kare', 'Ana ekrana ekle'), ('kisi', 'Ayarlar')])],
+              hedef(2, 59, 307, 218, 43))
+    d = sahne('c', kitap, r(0, 0, W, H, 'rgba(0,0,0,.4)'), r(13, 200, 274, 170, BG, 18),
+              t(35, 237, 'Ana ekrana ekle', 18, INK, 650), kitaplik_simgesi(36, 255, 42),
+              t(92, 282, 'Kitaplık', 16), t(36, 343, 'İptal', 14, INK2),
+              hedef(3, 108, 316, 158, 40, t(187, 343, 'Kısayol oluştur', 16, '#164fa5', 650, 'middle')))
+    masa = sahne('d', zemin('#234b59'), durum(True), t(150, 135, '09:41', 50, BG, 500, 'middle'),
+                 hedef(4, 27, 280, 66, 80, kitaplik_simgesi(34, 282, 52), t(60, 352, 'Kitaplık', 12, BG, 600, 'middle')),
+                 r(95, 580, 110, 4, BG, 2))
+    yaz('chrome-ekle.svg', svg([a, b, d, masa]))
 
 
 def ana_ekran():
@@ -1002,6 +1023,7 @@ IKONLAR['gozluk'] = 'M3 13a3.5 3.5 0 1 0 7 0 3.5 3.5 0 0 0-7 0zM14 13a3.5 3.5 0 
 
 if __name__ == '__main__':
     ana_ekran()
+    chrome_ekle()
     gemini()
     instagram_kurulum()
     profesyonel()

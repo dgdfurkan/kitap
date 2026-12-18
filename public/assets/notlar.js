@@ -25,14 +25,15 @@ function vurgula(alan, not) {
   }
 }
 
-export function notlariKur(kok, sayfalar, anahtar, yerel, pencere, bildir) {
+export function notlariKur(kok, anahtar, yerel, pencere, bildir, sayfaBul) {
   const liste = yerel(anahtar) || [];
   const menu = document.getElementById('secim');
   const alanlar = [...kok.querySelectorAll(metinler)];
-  const sayfa = (not) => sayfalar.find((s) => s.dataset.adres === not.adres);
-  const bloklar = (s) => alanlar.filter((el) => s?.contains(el));
+  const konu = new Map(alanlar.map(el => [el, el.closest('.yaprak').dataset.adres]));
+  const bloklar = adres => alanlar.filter(el => konu.get(el) === adres);
+  const sayfa = not => alanlar.find(el => [...el.querySelectorAll('mark[data-vurgu]')].some(m => m.dataset.vurgu === not.id))?.closest('.yaprak') || sayfaBul(not.adres);
   function boya(not) {
-    const adaylar = bloklar(sayfa(not));
+    const adaylar = bloklar(not.adres);
     const uyuyor = (b) => b?.textContent.slice(not.bas, not.bas + not.alinti.length) === not.alinti;
     const alan = uyuyor(adaylar[not.sira]) ? adaylar[not.sira] : adaylar.find(uyuyor);
     if (alan) vurgula(alan, not);
@@ -47,14 +48,14 @@ export function notlariKur(kok, sayfalar, anahtar, yerel, pencere, bildir) {
     const r = secili.getRangeAt(0);
     const alan = r.startContainer.parentElement?.closest(metinler);
     if (!alan || !alan.contains(r.endContainer) || !r.toString().trim()) return;
-    const s = alan.closest('.yaprak');
+    const adres = konu.get(alan);
+    if (!adres) return;
     const once = document.createRange();
     once.selectNodeContents(alan);
     once.setEnd(r.startContainer, r.startOffset);
     const bas = once.toString().length;
     const alinti = alan.textContent.substring(bas, bas + r.toString().length);
-    const sira = bloklar(s).indexOf(alan);
-    const adres = s.dataset.adres;
+    const sira = bloklar(adres).indexOf(alan);
     const eski = liste.find((n) => n.adres === adres && n.sira === sira && n.bas < bas + alinti.length && n.bas + n.alinti.length > bas);
     secim = eski || { id: String(Date.now()), adres, sira, bas, alinti, metin: '' };
     menu.querySelector('[data-vurgula]').textContent = eski ? 'Vurguyu kaldır' : 'Vurgula';
@@ -110,7 +111,7 @@ export function notlariKur(kok, sayfalar, anahtar, yerel, pencere, bildir) {
   return () => {
     const ic = pencere('Notlarım ve vurgularım', `<p>Kitapta bir cümle seçip <b>Vurgula</b> veya <b>Not ekle</b> seçeneğine dokun. Notların bu tarayıcıda saklanır.</p>
       ${liste.map((n, i) => `<section class="alinti"><q>${esc(n.alinti)}</q>
-        <p>${esc(n.metin)}</p><div>${sayfa(n) ? `<a href="${esc(n.adres)}">Sayfa ${sayfa(n).dataset.sayfa}</a>` : ''}
+        <p>${esc(n.metin)}</p><div>${sayfa(n) ? `<a href="${esc(sayfa(n).dataset.adres)}">Sayfa ${sayfa(n).dataset.sayfa}</a>` : ''}
         <button type="button" data-duzenle="${i}">Düzenle</button></div></section>`).join('')}`);
     ic.onclick = (e) => {
       const i = e.target.dataset.duzenle;

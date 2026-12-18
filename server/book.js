@@ -303,7 +303,12 @@ function renderDirective(type, attrs, body, ctx) {
         <p><b>Müşteri</b>${esc(soru)}</p><p><b>Sen</b>${esc(cevap)}</p></figure>`;
     }
     case 'baslangic':
-      return '<nav data-baslangic aria-label="İlk adım"></nav>';
+      return '<div data-baslangic></div>';
+    case 'kullanim':
+      return '<div data-kullanim></div>';
+    case 'cihaz':
+      if (!['ios', 'android'].includes(attrs.tur)) return problem(ctx, 'Telefon türü geçersiz.');
+      return `<div data-cihaz="${attrs.tur}">${renderBlocks(body, ctx)}</div>`;
     case 'ders': {
       const cards = body.filter((line) => line.trim()).map((line) => {
         const [image, title, text] = line.split('|').map((part) => part.trim());
@@ -505,7 +510,7 @@ function renderScreenTour(attrs, body, ctx) {
     if (!svg.includes(`data-adim="${n + 1}"`)) ctx.problems.push(`${attrs.kaynak} içinde data-adim="${n + 1}" bölgesi yok.`);
   });
   ctx.media += 1;
-  return `<figure class="ekran" data-tur="${esc(attrs.kaynak)}" data-adim-sayisi="${steps.length}">
+  return `<figure class="ekran" data-tur="${esc(attrs.kaynak)}"${['ios','android'].includes(attrs.cihaz) ? ` data-cihaz="${attrs.cihaz}"` : ''} data-adim-sayisi="${steps.length}">
 <div class="ekran__telefon"><div class="ekran__cam">${svg}</div></div>
 <div class="ekran__yan">
 <p class="ekran__baslik">${esc(title)}</p>

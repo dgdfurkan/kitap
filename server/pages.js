@@ -110,9 +110,9 @@ ${siteHeader(config, preview ? { loginLink: false, home: './' } : undefined)}
 <main>
 <section class="hero kap">
 <div class="hero__metin">
-<p class="ust-yazi">Esnaf için yapay zeka rehberi</p>
+<p class="ust-yazi">Esnaf için uygulamalı el kitabı</p>
 <h1>Dükkanın internette de <span class="vurgu">açık</span> olsun.</h1>
-<p class="hero__giris">Instagram hesabını aç, profilini düzenle ve ilk videonu paylaş. Her adımda telefonunda nereye dokunacağını örnek ekranlarda gör.</p>
+<p class="hero__giris">Sokağından hiç geçmeyenler de seni bulsun. Dükkanını Instagram’da tanıtmayı, adresini eklemeyi ve ilk videonu paylaşmayı adım adım öğren.</p>
 <div class="hero__eylem">
 <a class="dugme dugme--buyuk" href="${actionUrl}">${actionLabel}${preview ? '' : ` · ${h(config.price)}`}</a>
 ${preview ? '<a class="metin-baglanti" href="./oku/#/kitaplik">Kitaplığı gör →</a>' : '<a class="metin-baglanti" href="#icinde">İçinde ne var?</a>'}
@@ -170,7 +170,7 @@ ${preview ? '' : `<section class="nasil">
 <ol class="nasil__adimlar">
 <li><b>Ödemeyi yaparsın.</b> Tek seferlik, abonelik yok.</li>
 <li><b>E-postana kitabının bağlantısı gelir.</b> Mesajı telefonundan aç.</li>
-<li><b>“Kitabımı aç” düğmesine dokunursun.</b> Kapağı görünce aşağı kaydırıp okumaya başla.</li>
+<li><b>“Kitabımı aç” düğmesine dokunursun.</b> Kapağa dokun. Sayfayı çevirmek için parmağını sola sürükle.</li>
 </ol>
 <div class="posta-ornek" aria-hidden="true">
 <div class="posta-ornek__ust"><span>${h(config.brand)}</span><span>şimdi</span></div>
@@ -275,7 +275,7 @@ ${siteHeader(config, { loginLink: false })}
 <ol class="sirali-adimlar">
 <li><b>Kitabın hazır</b> başlıklı e-postayı aç.</li>
 <li><b>Kitabımı aç</b> düğmesine dokun.</li>
-<li>Kapağı görünce aşağı kaydırıp okumaya başla.</li>
+<li>Kapağa dokun. Sayfayı çevirmek için parmağını sola sürükle.</li>
 </ol>
 <p class="kucuk-not">E-posta birkaç dakikada gelmezse gereksiz (spam) klasörüne de bak.</p>
 ${
@@ -369,14 +369,17 @@ export function reader({ reader: r, book, shelf = [], preview = false }) {
     .join('')}</div>
 <p class="ayar-paneli__baslik">Görünüm</p>
 <div class="ayar-grubu ayar-grubu--uc"><button type="button" data-tema="kagit" aria-pressed="false">Kağıt</button><button type="button" data-tema="gunduz" aria-pressed="false">Beyaz</button><button type="button" data-tema="gece" aria-pressed="false">Gece</button></div>
+<p class="ayar-paneli__baslik">Telefonuna uygun anlatım</p>
+<div class="ayar-grubu telefon-ayari"><button type="button" data-telefon="ios">iPhone</button><button type="button" data-telefon="android">Android</button></div>
 </div>
 </header>
 <main id="sahne" tabindex="-1"><div class="yukleniyor"><p>Kitabın açılıyor…</p></div></main>
 <main id="ekler" tabindex="-1" hidden></main>
 <nav id="sayfalama" aria-label="Sayfa çevir" hidden>
-<button type="button" aria-label="Önceki sayfa" id="geri-sayfa">‹</button>
+<button type="button" aria-label="Önceki sayfa" id="geri-sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 <button type="button" id="sayac" title="Sayfaya git" aria-haspopup="dialog"></button>
-<button type="button" aria-label="Sonraki sayfa" id="ileri-sayfa">›</button>
+<button type="button" aria-label="Sonraki sayfa" id="ileri-sayfa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<span id="sayfa-duyuru" role="status" aria-atomic="true"></span>
 </nav>
 <dialog id="pencere" aria-labelledby="pencere-adi"><header><h2 id="pencere-adi"></h2><button class="ust__dugme" aria-label="Kapat" type="button" data-kapat>${icon.close}</button></header><div></div></dialog>
 <div id="secim" hidden><button type="button" data-vurgula>Vurgula</button><button type="button" data-not>Not ekle</button></div>

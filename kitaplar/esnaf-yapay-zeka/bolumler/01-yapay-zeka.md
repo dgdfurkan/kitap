@@ -5,7 +5,9 @@ kisa: Dükkan bilgilerim
 ozet: Bilgilerini kaydet. Aynı bilgileri hem Instagram profilinde hem de Gemini’de kullan.
 ---
 
-İstersen klavyedeki mikrofona dokunup bilgilerini sesli söyle.
+Bir müşteri ilk kez aradığında ona ne söylersin? Dükkanının adını ve ne iş yaptığını yaz. Adresini ve çalışma saatlerini de eklersen müşterin sana nasıl ulaşacağını bilir.
+
+Örneğin “Alsancak’ta terziyim. Hafta içi dokuzdan altıya kadar açığım. Paça boyunu aynı gün kısaltıyorum.”
 
 :::proje
 :::
